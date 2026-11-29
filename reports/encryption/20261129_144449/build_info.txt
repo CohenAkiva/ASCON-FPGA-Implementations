@@ -1,0 +1,44 @@
+Implementation: ASCON Performance
+Operation: Encryption
+Build timestamp: 20261129_144449
+Branch: performance
+Source commit: 5d6ef72aeeade395f34c7c4200e302fb73da1f0e
+Vivado: 2024.1
+Project: ASCON_Performance_Encryption
+Part: xc7a35tcpg236-1
+Target clock: 100 MHz
+Top level: wrapper
+VHDL standard: VHDL 2008
+Parallel jobs: 4
+
+RTL sources:
+  rtl/common/ascon_pack.vhd
+  rtl/common/ASCON_ROUND.vhd
+  rtl/common/ASCON_PERMUTATION.vhd
+  rtl/common/ASCON_PERFORMANCE_MONITOR.vhd
+  rtl/encryption/ASCON_TOP_LEVEL.vhd
+  rtl/interfaces/wrapper_encrypt.vhd
+
+XDC: constraints/basys3_encrypt.xdc
+
+Working tree changes at build start:
+ M README.md
+ M constraints/README.md
+ M rtl/README.md
+ D rtl/rtl_README.md
+ M scripts/README.md
+ M simulation/README.md
+ M simulation/encryption/run_v2_full.do
+ M software/README.md
+?? scripts/build_decrypt.tcl
+?? scripts/build_encrypt.tcl
+?? software/decryption/
+?? software/encryption/
+
+Build status: Completed
+Synthesis status: synth_design Complete!
+Implementation status: route_design Complete!
+Bitstream: C:/FPGA_Projects/ASCON-FPGA-Implementations/bitstreams/encryption/20261129_144449/ascon_performance_encrypt.bit
+Bitstream size: 2192115 bytes
+Local source snapshot: C:/FPGA_Projects/ASCON_vivado/Performance/ASCON_Performance_Encryption/build_artifacts/20261129_144449/sources
+Timing sign-off: Requires report review

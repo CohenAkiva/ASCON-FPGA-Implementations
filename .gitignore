@@ -45,3 +45,9 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo

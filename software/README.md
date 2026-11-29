@@ -1,10 +1,28 @@
-# Raspberry Pi Software for ASCON FPGA Verification
+# Raspberry Pi Software — ASCON Performance Verification
 
-This directory contains Python programs that communicate with the ASCON encryption and decryption wrappers implemented on the Digilent Basys3 FPGA board. The programs use Raspberry Pi 5 GPIO to transfer bytes, issue commands, read status registers, and compare hardware outputs with the `LWC_AEAD_KAT_128_128.txt` known-answer test (KAT) vectors.
+## Overview
 
-> **Verification scope:** These are **hardware test utilities**, not ModelSim testbenches. Passing RTL simulations does not establish that these programs have passed on a physical board. Record actual board-test results separately.
+This directory contains Python utilities for functional hardware verification and performance measurement of the ASCON-AEAD128 encryption and authenticated-decryption implementations targeting the Digilent Basys3 FPGA board.
 
-## Directory layout
+The Raspberry Pi 5 communicates with the FPGA through a byte-oriented GPIO register interface.
+
+The software extends the Basic reference implementation by supporting FPGA performance-counter readback, latency calculations, throughput measurements, and structured hardware test reports.
+
+### Main objectives
+
+- Verify encryption outputs against reference known-answer test (KAT) vectors.
+- Verify authenticated decryption.
+- Verify rejection of corrupted authentication tags.
+- Read FPGA command-level and transaction-level cycle counters.
+- Validate consistency between individual command measurements and cumulative cycle counts.
+- Calculate FPGA processing latency and effective payload throughput.
+- Measure host-side transaction execution time.
+- Compare valid-tag and invalid-tag processing cycles.
+- Preserve structured results for reproducible engineering analysis.
+
+**Verification scope:** These programs are hardware test utilities, not RTL simulation testbenches. Successful ModelSim simulations do not establish successful physical hardware execution of these Python utilities.
+
+## Directory Structure
 
 ```text
 software/
@@ -16,132 +34,829 @@ software/
     └── test_ascon_decrypt_report.py
 ```
 
-The KAT input file is expected at `verification/KAT/LWC_AEAD_KAT_128_128.txt` relative to the repository root.
-
-## Requirements
-
-- Raspberry Pi 5 running a compatible Raspberry Pi OS and Python 3.
-- `gpiozero` for GPIO access; the decryption utility explicitly imports `LGPIOFactory` from `gpiozero.pins.lgpio` and therefore requires the `lgpio` backend.
-- A programmed Basys3 board with the matching **encryption or decryption** bitstream and matching XDC constraints.
-- GPIO wiring matching the pin lists in the scripts and the FPGA wrapper interface. See [`../constraints/README.md`](../constraints/README.md).
-- A **common GND** between Raspberry Pi and Basys3. Both sides use **3.3 V logic**. Do **not** connect their 3.3 V supply rails together.
-- Basys3's onboard 100 MHz clock, with the corresponding clock constraint. This is a configured clock frequency, not proof of timing closure.
-
-**GPIO numbering:** All pin numbers in the scripts are **BCM GPIO numbers**, not Raspberry Pi physical header pin numbers. Bit index 0 corresponds to the first GPIO listed in each bus array.
-
-| Signal | BCM GPIO pins (bit 0 first) |
+| File | Purpose |
 |---|---|
-| `ADDRESS[5:0]` | `17, 27, 22, 23, 24, 25` |
-| `DATA_IN[7:0]` (Pi → FPGA) | `5, 6, 13, 19, 26, 12, 16, 20` |
-| `DATA_OUT[7:0]` (FPGA → Pi) | `21, 4, 18, 14, 15, 7, 8, 9` |
-| `TO_WRITE` | `10` |
-| `TO_READ` | `11` |
+| `encryption/ascon_kat_v2.py` | Encryption KAT verification and performance CSV generation |
+| `decryption/test_ascon_decrypt_pi.py` | Single-case authenticated-decryption verification and reusable GPIO interface |
+| `decryption/test_ascon_decrypt_report.py` | Multi-vector decryption verification, performance statistics, and TXT/CSV report generation |
 
-The GPIO mapping is consistent across the three supplied Python files. **Verify the physical pin-to-PMOD wiring against the actual XDC and wrapper before energizing the connection.**
+The reference KAT file is located at:
 
-## Encryption hardware KAT runner
+```text
+verification/KAT/LWC_AEAD_KAT_128_128.txt
+```
+
+All execution examples assume the repository root as the current working directory.
+
+## Target Platform
+
+| Parameter | Configuration |
+|---|---|
+| Host controller | Raspberry Pi 5 |
+| FPGA board | Digilent Basys3 |
+| FPGA device | Xilinx Artix-7 `xc7a35tcpg236-1` |
+| Implementation variant | Performance |
+| Nominal FPGA clock | 100 MHz |
+| Nominal clock period | 10 ns |
+| GPIO logic standard | 3.3 V |
+| Address bus | 6 bits |
+| Input data bus | 8 bits |
+| Output data bus | 8 bits |
+| Python version | Python 3.9 or later |
+| GPIO library | gpiozero |
+| GPIO backend | lgpio |
+
+The configured clock frequency is used for performance calculations. It does not independently establish timing closure or maximum operating frequency.
+
+## Software Installation
+
+On a compatible Raspberry Pi OS installation:
+
+```bash
+sudo apt update
+sudo apt install python3-gpiozero python3-lgpio
+```
+
+Verify the Python installation:
+
+```bash
+python3 --version
+```
+
+Verify the required GPIO imports:
+
+```bash
+python3 -c "from gpiozero import DigitalInputDevice, DigitalOutputDevice; from gpiozero.pins.lgpio import LGPIOFactory; print('GPIO imports OK')"
+```
+
+Successful imports do not establish correct GPIO permissions, physical wiring, or FPGA communication.
+
+Both GPIO interface implementations explicitly use the `LGPIOFactory` backend.
+
+Input devices are configured with:
+
+```python
+pull_up=None
+active_state=True
+```
+
+The GPIO pins are configured for their intended input or output direction.
+
+## GPIO Pin Mapping
+
+All pin numbers used by the Python scripts are BCM GPIO numbers, not physical Raspberry Pi header pin numbers.
+
+Bus arrays are ordered from least significant bit to most significant bit.
+
+| Signal | BCM GPIO pins |
+|---|---|
+| `ADDRESS[5:0]` | 17, 27, 22, 23, 24, 25 |
+| `DATA_IN[7:0]` | 5, 6, 13, 19, 26, 12, 16, 20 |
+| `DATA_OUT[7:0]` | 21, 4, 18, 14, 15, 7, 8, 9 |
+| `TO_WRITE` | 10 |
+| `TO_READ` | 11 |
+
+The data and address buses preserve the physical interface of the Basic implementation.
+
+No additional GPIO connections are required for performance measurements.
+
+For the complete FPGA package-pin, PMOD, BCM, and physical-header mapping, see:
+
+[FPGA Constraints and Wiring](../constraints/README.md)
+
+## Electrical Requirements
+
+- Connect a common ground between Raspberry Pi and Basys3.
+- Use 3.3 V GPIO logic levels.
+- Do not connect 5 V signals to the GPIO interface.
+- Do not connect the boards' 3.3 V supply rails together.
+- Power both boards through their intended power supplies.
+- Power off both boards before modifying wiring.
+- Verify all GPIO directions and physical pin assignments.
+- Ensure that SPI, UART, or other peripheral functions do not conflict with the selected GPIO pins.
+- Load the correct Performance encryption or decryption bitstream before executing the corresponding utility.
+
+## GPIO Communication Protocol
+
+The Raspberry Pi accesses FPGA registers through an address bus, an input data bus, an output data bus, and separate read/write strobes.
+
+### Write operation
+
+1. Set the register address.
+2. Set the input data byte.
+3. Wait for the configured GPIO hold time.
+4. Assert `TO_WRITE`.
+5. Wait for the configured GPIO hold time.
+6. Deassert `TO_WRITE`.
+7. Wait before starting the next operation.
+
+### Read operation
+
+1. Set the register address.
+2. Wait for the configured GPIO hold time.
+3. Assert `TO_READ`.
+4. Wait for the FPGA output to settle.
+5. Sample the eight output GPIO pins.
+6. Deassert `TO_READ`.
+7. Wait before starting the next operation.
+
+### GPIO hold time
+
+| Parameter | Value |
+|---|---|
+| Default hold time | 5 ms |
+| Minimum accepted hold time | 1 ms |
+| Command-line option | `--hold-ms` |
+
+The GPIO hold time is a host-side communication parameter. It does not change the FPGA system clock or the internal ASCON processing cycle count.
+
+The Raspberry Pi GPIO interface is asynchronous to the FPGA clock. The host maintains stable address and data values around the read/write strobes.
+
+The wrappers implement synchronized strobe detection. Physical interface reliability and complete external timing coverage remain separate verification requirements.
+
+## Register Interface
+
+| Address | Register or function | Access |
+|---|---|---|
+| 0–15 | KEY | Write |
+| 0–15 | Ciphertext or authenticated plaintext | Read |
+| 16–31 | NONCE | Write |
+| 16–31 | Authentication tag in encryption | Read |
+| 32–47 | Input payload or expected tag | Write |
+| 48 | COMMAND | Write |
+| 49 | STATUS | Read |
+| 50 | DATA_BYTES | Write |
+| 51 | FLAGS | Write |
+| 52 | INIT_HAS_AD | Write |
+| 53 | RESULT_BYTES | Read |
+| 54–57 | LAST_CYCLES | Read |
+| 58–61 | TOTAL_CYCLES | Read |
+| 62 | TAG_BANK, decryption only | Read/write |
+
+The VHDL wrapper source is authoritative for the complete register behavior.
+
+### Command Register
+
+| Value | Operation |
+|---|---|
+| `0x01` | Initialize transaction |
+| `0x02` | Process input block |
+
+### Block Flags
+
+| Bit | Function |
+|---|---|
+| 0 | Associated-data block |
+| 1 | Final block |
+
+### Status Register
+
+| Bit | Mask | Function |
+|---|---|---|
+| 0 | `0x01` | READY |
+| 1 | `0x02` | RESULT_VALID |
+| 2 | `0x04` | TRANSACTION_DONE |
+| 3 | `0x08` | ERROR |
+| 4 | `0x10` | AUTH_VALID, decryption only |
+| 5 | `0x20` | TAG_BANK, decryption only |
+
+The host waits for command completion before reading the associated performance measurements.
+
+An authentication rejection is an expected cryptographic outcome in a negative test and must not be confused with a wrapper protocol error.
+
+## Performance Counter Interface
+
+The Performance wrappers expose two 32-bit counters through the existing GPIO interface.
+
+| Register | Addresses | Description |
+|---|---|---|
+| `LAST_CYCLES` | 54–57 | Cycle count of the most recently completed command |
+| `TOTAL_CYCLES` | 58–61 | Cumulative command cycles for the current transaction |
+
+Both counters use little-endian byte ordering.
+
+For example:
+
+| Address | LAST_CYCLES bits |
+|---|---|
+| 54 | 7:0 |
+| 55 | 15:8 |
+| 56 | 23:16 |
+| 57 | 31:24 |
+
+The Python utilities reconstruct the 32-bit value using:
+
+```python
+def read_u32(self, base):
+    return int.from_bytes(
+        self.read_bytes(base, 4),
+        byteorder="little"
+    )
+```
+
+Counter values are read after command completion, while the corresponding measurements are stable.
+
+A new accepted initialization command resets the cumulative transaction measurement.
+
+The counters are finite-width unsigned values and can wrap after exceeding their 32-bit range.
+
+### Measurement Scope
+
+The exposed counters measure wrapper-level command processing according to the performance monitor's RTL event definitions.
+
+They do not include:
+
+- Raspberry Pi GPIO transfer time.
+- Host-side waiting between commands.
+- KAT parsing time.
+- CSV or text report generation.
+- FPGA programming time.
+
+The additional internal core-level metrics are not mapped to GPIO registers:
+
+- `CORE_LAST_LATENCY`
+- `CORE_LAST_ACTIVE`
+- `CORE_TOTAL_ACTIVE`
+
+These metrics are available through the corresponding RTL simulation instrumentation, not through the current Raspberry Pi utilities.
+
+## Performance Metrics
+
+### Initialization cycles
+
+Number of measured FPGA clock cycles associated with the initialization command.
+
+### Associated-data cycles
+
+Sum of the measured cycles associated with all AD processing commands.
+
+### Payload processing cycles
+
+Sum of the measured cycles associated with plaintext or ciphertext processing commands.
+
+For decryption, the final ciphertext command includes authentication processing.
+
+### Total cycles
+
+For encryption:
+
+```text
+TOTAL_CYCLES = INIT_CYCLES + AD_CYCLES + PT_CYCLES
+```
+
+For decryption:
+
+```text
+TOTAL_CYCLES = INIT_CYCLES + AD_CYCLES + CT_CYCLES
+```
+
+The Python utilities compare the calculated sum against the cumulative FPGA counter.
+
+A counter mismatch is treated as a verification error.
+
+### FPGA processing latency
+
+```text
+Latency [ns] = TOTAL_CYCLES × 10
+```
+
+This calculation assumes a nominal FPGA clock frequency of 100 MHz.
+
+More generally:
+
+```text
+Latency [s] = TOTAL_CYCLES / CLOCK_HZ
+```
+
+The result represents cumulative measured command processing time, not complete elapsed time from the first GPIO write to the final GPIO read.
+
+### Effective payload throughput
+
+```text
+Throughput [Mbit/s] =
+    (8 × Payload_Bytes × CLOCK_HZ)
+    / (TOTAL_CYCLES × 1,000,000)
+```
+
+The metric includes the measured initialization and associated-data processing overhead.
+
+Associated-data bytes and authentication-tag bytes are not included in the payload numerator.
+
+For empty payloads, the effective payload throughput is zero.
+
+### Authenticated output throughput
+
+For decryption:
+
+```text
+Authenticated_Throughput [Mbit/s] =
+    (8 × Released_Bytes × CLOCK_HZ)
+    / (TOTAL_CYCLES × 1,000,000)
+```
+
+A rejected transaction has zero authenticated output throughput because no plaintext is released.
+
+Its input processing throughput may still be nonzero.
+
+### Host transaction time
+
+The Python utilities use:
+
+```python
+time.perf_counter_ns()
+```
+
+Host transaction measurements include GPIO operations, command polling, counter readback, and script-specific result reads.
+
+They exclude interactive reset prompts, KAT parsing, and report generation outside the measured transaction.
+
+Host measurements depend on Raspberry Pi execution, operating-system scheduling, GPIO configuration, and the selected hold time.
+
+Encryption and decryption host timings should not be compared without accounting for their different verification and readback operations.
+
+## Encryption Hardware KAT Runner
 
 **File:** `encryption/ascon_kat_v2.py`
 
-This utility reads KAT records, sends `KEY`, `NONCE`, associated data (AD), and plaintext to the encryption wrapper, and compares the resulting ciphertext and authentication tag with the KAT. It also reads command and total active-cycle counters from the FPGA.
+The encryption utility:
 
-Run from the **repository root** on the Raspberry Pi:
+1. Parses reference KAT records.
+2. Writes the key and nonce.
+3. Initializes the encryption transaction.
+4. Processes associated data in blocks of up to 16 bytes.
+5. Processes plaintext in blocks of up to 16 bytes.
+6. Reads the ciphertext and authentication tag.
+7. Compares both outputs against the reference KAT.
+8. Reads and validates the performance counters.
+9. Calculates FPGA processing latency and throughput.
+10. Saves the results in a CSV report.
+
+### Run a single KAT
 
 ```bash
 python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt --count 529
 ```
 
-Or run a limited number of records:
+### Run the first 10 KAT records
 
 ```bash
 python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt --limit 10
 ```
 
-Options: `--count` selects a particular KAT Count; `--limit` controls the number of cases when `--count` is not supplied (default: 10). The program asks the operator to reset Basys3 before the first case. It reports `PASS`/`FAIL` and stops on a mismatch.
+### Run the complete reference KAT set
 
-**Implementation notes:** The script uses `gpiozero.OutputDevice` and `gpiozero.InputDevice`, with a fixed 1 ms delay between GPIO phases. It supports multiple transactions within a run and processes AD and plaintext in blocks of up to 16 bytes.
+```bash
+python3 software/encryption/ascon_kat_v2.py \
+verification/KAT/LWC_AEAD_KAT_128_128.txt \
+--limit 1089 \
+--output ascon_encrypt_full.csv
+```
 
-## Decryption single-case hardware test
+### Command-line options
+
+| Option | Default | Description |
+|---|---|---|
+| `--count` | None | Select a specific KAT Count |
+| `--limit` | 10 | Maximum number of selected records |
+| `--hold-ms` | 5 | GPIO phase hold time in milliseconds |
+| `--output` | `ascon_encrypt_performance.csv` | Output CSV filename |
+
+When `--count` is specified, it takes precedence over `--limit`.
+
+The utility stops on a functional mismatch or communication error.
+
+**Output handling:** The encryption utility opens its CSV output in write mode. Use a unique output filename to avoid overwriting an earlier report.
+
+### Encryption CSV Fields
+
+| Field | Description |
+|---|---|
+| `count` | KAT identifier |
+| `ad_bytes` | Associated-data length |
+| `pt_bytes` | Plaintext length |
+| `passed` | Functional verification result |
+| `init_cycles` | Initialization cycles |
+| `ad_cycles` | Associated-data cycles |
+| `pt_cycles` | Plaintext processing cycles |
+| `total_cycles` | Cumulative transaction cycles |
+| `latency_ns` | Calculated FPGA processing time |
+| `throughput_mbps` | Effective FPGA payload throughput |
+| `host_time_ms` | Measured host transaction time |
+| `host_throughput_mbps` | Effective host payload throughput |
+
+## Decryption Single-Case Hardware Test
 
 **File:** `decryption/test_ascon_decrypt_pi.py`
 
-This program uses one built-in KAT example. It writes the key, nonce, expected tag, and ciphertext to the decryption wrapper; issues initialization and processing commands; then checks the authentication status and plaintext output.
+This utility provides a reusable GPIO interface and a built-in authenticated-decryption test based on KAT Count 34.
 
-Positive test:
+### Reference test vector
+
+| Parameter | Value |
+|---|---|
+| KAT Count | 34 |
+| Associated data | Empty |
+| Ciphertext | `E8` |
+| Expected plaintext | `20` |
+| Expected tag | `DD576ABA1CD3E6FC704DE02AEDB79588` |
+
+### Positive authentication test
 
 ```bash
 python3 software/decryption/test_ascon_decrypt_pi.py
 ```
 
-Negative test (corrupts one bit of the tag):
+The expected behavior is:
+
+- Authentication succeeds.
+- `AUTH_VALID` is asserted.
+- `RESULT_VALID` is asserted.
+- The reported plaintext length is correct.
+- The plaintext matches the reference KAT.
+
+### Negative authentication test
 
 ```bash
 python3 software/decryption/test_ascon_decrypt_pi.py --negative
 ```
 
-To adjust the hold time of each GPIO phase (milliseconds):
+The negative test flips one bit in the expected authentication tag.
+
+The expected behavior is:
+
+- Authentication is rejected.
+- `AUTH_VALID` is deasserted.
+- `RESULT_VALID` is deasserted.
+- The reported plaintext length is zero.
+- Reading the plaintext register returns zero bytes.
+- No wrapper protocol error is asserted.
+
+The utility also checks the plaintext register after initialization and before authentication processing.
+
+This is a sampled interface-level check, not exhaustive proof that plaintext can never be exposed at any intermediate time.
+
+### Adjust GPIO hold time
 
 ```bash
-python3 software/decryption/test_ascon_decrypt_pi.py --hold-ms 5
+python3 software/decryption/test_ascon_decrypt_pi.py --hold-ms 1
 ```
 
-The program requests a **fresh FPGA reset** before starting. The positive test requires successful authentication and matching plaintext. The negative test requires authentication rejection, zero reported plaintext length, and a zeroed plaintext output register. The script also checks that plaintext is not exposed before completion.
+### Reusable Python Interface
 
-The default GPIO phase hold time is 5 ms; the command-line parser requires at least 1 ms.
+The file provides:
 
-## Decryption multi-vector report
+| Function | Purpose |
+|---|---|
+| `Interface.write()` | Write an FPGA register |
+| `Interface.read()` | Read an FPGA register |
+| `Interface.read_u32()` | Read a little-endian 32-bit value |
+| `Interface.wait_status()` | Poll the FPGA status register |
+| `Interface.send_command()` | Execute a command and read its cycle count |
+| `Interface.initialize()` | Load transaction parameters and initialize |
+| `Interface.process_block()` | Process an AD or ciphertext block |
+| `Interface.decrypt()` | Execute a complete authenticated-decryption transaction |
+| `verify_result()` | Validate functional and authentication results |
+| `print_performance()` | Display performance measurements |
+
+## Decryption Multi-Vector Report
 
 **File:** `decryption/test_ascon_decrypt_report.py`
 
-This utility parses the KAT file, selects eligible cases, sends them through the decryption wrapper, and writes a text report with input/output data, authentication status, `PASS`/`FAIL`, per-command FPGA active cycles, and total active cycles.
+This utility imports the reusable decryption interface from `test_ascon_decrypt_pi.py`.
 
-Run from the repository root:
+Both files must remain in the same directory.
+
+The report utility supports:
+
+- Reference KAT parsing and validation.
+- Selection of supported ciphertext lengths.
+- Positive authentication tests.
+- Corrupted-tag rejection tests.
+- Per-command performance measurements.
+- TXT and CSV report generation.
+- Positive/negative cycle-count comparison.
+- Aggregate performance statistics.
+- KAT file identification using SHA-256.
+- Operator-supplied FPGA build revision.
+- Incremental report writing.
+- Stop-on-failure behavior.
+- Protection against overwriting existing report files.
+
+### Decryption Scope Limitation
+
+The current Performance decryption wrapper supports one final ciphertext block per transaction.
+
+The supported ciphertext length is 0–16 bytes.
+
+Associated data may span multiple blocks.
+
+For the current reference KAT dataset:
+
+| Category | Number of records |
+|---|---:|
+| Total KAT records | 1,089 |
+| Supported ciphertext lengths | 561 |
+| Unsupported ciphertext lengths | 528 |
+| Full positive test set | 561 |
+| Full corrupted-tag test set | 561 |
+| Combined hardware test set | 1,122 |
+
+Unsupported records are excluded rather than classified as failed tests.
+
+The restriction applies to the current authenticated-decryption wrapper interface, not necessarily to the underlying ASCON decryption core.
+
+### Run a limited positive test set
 
 ```bash
-python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --max-cases 20 --output ascon_decrypt_hardware_results.txt
+python3 software/decryption/test_ascon_decrypt_report.py \
+verification/KAT/LWC_AEAD_KAT_128_128.txt \
+--max-cases 20
 ```
 
-To also test a corrupted authentication tag for each selected vector:
+### Run positive and negative tests
 
 ```bash
-python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --max-cases 20 --negative --output ascon_decrypt_hardware_results.txt
+python3 software/decryption/test_ascon_decrypt_report.py \
+verification/KAT/LWC_AEAD_KAT_128_128.txt \
+--max-cases 20 \
+--negative
 ```
 
-Supported options include `--max-cases` (default 20), `--start-count` (default 1), `--negative`, `--hold-ms` (default 5), and `--output`.
+This command schedules 40 transactions when 20 eligible vectors are available.
 
-**Scope limitation:** The script selects only KAT records with plaintext length **at most 16 bytes**. It can send associated data across multiple 16-byte blocks. The reported cycle counts measure **FPGA active cycles**, not end-to-end Raspberry Pi GPIO execution time.
+### Run the complete supported test set
 
-**Dependency:** `test_ascon_decrypt_report.py` imports `Interface` from `test_ascon_decrypt_pi.py`; keep both files in the same `software/decryption/` directory.
+```bash
+python3 software/decryption/test_ascon_decrypt_report.py \
+verification/KAT/LWC_AEAD_KAT_128_128.txt \
+--max-cases 561 \
+--negative \
+--revision basys3-performance-v1.0 \
+--output ascon_decrypt_full.txt \
+--csv ascon_decrypt_full.csv
+```
 
-## Important implementation checks before hardware execution
+The revision value must correspond to the actual FPGA build under test. The example release tag is intended for the planned Performance reference release.
 
-1. **GPIO input configuration:** The report script's header says it requires a version of `test_ascon_decrypt_pi.py` with an `active_state=True` fix. In the supplied version, `Interface._in()` calls `DigitalInputDevice(pin, pull_up=None, pin_factory=self.factory)` without an explicit `active_state`. Confirm compatibility with the installed `gpiozero`/`lgpio` versions before running. Do not assume the current version has been hardware-validated.
-2. **Reset between tests:** The single-case decryption test explicitly requests a fresh Basys3 reset. The report utility prompts for a reset at startup, then executes multiple vectors without an additional reset prompt. Verify the wrapper's transaction reinitialization behavior on hardware.
-3. **Pin conflicts and electrical safety:** Verify BCM-to-physical-pin mapping, direction, shared ground, and 3.3 V levels before connecting the Pi to the FPGA. Do not drive an FPGA output from a Pi output.
-4. **Matching FPGA image:** Load the encryption bitstream for the encryption script and the decryption bitstream for the decryption scripts. Both wrappers are separate builds.
-5. **Test evidence:** Keep dated console logs or generated report files under `reports/` when hardware tests are actually performed. Do not label a simulation result as a hardware result.
+### Command-line options
 
-## Register interface used by the scripts
+| Option | Default | Description |
+|---|---|---|
+| `--max-cases` | 20 | Maximum number of eligible KAT vectors |
+| `--start-count` | 1 | Minimum selected KAT Count |
+| `--negative` | Disabled | Also execute a corrupted-tag test |
+| `--hold-ms` | 5 | GPIO phase hold time in milliseconds |
+| `--output` | `ascon_decrypt_performance.txt` | Detailed text report |
+| `--csv` | `ascon_decrypt_performance.csv` | Structured CSV report |
+| `--revision` | `not recorded` | Operator-supplied FPGA build revision |
 
-The scripts communicate over a 6-bit address bus and an 8-bit data bus. Notable addresses include:
+The utility rejects existing output filenames to preserve previous measurements.
 
-| Address | Use in scripts |
+### Decryption CSV Fields
+
+| Field | Description |
 |---|---|
-| `0–15` | Write KEY / read output data (operation-dependent) |
-| `16–31` | Write NONCE / read authentication tag in encryption |
-| `32–47` | Write input payload or expected TAG, selected by bank |
-| `48` | Command (`1` = initialize, `2` = process block) |
-| `49` | Status |
-| `50` | Payload length |
-| `51` | Block flags (AD and last-block bits) |
-| `52` | Associated-data-present flag |
-| `53` | Output length |
-| `54–57` | Command active-cycle count (little-endian) |
-| `58–61` | Total active-cycle count (little-endian) |
-| `62` | Input bank selection (used by decryption) |
+| `count` | KAT identifier |
+| `mode` | POSITIVE or NEGATIVE |
+| `ad_bytes` | Associated-data length |
+| `ct_bytes` | Ciphertext length |
+| `passed` | Verification result |
+| `status` | FPGA status register |
+| `authenticated` | Authentication result |
+| `valid` | Result-valid flag |
+| `done` | Transaction completion flag |
+| `error` | Wrapper error flag |
+| `length` | Reported output length |
+| `init_cycles` | Initialization cycles |
+| `ad_cycles` | Associated-data cycles |
+| `ct_cycles` | Ciphertext and authentication cycles |
+| `total_cycles` | Cumulative transaction cycles |
+| `latency_ns` | Calculated FPGA processing time |
+| `throughput_mbps` | Effective ciphertext input throughput |
+| `authenticated_throughput_mbps` | Authenticated plaintext output throughput |
+| `host_time_ms` | Measured host transaction time |
+| `host_throughput_mbps` | Effective host input throughput |
+| `error_message` | Recorded exception, when applicable |
 
-For the authoritative hardware behavior and any encryption/decryption differences, consult the corresponding VHDL wrapper source in `rtl/interfaces/`.
+### Detailed Text Report
 
-## Baseline reproducibility
+The text report records:
 
-When freezing a reference version, record the Git commit/tag, Python and package versions, Raspberry Pi OS version, FPGA bitstream identity, board wiring, XDC revision, test command, selected KAT counts, execution date, and actual hardware results. Preserve the original KAT file and avoid modifying source code after tagging without creating a new revision.
+- Execution timestamp.
+- Host platform and Python version.
+- Operator-supplied FPGA build revision.
+- Nominal FPGA clock frequency.
+- GPIO hold time.
+- KAT filename and SHA-256 digest.
+- Selected and unsupported record counts.
+- Input and output data for each transaction.
+- Authentication and functional verification results.
+- Individual and cumulative cycle measurements.
+- Positive/negative performance comparisons.
+- Aggregate performance statistics.
+- Final execution summary.
+
+Only public reference KAT data should be used with these detailed test logs. Do not record production cryptographic keys or sensitive plaintext in test reports.
+
+## Positive and Negative Performance Comparison
+
+For each successfully completed positive/negative test pair, the report calculates:
+
+```text
+Cycle_Difference =
+    Invalid_Tag_Cycles - Valid_Tag_Cycles
+```
+
+The final summary records:
+
+- Equal-cycle pairs.
+- Different-cycle pairs.
+
+A difference in cycle counts is recorded for engineering investigation rather than automatically classified as a functional failure.
+
+Equal cycle counts in the tested cases do not establish constant-time behavior or resistance to timing, power, electromagnetic, or other side-channel attacks.
+
+## Aggregate Performance Statistics
+
+The report calculates separate statistics for positive and negative tests.
+
+Only passing tests contribute to the performance aggregates.
+
+The recorded statistics include:
+
+- Number of passing tests.
+- Total input payload bytes.
+- Total authenticated output bytes.
+- Cumulative processing cycles.
+- Minimum, maximum, and average cycles.
+- Aggregate input throughput.
+- Aggregate authenticated output throughput.
+- Total measured host transaction time.
+
+Aggregate throughput is calculated from the sum of payload bytes and the sum of measured cycles:
+
+```text
+Aggregate_Throughput [Mbit/s] =
+    (8 × Sum_Payload_Bytes × CLOCK_HZ)
+    / (Sum_Total_Cycles × 1,000,000)
+```
+
+This avoids incorrectly using an unweighted arithmetic average of individual transaction throughput values.
+
+## Simulation Reference Measurements
+
+The following values are reference measurements from previous RTL simulations at a nominal clock frequency of 100 MHz.
+
+They are not new Raspberry Pi hardware measurements.
+
+| KAT Count | AD bytes | Payload bytes | Total cycles | Processing time (ns) | Payload throughput (Mbit/s) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 35 | 350 | 0 |
+| 2 | 1 | 0 | 47 | 470 | 0 |
+| 34 | 0 | 1 | 35 | 350 | 22.86 |
+| 50 | 16 | 1 | 59 | 590 | 13.56 |
+| 529 | 0 | 16 | 47 | 470 | 272.34 |
+| 1089 | 32 | 32 | 95 | 950 | 269.47 |
+
+KAT Count 1089 applies to the encryption wrapper. Its payload length exceeds the current decryption wrapper's supported ciphertext length.
+
+For the complete simulation methodology and recorded results, see:
+
+[Simulation and Verification](../simulation/README.md)
+
+## Recommended Hardware Verification Sequence
+
+When the physical boards become available:
+
+1. Verify the FPGA and Raspberry Pi wiring.
+2. Confirm the selected GPIO configuration.
+3. Program the Performance encryption bitstream.
+4. Reset the FPGA.
+5. Run a single encryption KAT.
+6. Compare the hardware cycle measurements with simulation.
+7. Run a limited encryption regression.
+8. Run the complete encryption KAT set.
+9. Program the Performance decryption bitstream.
+10. Reset the FPGA.
+11. Run the single-case positive decryption test.
+12. Run the single-case negative decryption test.
+13. Run a limited multi-vector decryption regression.
+14. Run the complete supported positive/negative test set.
+15. Preserve the generated reports and hardware configuration information.
+
+The multi-vector utilities initialize each transaction independently without requesting a physical reset between every test.
+
+Repeated transaction behavior must be verified on the physical implementation.
+
+## Syntax Verification Without Hardware
+
+The Python source files can be checked without connecting the FPGA or installing the GPIO libraries on the development computer.
+
+From the repository root:
+
+```bash
+python -m py_compile software/encryption/ascon_kat_v2.py
+python -m py_compile software/decryption/test_ascon_decrypt_pi.py
+python -m py_compile software/decryption/test_ascon_decrypt_report.py
+```
+
+Use `python3` instead of `python` where required.
+
+Successful compilation verifies Python syntax only.
+
+It does not verify GPIO access, imported dependencies, functional correctness, performance-counter behavior, or physical hardware operation.
+
+Generated Python cache files should not be committed to the repository.
+
+Recommended `.gitignore` entries:
+
+```gitignore
+__pycache__/
+*.pyc
+*.pyo
+```
+
+## Comparison with Basic
+
+| Capability | Basic | Performance |
+|---|---|---|
+| Raspberry Pi GPIO communication | Supported | Supported |
+| Physical GPIO mapping | Same | Same |
+| Encryption KAT verification | Supported | Supported |
+| Authenticated-decryption verification | Supported | Supported |
+| Corrupted-tag rejection tests | Supported | Supported |
+| FPGA cycle-counter readback | Not supported | Supported |
+| Per-stage cycle measurements | Not supported | Supported |
+| FPGA latency calculation | Not supported | Supported |
+| FPGA throughput calculation | Not supported | Supported |
+| Host transaction timing | Not included | Supported |
+| Positive/negative cycle comparison | Not included | Supported |
+| Structured performance CSV reports | Not included | Supported |
+| Aggregate performance statistics | Not included | Supported |
+
+The Performance utilities require the matching Performance bitstream.
+
+Loading a Basic bitstream may result in zero cycle-counter readback and a verification error.
+
+## Reproducibility and Report Preservation
+
+For each physical hardware verification session, record:
+
+- Git branch, commit, and release tag.
+- FPGA bitstream identity and checksum.
+- Vivado version and implementation configuration.
+- FPGA clock frequency.
+- Raspberry Pi model and operating-system version.
+- Python, gpiozero, and lgpio versions.
+- XDC revision and wiring configuration.
+- GPIO hold time.
+- Reference KAT file and SHA-256 digest.
+- Exact execution command.
+- Selected KAT records.
+- Execution date.
+- Functional verification results.
+- Performance measurements.
+- Any errors, interruptions, or unsupported cases.
+
+The decryption report automatically records some of this information. The remaining build and hardware details must be recorded separately.
+
+Generated hardware reports should be preserved separately from synthesis, implementation, and simulation reports.
+
+Do not label expected or simulated results as measured hardware results.
+
+## Current Verification Status
+
+| Item | Status |
+|---|---|
+| Encryption Python utility | Prepared |
+| Single-case decryption Python utility | Prepared |
+| Multi-vector decryption report utility | Prepared |
+| GPIO register-map adaptation | Completed at source-design level |
+| Performance-counter support | Implemented in prepared software |
+| Python syntax verification | Pending confirmation |
+| Current-build Raspberry Pi execution | Pending |
+| Current-build encryption hardware regression | Pending |
+| Current-build decryption hardware regression | Pending |
+| Hardware/simulation performance comparison | Pending |
+
+Physical hardware verification is required before declaring the Performance software and FPGA combination fully validated.
+
+## Related Documentation
+
+- [Project Overview](../README.md)
+- [RTL Architecture](../rtl/README.md)
+- [Simulation and Verification](../simulation/README.md)
+- [FPGA Constraints and Wiring](../constraints/README.md)
+- [Build Automation](../scripts/README.md)
+- [Implementation Reports](../reports/README.md)
+
+---
+
+**Project:** ASCON FPGA Implementations  
+**Implementation:** Performance  
+**Git branch:** `performance`  
+**Target board:** Digilent Basys3  
+**Host controller:** Raspberry Pi 5  
+**Nominal clock:** 100 MHz  
+**Basic reference:** `basys3-basic-v1.1`  
+**Planned release:** `basys3-performance-v1.0`

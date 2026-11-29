@@ -1,49 +1,69 @@
-# ASCON FPGA Implementations
+# ASCON FPGA Implementations — Performance
 
 ## Project Overview
 
-This Electrical and Computer Engineering final project focuses on the design, implementation, verification, and performance evaluation of **ASCON AEAD-128 authenticated encryption and decryption hardware** using VHDL.
+This Electrical and Computer Engineering final project focuses on the design, implementation, verification, and performance evaluation of ASCON-AEAD128 authenticated encryption and decryption hardware using VHDL.
 
-The initial implementation platform is the **Digilent Basys 3 FPGA development board (Xilinx Artix-7)**, with a **Raspberry Pi 5** serving as an external GPIO-based control and verification host.
+The Performance implementation extends the Basic architecture with dedicated hardware instrumentation for measuring FPGA processing cycles, command execution latency, and cryptographic core activity.
 
-The project currently includes independently implemented encryption and decryption designs, reusable ASCON permutation components, board-level interfaces, simulation testbenches, automated verification scripts, and archived FPGA implementation reports.
+The initial implementation platform is the Digilent Basys3 FPGA development board (AMD Xilinx Artix-7), with a Raspberry Pi 5 serving as an external GPIO-based control and verification host.
 
-The verified starting point is preserved under the Git tag **`baseline-v1.0`**.
+Encryption and authenticated decryption are implemented as separate FPGA configurations using shared ASCON permutation components.
 
-The longer-term research objective is to investigate alternative hardware architectures, evaluate resource and performance trade-offs, and explore implementation portability across FPGA platforms and toolchains.
-
-**Shared-engine and dual-engine architectural comparisons remain planned research activities, not completed experimental results.**
+The Basic reference implementation is preserved under the Git tag `basys3-basic-v1.1`.
 
 ---
 
 ## Project Objectives
 
 1. Implement ASCON authenticated encryption and decryption in synthesizable VHDL.
-2. Verify functional correctness through simulation, testbenches, and known-answer tests (KATs).
-3. Integrate FPGA implementations with Raspberry Pi GPIO-based control and verification.
-4. Evaluate hardware resource utilization, timing, latency, throughput, and power estimates.
-5. Investigate shared-engine and separate-engine architectures.
-6. Establish reproducible development and verification workflows using Git and GitHub.
-7. Explore portability to additional FPGA platforms, including Intel FPGA devices.
+2. Verify functional correctness using known-answer tests (KATs), integration testbenches, and authentication-failure tests.
+3. Implement dedicated hardware performance-monitoring logic.
+4. Measure command execution cycles and cryptographic core activity.
+5. Integrate FPGA implementations with Raspberry Pi GPIO-based control and verification.
+6. Evaluate hardware resource utilization, timing, latency, throughput, and estimated power.
+7. Quantify the hardware overhead introduced by performance instrumentation.
+8. Establish reproducible simulation and FPGA implementation workflows.
+9. Investigate shared-engine and separate-engine architectures.
+10. Explore portability across additional FPGA platforms and toolchains.
 
-## Current Implementation Status
+## Implementation Variants
 
-| Component | Description | Status |
-|---|---|---|
-| Encryption core | ASCON authenticated encryption and tag generation | Implemented and verified |
-| Decryption core | ASCON authenticated decryption and tag verification | Implemented and verified |
-| Common permutation logic | Reusable package, round function, and permutation controller | Implemented |
-| Encryption interface | Basys 3 GPIO wrapper for Raspberry Pi communication | Implemented and hardware-tested |
-| Decryption interface | Basys 3 GPIO wrapper with authentication status and controlled plaintext release | Implemented and hardware-tested |
-| Verification environment | VHDL testbenches, KAT files, simulation scripts, and Python utilities | Implemented |
-| Baseline repository | Organized source tree, documentation, reports, and version tag | Completed — `baseline-v1.0` |
-| Shared-engine architecture | Unified encryption/decryption hardware investigation | Planned |
-| Dual-engine architecture | Separate-engine architectural investigation and comparison | Planned |
-| Additional FPGA platforms | Porting and comparative implementation | Planned |
+| Variant | Description |
+|---|---|
+| Basic | Reference encryption and authenticated-decryption implementations without dedicated performance counters |
+| Performance | Encryption and authenticated decryption with dedicated cycle-counting instrumentation |
+| Extended Decryption | Separate investigation of authenticated decryption for longer ciphertext transactions |
+
+This branch contains the **Performance implementation**.
+
+Shared-engine and dual-engine architectural comparisons remain planned research activities.
+
+---
+
+## Development Platform
+
+| Parameter | Configuration |
+|---|---|
+| FPGA board | Digilent Basys3 |
+| FPGA family | AMD Xilinx Artix-7 |
+| FPGA part | `xc7a35tcpg236-1` |
+| Target clock frequency | 100 MHz |
+| Target clock period | 10 ns |
+| Hardware description language | VHDL-2008 |
+| FPGA implementation tool | AMD Vivado 2024.1 |
+| Vivado software build | 5076996 |
+| Simulation tool | ModelSim |
+| External verification host | Raspberry Pi 5 |
+| External interface | Byte-oriented GPIO through PMOD connectors |
+
+The target clock frequency is a design constraint, not an independently measured maximum operating frequency.
+
+---
 
 ## ASCON Processing Architecture
 
-The ASCON permutation operates on a **320-bit internal state**, consisting of five 64-bit words.
+The ASCON permutation operates on a 320-bit internal state consisting of five 64-bit words.
 
 Each permutation round applies three transformations:
 
@@ -51,93 +71,638 @@ Each permutation round applies three transformations:
 - **pS:** Nonlinear substitution layer.
 - **pL:** Linear diffusion layer.
 
-The implementation separates the round function, permutation controller, algorithm-level control logic, and board-specific interfaces where practical.
+The architecture separates the permutation round, permutation controller, AEAD control logic, FPGA interface, and performance-monitoring logic.
 
-The reusable permutation components support the encryption and decryption implementations.
+The shared permutation datapath is reused across successive clock cycles and supports the required 8-round and 12-round permutations.
 
-See [`rtl/README.md`](rtl/README.md) for additional information about the RTL organization.
+### Architectural Hierarchy
+
+```text
+Raspberry Pi 5
+      |
+      | GPIO / PMOD
+      |
+FPGA Interface Wrapper
+      |
+      +----------------------------+
+      |                            |
+ASCON AEAD Core          ASCON_PERFORMANCE_MONITOR
+      |                            |
+ASCON_PERMUTATION           Command cycle counters
+      |                     Core latency counters
+ASCON_ROUND                 Core activity counters
+      |
+ascon_pack
+```
+
+This architecture represents either the encryption or the decryption configuration.
+
+The two wrappers are built independently and are not instantiated together in the current implementation.
+
+See [RTL Architecture](rtl/README.md) for additional details.
 
 ---
 
-## Verification Results
+## Performance Monitoring Architecture
 
-The following results were obtained during the development and verification of the baseline implementations.
+The dedicated `ASCON_PERFORMANCE_MONITOR` module provides synchronous, 32-bit cycle counters.
 
-| Verification activity | Recorded result | Scope |
+Two measurement levels are implemented:
+
+1. Wrapper-level command processing.
+2. Cryptographic core service intervals and active processing.
+
+### Wrapper-Level Metrics
+
+| Metric | Description |
+|---|---|
+| `LAST_CYCLES` | Processing cycles counted for the most recently completed command |
+| `TOTAL_CYCLES` | Accumulated command processing cycles within the current transaction |
+
+These counters are accessible through the external GPIO register interface.
+
+| Address | Register | Format |
 |---|---|---|
-| Encryption simulation KAT | **1,089 / 1,089 PASS** | Full encryption KAT |
-| Decryption simulation KAT | **1,089 / 1,089 PASS** | Full decryption KAT |
-| Encryption performance testbench | **24 / 24 PASS** | Recorded performance-oriented tests |
-| Decryption negative/authentication tests | **4,290 PASS, 0 FAIL** | Recorded negative-test suite |
-| Decryption wrapper integration | **8 PASS** | Valid and corrupted authentication cases |
-| Encryption Raspberry Pi / FPGA hardware KAT | **1,089 / 1,089 PASS** | Recorded hardware verification |
-| Decryption Raspberry Pi / FPGA hardware tests | **1,122 / 1,122 PASS** | 561 eligible vectors with valid and corrupted tags |
+| 54–57 | `LAST_CYCLES` | 32-bit unsigned, little-endian |
+| 58–61 | `TOTAL_CYCLES` | 32-bit unsigned, little-endian |
 
-### Verification Scope and Limitations
+The accumulated counter excludes Raspberry Pi GPIO transfer time and idle intervals between commands.
 
-The decryption wrapper currently supports a maximum of **16 ciphertext bytes per transaction**.
+### Core-Level Metrics
 
-In the recorded decryption hardware verification:
+| Metric | Description |
+|---|---|
+| `CORE_LAST_LATENCY` | Counted elapsed cycles within the most recent core service interval |
+| `CORE_LAST_ACTIVE` | Counted active processing cycles within the most recent core service interval |
+| `CORE_TOTAL_ACTIVE` | Accumulated active core processing cycles within the current transaction |
 
-- 561 eligible KAT vectors were exercised.
-- Both valid and corrupted authentication tags were tested.
-- 1,122 hardware test cases passed.
-- 528 longer KAT vectors were skipped because they exceeded the wrapper's transaction-length capability.
+The core-level measurements use the core handshake and activity signals rather than relying exclusively on wrapper FSM states.
 
-Skipped vectors are **not** counted as passed tests.
+The monitor captures pre-edge counter values at the corresponding stop events. Exact measurement boundaries are defined by the RTL and verified by the dedicated testbenches.
 
-The full decryption core simulation covers a broader set of vectors than the current hardware wrapper.
+### Measurement Accessibility
 
-Following repository reorganization, the full decryption core KAT was rerun successfully, with **1,089 / 1,089 passing**. Other recorded results should not be interpreted as evidence that every simulation script has been rerun from a fresh repository checkout.
+| Measurement | Simulation | External GPIO |
+|---|---|---|
+| `LAST_CYCLES` | Available | Available |
+| `TOTAL_CYCLES` | Available | Available |
+| `CORE_LAST_LATENCY` | Available | Not mapped |
+| `CORE_LAST_ACTIVE` | Available | Not mapped |
+| `CORE_TOTAL_ACTIVE` | Available | Not mapped |
 
-For additional information, see:
+Core-level counters are currently observed through internal simulation signals.
 
-- [`simulation/README.md`](simulation/README.md)
-- [`software/README.md`](software/README.md)
-- [`reports/README.md`](reports/README.md)
+Because these internal metrics are not exposed through the external interface, unused measurement logic may be removed during synthesis. Their physical preservation must not be assumed without examining the synthesized netlist.
+
+### Counter Limitations
+
+All measurement counters are 32-bit unsigned values.
+
+At 100 MHz, a continuously incrementing 32-bit counter wraps after approximately 42.95 seconds.
+
+The counters measure defined FPGA processing intervals rather than complete host-to-FPGA communication latency.
+
+---
+
+## Performance Evaluation Methodology
+
+For a clock frequency of 100 MHz:
+
+```text
+Clock period = 10 ns
+
+Processing time (ns) = Cycle count × 10
+
+Processing time (µs) = Cycle count / 100
+```
+
+For a nonzero processing interval:
+
+```text
+Effective processing throughput (bit/s) =
+    Payload bits × Clock frequency (Hz) / Measured cycles
+```
+
+Performance comparisons must specify:
+
+- Whether the measurement uses wrapper-level or core-level counters.
+- Associated-data length.
+- Plaintext or ciphertext length.
+- Initialization and finalization overhead.
+- Whether authentication processing is included.
+- Whether external communication time is included.
+
+The resulting throughput describes the selected processing interval.
+
+It must not be presented as end-to-end Raspberry Pi communication throughput unless GPIO transfer time is included.
+
+The Performance variant introduces measurement capabilities. It does not inherently accelerate the ASCON algorithm.
+
+---
+
+## Functional Capabilities
+
+### Encryption
+
+- 128-bit key and nonce.
+- Associated-data processing.
+- Plaintext processing in blocks of up to 16 bytes.
+- Multi-block message support.
+- Ciphertext generation.
+- 128-bit authentication-tag generation.
+- Wrapper-level performance measurements.
+
+### Authenticated Decryption
+
+- 128-bit key and nonce.
+- Associated-data processing.
+- Ciphertext processing.
+- Authentication-tag verification.
+- Controlled plaintext release.
+- Wrapper-level performance measurements.
+
+The current decryption wrapper supports a maximum of 16 ciphertext bytes per transaction.
+
+Multi-block associated data is supported. The standalone decryption core has broader processing capabilities than the current wrapper.
+
+Recovered plaintext must not be treated as authenticated until tag verification succeeds.
+
+Longer authenticated ciphertext transactions are investigated separately in the Extended Decryption branch.
+
+---
+
+## Simulation and Verification
+
+The Performance implementation includes eight simulation workflows.
+
+| Simulation workflow | Purpose | Recorded status |
+|---|---|---|
+| `run_monitor_core.do` | Performance monitor verification | Passed |
+| `run_v2_full.do` | Full encryption KAT regression | Passed |
+| `run_v2_perf.do` | Encryption performance regression | Passed |
+| `run_core_metrics_encrypt.do` | Encryption core-level metrics | Passed |
+| `run_decrypt.do` | Full decryption-core KAT regression | Passed |
+| `run_decrypt_negative.do` | Authentication and corrupted-input tests | Passed |
+| `run_wrapper_decrypt.do` | Decryption wrapper integration | Passed |
+| `run_core_metrics_decrypt.do` | Decryption core-level metrics | Passed |
+
+The simulation testbenches using VHDL-2008 hierarchical external aliases were updated to place the alias declarations inside the relevant scoreboard processes.
+
+The recorded simulation-verification commit is:
+
+```text
+5d6ef72aeeade395f34c7c4200e302fb73da1f0e
+```
+
+These testbench changes did not modify synthesizable RTL.
+
+### Recorded Functional Results
+
+| Verification activity | Recorded result |
+|---|---|
+| Full encryption KAT | 1,089 passing cases |
+| Full decryption-core KAT | 1,089 passing cases |
+| Encryption performance regression | 24 passing cases |
+| Decryption wrapper integration | 8 passing cases |
+| Core-level performance monitoring | Encryption and decryption suites passed |
+| Negative authentication testing | Valid and corrupted-input modes exercised |
+
+Earlier development records also document 4,290 passing negative-suite cases across four modes.
+
+The encryption regression script has been updated to include the required performance-monitor compilation dependency.
+
+Independent execution of every script from a clean simulation library remains part of the final reproducibility review.
+
+### Running the Simulations
+
+From the repository root, execute the required script in the ModelSim Transcript window.
+
+```tcl
+do simulation/common/run_monitor_core.do
+
+do simulation/encryption/run_v2_full.do
+do simulation/encryption/run_v2_perf.do
+do simulation/encryption/run_core_metrics_encrypt.do
+
+do simulation/decryption/run_decrypt.do
+do simulation/decryption/run_decrypt_negative.do
+do simulation/decryption/run_wrapper_decrypt.do
+do simulation/decryption/run_core_metrics_decrypt.do
+```
+
+Encryption and decryption wrapper simulations must be compiled separately because both wrappers declare an entity named `wrapper`.
+
+Use a clean, correctly mapped simulation library when switching between implementations.
+
+See [Simulation and Verification](simulation/README.md) for execution commands, test coverage, and detailed results.
+
+---
+
+## Representative Simulation Performance Results
+
+The following examples illustrate recorded encryption cycle counts.
+
+| KAT Count | AD bytes | Plaintext bytes | Wrapper total cycles | Core total active cycles |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 0 | 35 | 33 |
+| 34 | 0 | 1 | 35 | 33 |
+| 529 | 0 | 16 | 47 | 45 |
+| 561 | 32 | 16 | 83 | 79 |
+| 562 | 0 | 17 | 47 | 44 |
+| 1057 | 0 | 32 | 59 | 56 |
+| 1089 | 32 | 32 | 95 | 90 |
+
+### Representative Latency and Throughput
+
+Using the recorded wrapper-level transaction cycle counts at 100 MHz:
+
+| KAT Count | Payload bytes | Total cycles | Processing latency | Effective payload throughput |
+|---|---:|---:|---:|---:|
+| 34 | 1 | 35 | 350 ns | 22.86 Mbit/s |
+| 529 | 16 | 47 | 470 ns | 272.34 Mbit/s |
+| 561 | 16 | 83 | 830 ns | 154.22 Mbit/s |
+| 562 | 17 | 47 | 470 ns | 289.36 Mbit/s |
+| 1057 | 32 | 59 | 590 ns | 433.90 Mbit/s |
+| 1089 | 32 | 95 | 950 ns | 269.47 Mbit/s |
+
+These are simulation-derived cycle counts and calculated processing metrics, not physical FPGA timing measurements.
+
+The differences between wrapper and core measurements reflect their respective measurement boundaries and control overhead.
+
+The complete performance regression and measurement definitions are documented separately in the simulation environment.
 
 ---
 
 ## FPGA Implementation Results
 
-### Development Platform
+New independent Vivado builds were completed for both Performance configurations on November 29, 2026.
 
-- **Development board:** Digilent Basys 3
-- **FPGA device:** Xilinx Artix-7 XC7A35T-1CPG236C
-- **Clock constraint:** 100 MHz (10 ns)
-- **Implementation tool:** AMD Vivado 2024.1
-- **Simulation tool:** ModelSim – Intel FPGA Starter Edition 2020.1
+### Build Provenance
 
-### Recorded Post-Implementation Results
+| Parameter | Value |
+|---|---|
+| Git branch | `performance` |
+| Source commit | `5d6ef72aeeade395f34c7c4200e302fb73da1f0e` |
+| Vivado version | 2024.1 |
+| FPGA part | `xc7a35tcpg236-1` |
+| Target frequency | 100 MHz |
+| Top-level entity | `wrapper` |
 
-| Metric | Encryption | Decryption |
+| Operation | Build ID | Vivado project |
+|---|---|---|
+| Encryption | `20261129_144449` | `ASCON_Performance_Encryption` |
+| Decryption | `20261129_145935` | `ASCON_Performance_Decryption` |
+
+The source commit must be interpreted together with the working-tree status recorded in the corresponding build metadata.
+
+Both builds completed synthesis, implementation, routing, report generation, and bitstream generation.
+
+### Post-Route Resource Utilization
+
+| Resource | Encryption | Decryption |
 |---|---:|---:|
-| LUTs | 1,986 | 2,159 |
+| Slice LUTs | 1,956 | 2,132 |
+| LUT utilization | 9.40% | 10.25% |
 | Flip-Flops | 2,521 | 2,540 |
-| Occupied Slices | 726 | 743 |
-| Worst Negative Slack (WNS) | +2.439 ns | +2.707 ns |
-| Total Negative Slack (TNS) | 0 ns | 0 ns |
-| Clock constraint | 100 MHz | 100 MHz |
+| Flip-Flop utilization | 6.06% | 6.11% |
+| Occupied Slices | 686 | 733 |
+| SLICEL | 555 | 621 |
+| SLICEM | 131 | 112 |
+| Control Sets | 70 | 85 |
+| DSP | 0 | 0 |
+| Block RAM | 0 | 0 |
+| Bonded I/O | 26 | 26 |
 
-These are recorded implementation results for the corresponding designs and should not be interpreted as the resource requirements of a combined dual-engine implementation.
+These results describe the complete wrapper-based implementations rather than the standalone cryptographic cores.
 
-### Timing Considerations
+### Post-Route Timing Results
 
-The archived routed timing reports indicate that the specified internal timing constraints were satisfied at the 100 MHz target.
+| Timing metric | Encryption | Decryption |
+|---|---:|---:|
+| Target clock frequency | 100 MHz | 100 MHz |
+| Clock period | 10 ns | 10 ns |
+| Setup WNS | +2.533 ns | +2.543 ns |
+| Setup TNS | 0 ns | 0 ns |
+| Hold WHS | +0.009 ns | +0.011 ns |
+| Hold THS | 0 ns | 0 ns |
+| Setup failing endpoints | 0 | 0 |
+| Hold failing endpoints | 0 | 0 |
+| Estimated Fmax | 133.92 MHz | 134.10 MHz |
+| DRC violations | 0 | 0 |
 
-However, external GPIO input/output timing is not fully constrained. In particular, the available reports identify missing input and output delay constraints.
+Both routed implementations meet the existing user-specified timing constraints.
 
-Therefore, these results do **not** constitute complete timing sign-off for the external GPIO interface.
+The estimated maximum clock frequencies are derived from post-route setup slack:
 
-A 100 MHz clock constraint also does not establish an independently measured maximum operating frequency.
+```text
+Estimated Fmax (MHz) = 1000 / (10 - WNS)
+```
 
-### Power Evaluation
+These values are analytical estimates, not independently verified operating frequencies.
 
-The archived decryption implementation includes an estimated total power of approximately **0.120 W**.
+### Estimated On-Chip Power
 
-This is a tool-generated estimate with limited confidence, not a direct physical measurement of FPGA board power consumption.
+| Power metric | Encryption | Decryption |
+|---|---:|---:|
+| Total estimated power | 112 mW | 120 mW |
+| Static power | 72 mW | 72 mW |
+| Dynamic power | 40 mW | 48 mW |
+| Estimation confidence | Low | Low |
 
-Future architectural comparisons should use consistent implementation settings and measurement methodologies.
+Power values are Vivado estimates rather than physical FPGA or board power measurements.
+
+### Implementation Reports
+
+- [Encryption build reports](reports/encryption/20261129_144449/)
+- [Decryption build reports](reports/decryption/20261129_145935/)
+- [Detailed implementation analysis](reports/README.md)
+
+Each build produces 17 Vivado reports and one build metadata file, for a total of 36 archived report and metadata files.
+
+---
+
+## Comparison with the Basic Implementation
+
+The Basic reference implementation is preserved under:
+
+`basys3-basic-v1.1`
+
+The following comparison uses post-route implementation results.
+
+| Metric | Basic ENC | Basic DEC | Performance ENC | Performance DEC |
+|---|---:|---:|---:|---:|
+| LUTs | 1,899 | 2,069 | 1,956 | 2,132 |
+| Flip-Flops | 2,425 | 2,444 | 2,521 | 2,540 |
+| Occupied Slices | 667 | 684 | 686 | 733 |
+| Control Sets | 67 | 82 | 70 | 85 |
+| WNS (ns) | 2.052 | 2.868 | 2.533 | 2.543 |
+| WHS (ns) | 0.021 | 0.034 | 0.009 | 0.011 |
+| TNS (ns) | 0 | 0 | 0 | 0 |
+| THS (ns) | 0 | 0 | 0 | 0 |
+| Estimated Fmax (MHz) | 125.82 | 140.21 | 133.92 | 134.10 |
+| Estimated power (mW) | 112 | 119 | 112 | 120 |
+| DSP | 0 | 0 | 0 | 0 |
+| Block RAM | 0 | 0 | 0 | 0 |
+| Bonded I/O | 26 | 26 | 26 | 26 |
+| DRC violations | 0 | 0 | 0 | 0 |
+
+### Performance Instrumentation Overhead
+
+| Resource | Encryption increase | Decryption increase |
+|---|---:|---:|
+| LUTs | +57 (+3.00%) | +63 (+3.04%) |
+| Flip-Flops | +96 (+3.96%) | +96 (+3.93%) |
+| Occupied Slices | +19 (+2.85%) | +49 (+7.16%) |
+| Control Sets | +3 (+4.48%) | +3 (+3.66%) |
+| Additional I/O | 0 | 0 |
+
+### Performance Monitor Hierarchical Utilization
+
+| Resource | Encryption | Decryption |
+|---|---:|---:|
+| Monitor LUTs | 158 | 163 |
+| Monitor Flip-Flops | 96 | 96 |
+
+The additional 96 flip-flops are consistent with the three 32-bit command-level monitoring registers:
+
+```text
+active_count : 32 bits
+last_count   : 32 bits
+total_count  : 32 bits
+----------------------
+Total        : 96 bits
+```
+
+The monitor's hierarchical LUT utilization differs from the net LUT increase of the complete design because synthesis and physical implementation may optimize logic across module boundaries.
+
+### Engineering Findings
+
+- Total LUT and flip-flop overhead remains below 4% in both Performance configurations.
+- The performance monitor adds exactly 96 flip-flops to each complete implementation relative to Basic.
+- All four implementations meet the existing internal timing constraints at 100 MHz.
+- The monitoring extension does not require additional GPIO pins.
+- No DSP or block RAM resources are required.
+- Encryption critical paths are dominated by routing delay.
+- Decryption critical paths contain deeper combinational logic.
+- The Basys3 device retains substantial unused resources for further development.
+
+The differences in estimated maximum frequency do not establish that performance instrumentation directly accelerates or slows down the cryptographic algorithm.
+
+Detailed hierarchical utilization, critical-path analysis, power estimates, and timing comparisons are available in [Implementation Reports](reports/README.md).
+
+---
+
+## Timing, CDC, and Power Limitations
+
+The Raspberry Pi GPIO interface is asynchronous relative to the FPGA system clock.
+
+The current XDC files define the internal clock, pin assignments, and electrical I/O standards but do not establish complete external interface timing constraints.
+
+Both Performance implementations report:
+
+- 17 input ports without input-delay constraints.
+- 8 output ports without output-delay constraints.
+- 25 `TIMING-18` methodology warnings.
+- No reported DRC violations.
+- No reported unconstrained internal endpoints.
+
+Positive timing slack does not independently establish complete external GPIO timing closure or CDC safety.
+
+The absence of reported CDC paths must not be interpreted as proof that all asynchronous interface risks have been eliminated.
+
+Estimated on-chip power values are based on assumed switching activity and have low estimation confidence.
+
+Further verification requires hardware testing, external interface analysis, and representative switching-activity measurements.
+
+---
+
+## Automated FPGA Build Workflow
+
+Dedicated Vivado Tcl scripts are provided for both configurations:
+
+```text
+scripts/build_encrypt.tcl
+scripts/build_decrypt.tcl
+```
+
+The automated build workflow includes:
+
+1. Git executable and branch verification.
+2. Source commit identification.
+3. Vivado project and FPGA part verification.
+4. Source-file and empty-project checks.
+5. Local RTL and XDC snapshot creation.
+6. VHDL-2008 configuration.
+7. Synthesis and synthesis report generation.
+8. Implementation and routing.
+9. Post-route report generation.
+10. Design checkpoint generation.
+11. Bitstream generation.
+12. Build metadata generation.
+
+### Running the Encryption Build
+
+Create a fresh, empty Vivado RTL project with the following settings:
+
+```text
+Project name: ASCON_Performance_Encryption
+FPGA part:    xc7a35tcpg236-1
+```
+
+Run the following command in the Vivado Tcl Console, adjusting the repository path if necessary:
+
+```tcl
+source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_encrypt.tcl"
+```
+
+### Running the Decryption Build
+
+Create a separate, fresh, empty Vivado RTL project:
+
+```text
+Project name: ASCON_Performance_Decryption
+FPGA part:    xc7a35tcpg236-1
+```
+
+Run:
+
+```tcl
+source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_decrypt.tcl"
+```
+
+The scripts require the `performance` branch and the corresponding dedicated project.
+
+Timestamped output directories prevent accidental overwriting of existing reference artifacts.
+
+The Vivado projects, local source snapshots, and design checkpoints are maintained outside the Git repository.
+
+See [Automated Build Scripts](scripts/README.md) for the complete workflow.
+
+---
+
+## Generated Bitstreams
+
+The following bitstreams were generated by the November 29, 2026 builds.
+
+| Operation | Bitstream | Reported size |
+|---|---|---:|
+| Encryption | [ascon_performance_encrypt.bit](bitstreams/encryption/20261129_144449/ascon_performance_encrypt.bit) | 2,192,115 bytes |
+| Decryption | [ascon_performance_decrypt.bit](bitstreams/decryption/20261129_145935/ascon_performance_decrypt.bit) | 2,192,115 bytes |
+
+The bitstreams target the Digilent Basys3 FPGA board and must be programmed separately.
+
+Successful bitstream generation is recorded in the build metadata.
+
+Binary artifact integrity and repository availability must be confirmed before publishing the reference release.
+
+Physical hardware verification of the newly generated bitstreams remains pending.
+
+See [Bitstream Archive](bitstreams/README.md) for programming instructions, provenance, and verification status.
+
+---
+
+## Raspberry Pi Hardware Verification
+
+The Raspberry Pi 5 serves as an external control and verification host.
+
+The host communicates with the FPGA through:
+
+- An 8-bit input-data bus.
+- An 8-bit output-data bus.
+- A 6-bit address bus.
+- Read and write control strobes.
+- A common ground connection.
+
+The Performance implementation retains the external pin assignments of the Basic implementation.
+
+### Performance Verification Software
+
+| Script | Purpose |
+|---|---|
+| `software/encryption/ascon_kat_v2.py` | Encryption KAT regression and performance measurements |
+| `software/decryption/test_ascon_decrypt_pi.py` | Individual positive and negative decryption tests |
+| `software/decryption/test_ascon_decrypt_report.py` | Automated decryption regression and performance report generation |
+
+The software is designed to retrieve the exposed FPGA cycle counters and distinguish FPGA processing metrics from host-side transaction measurements.
+
+The updated scripts require syntax verification and physical hardware testing.
+
+### Software Dependencies
+
+On Raspberry Pi OS:
+
+```bash
+sudo apt update
+sudo apt install python3-gpiozero python3-lgpio
+```
+
+Python 3.10 or later is recommended for the current scripts.
+
+### Encryption Verification
+
+From the repository root:
+
+```bash
+python3 software/encryption/ascon_kat_v2.py \
+    verification/KAT/LWC_AEAD_KAT_128_128.txt \
+    --limit 1089
+```
+
+### Individual Decryption Verification
+
+Valid authentication tag:
+
+```bash
+python3 software/decryption/test_ascon_decrypt_pi.py
+```
+
+Corrupted authentication tag:
+
+```bash
+python3 software/decryption/test_ascon_decrypt_pi.py --negative
+```
+
+### Full Supported Decryption Regression
+
+```bash
+python3 software/decryption/test_ascon_decrypt_report.py \
+    verification/KAT/LWC_AEAD_KAT_128_128.txt \
+    --max-cases 561 \
+    --negative \
+    --revision basys3-performance-v1.0 \
+    --output ascon_decrypt_full.txt \
+    --csv ascon_decrypt_full.csv
+```
+
+Use the actual verified revision identifier when recording hardware results.
+
+### Planned Hardware Test Coverage
+
+| Test | Planned cases |
+|---|---:|
+| Encryption KAT | 1,089 |
+| Valid authenticated decryption | 561 |
+| Invalid-tag decryption | 561 |
+| Total individual hardware tests | 2,211 |
+
+The decryption wrapper supports 561 of the 1,089 KAT vectors because of its 16-byte ciphertext limit.
+
+The remaining 528 longer vectors are outside the current wrapper's supported scope and must not be counted as passing tests.
+
+### Historical Hardware Results
+
+Earlier project records document:
+
+- 1,089 out of 1,089 passing encryption hardware tests.
+- 561 passing valid-tag decryption tests.
+- 561 passing corrupted-tag decryption tests.
+- 1,122 out of 1,122 passing individual decryption hardware tests.
+
+These historical results are not automatically attributed to the November 29, 2026 bitstreams.
+
+The current Performance reference builds require independent physical hardware verification.
+
+See [Raspberry Pi Software](software/README.md) and [FPGA Constraints](constraints/README.md) for detailed instructions.
 
 ---
 
@@ -146,86 +711,200 @@ Future architectural comparisons should use consistent implementation settings a
 ```text
 ASCON-FPGA-Implementations/
 ├── rtl/
-│   ├── common/           # Shared ASCON components
-│   ├── encryption/       # Encryption top level
-│   ├── decryption/       # Decryption top level
-│   └── interfaces/       # FPGA board/host wrappers
+│   ├── common/
+│   │   ├── ascon_pack.vhd
+│   │   ├── ASCON_ROUND.vhd
+│   │   ├── ASCON_PERMUTATION.vhd
+│   │   └── ASCON_PERFORMANCE_MONITOR.vhd
+│   ├── encryption/
+│   │   └── ASCON_TOP_LEVEL.vhd
+│   ├── decryption/
+│   │   └── ASCON_DECRYPT_TOP_LEVEL.vhd
+│   ├── interfaces/
+│   │   ├── wrapper_encrypt.vhd
+│   │   └── wrapper_decrypt.vhd
+│   └── README.md
 ├── simulation/
-│   ├── encryption/       # Encryption testbenches and scripts
-│   └── decryption/       # Decryption testbenches and scripts
+│   ├── common/
+│   ├── encryption/
+│   ├── decryption/
+│   └── README.md
 ├── software/
-│   ├── encryption/       # Raspberry Pi encryption tests
-│   └── decryption/       # Raspberry Pi decryption tests
-├── constraints/          # Basys 3 XDC constraints
+│   ├── encryption/
+│   │   └── ascon_kat_v2.py
+│   ├── decryption/
+│   │   ├── test_ascon_decrypt_pi.py
+│   │   └── test_ascon_decrypt_report.py
+│   └── README.md
+├── constraints/
+│   ├── basys3_encrypt.xdc
+│   ├── basys3_decrypt.xdc
+│   └── README.md
 ├── verification/
-│   └── KAT/              # Known-answer test vectors
+│   └── KAT/
+│       └── LWC_AEAD_KAT_128_128.txt
 ├── reports/
-│   ├── encryption/       # Encryption results and Vivado reports
-│   ├── decryption/       # Decryption results and Vivado reports
-│   └── comparisons/      # Future comparative analysis
-├── docs/                 # Technical documentation
-├── boards/               # Board-specific documentation
-├── scripts/              # Supporting utilities
+│   ├── encryption/
+│   │   └── 20261129_144449/
+│   ├── decryption/
+│   │   └── 20261129_145935/
+│   └── README.md
+├── bitstreams/
+│   ├── encryption/
+│   │   └── 20261129_144449/
+│   │       └── ascon_performance_encrypt.bit
+│   ├── decryption/
+│   │   └── 20261129_145935/
+│   │       └── ascon_performance_decrypt.bit
+│   └── README.md
+├── scripts/
+│   ├── build_encrypt.tcl
+│   ├── build_decrypt.tcl
+│   └── README.md
+├── docs/
+├── boards/
 ├── .gitignore
 └── README.md
 ```
+
+This tree describes the intended Performance reference release structure.
+
+Generated artifacts, script locations, and documentation links must be confirmed during the final repository review.
+
+---
 
 ## Documentation Guide
 
 | Location | Contents |
 |---|---|
-| [`rtl/README.md`](rtl/README.md) | VHDL modules and interfaces |
-| [`simulation/README.md`](simulation/README.md) | Testbenches, simulation scripts, and verification |
-| [`constraints/README.md`](constraints/README.md) | FPGA pin mapping and timing constraints |
-| [`software/README.md`](software/README.md) | Raspberry Pi Python verification scripts |
-| [`reports/README.md`](reports/README.md) | Verification, utilization, timing, and power results |
-| [`docs/README.md`](docs/README.md) | Technical documentation index |
-| [`docs/development_environment.md`](docs/development_environment.md) | Tool versions, development environment, and reproducibility |
+| [rtl/README.md](rtl/README.md) | VHDL architecture, interfaces, and performance-monitoring logic |
+| [simulation/README.md](simulation/README.md) | Testbenches, simulation workflows, and verification |
+| [constraints/README.md](constraints/README.md) | FPGA pin assignments and timing constraints |
+| [software/README.md](software/README.md) | Raspberry Pi verification and performance measurements |
+| [scripts/README.md](scripts/README.md) | Automated development and FPGA build workflows |
+| [reports/README.md](reports/README.md) | FPGA implementation results and engineering analysis |
+| [bitstreams/README.md](bitstreams/README.md) | Generated bitstreams and FPGA programming instructions |
+| [docs/README.md](docs/README.md) | Technical documentation index |
+| [docs/development_environment.md](docs/development_environment.md) | Development tools and reproducibility |
+| [boards/README.md](boards/README.md) | Board-specific documentation |
 
 ---
 
-## Version Control and Baseline
+## Version Control
 
-The project is maintained using Git and GitHub.
+The project uses Git and GitHub to preserve independent implementation variants and reproducible reference revisions.
 
-### Baseline Version
+### Reference Tags
 
-**Tag: `baseline-v1.0`**
+| Tag | Purpose |
+|---|---|
+| `basys3-original-baseline-v1.0` | Original project development baseline |
+| `basys3-basic-v1.0` | Initial simulation-verified Basic implementation |
+| `basys3-basic-v1.1` | Complete documented Basic reference implementation |
+| `basys3-performance-v1.0` | Planned Performance reference release |
+| `basys3-extended-decryption-v1.0` | Planned Extended Decryption reference release |
 
-This version preserves the organized encryption and decryption implementations, verification infrastructure, FPGA constraints, archived reports, and technical documentation.
+The Performance reference release will preserve the documented RTL, simulation workflows, software, constraints, build scripts, implementation reports, and generated bitstreams.
 
-The baseline serves as a reference point for subsequent architectural development and comparative analysis.
+The release tag will be created after completing the final repository and artifact review.
 
-Future implementations should be evaluated against this baseline using consistent verification and reporting procedures.
+Physical hardware verification may be completed subsequently and must be documented separately.
+
+### Tag Naming Convention
+
+```text
+<platform>-<implementation>-v<major>.<minor>
+```
+
+---
+
+## Current Implementation Status
+
+| Component | Status |
+|---|---|
+| Encryption RTL | Implemented and simulation verified |
+| Decryption RTL | Implemented and simulation verified |
+| Shared permutation datapath | Implemented |
+| Performance monitor | Implemented and simulation verified |
+| Wrapper-level cycle measurements | Implemented and simulation verified |
+| Core-level measurements | Implemented and simulation verified |
+| Eight simulation workflows | Recorded passing results |
+| Independent clean-library simulation review | Pending |
+| Raspberry Pi verification scripts | Prepared |
+| Python syntax verification | Pending confirmation |
+| Automated Vivado build scripts | Implemented and executed successfully |
+| Encryption synthesis and implementation | Completed |
+| Decryption synthesis and implementation | Completed |
+| Internal timing at 100 MHz | Constraints met |
+| Implementation reports | Generated and analyzed |
+| Basic versus Performance comparison | Completed |
+| Reference bitstream generation | Completed |
+| Binary artifact integrity verification | Pending confirmation |
+| Current-build hardware verification | Pending |
+| Current-build hardware performance measurements | Pending |
+| Final repository review | Pending |
+| Performance reference tag | Pending |
 
 ---
 
 ## Reproducibility and Current Limitations
 
-- The repository source tree has been reorganized. Not all simulation and build flows have been rerun from a fresh checkout.
-- The full decryption KAT was successfully rerun after the repository reorganization.
-- The encryption and decryption board wrappers define the same VHDL entity name, `wrapper`; they should be compiled in separate configurations or compilation libraries.
-- External GPIO timing is not fully constrained by the current XDC files.
-- Hardware decryption testing is currently limited to ciphertext transactions of up to 16 bytes.
-- Archived power results are estimates rather than direct board measurements.
-- Architectural comparisons and additional FPGA platform implementations have not yet been completed.
+- Encryption and decryption wrappers both define the entity `wrapper` and must be compiled separately.
+- Simulation verification does not establish physical FPGA correctness.
+- Core-level metrics are not currently accessible through the external GPIO interface.
+- Unused internal monitoring logic may be optimized away during synthesis.
+- External GPIO timing is not fully constrained.
+- The current decryption wrapper supports up to 16 ciphertext bytes per transaction.
+- FPGA processing-cycle measurements exclude host communication overhead.
+- Estimated maximum clock frequencies require independent validation.
+- Vivado power estimates have low confidence and are not measured board power.
+- Historical hardware results require revision-specific provenance before being attributed to the current build.
+- The newly generated bitstreams require physical hardware verification.
+- Side-channel resistance and cryptographic security certification are outside the current verification scope.
+
+---
 
 ## Future Development
 
-1. Complete reproducibility checks for the baseline simulation and build workflows.
-2. Establish consistent methods for measuring latency, throughput, resource utilization, timing, and power.
-3. Design and implement a shared encryption/decryption engine.
-4. Investigate separate-engine and combined-engine architectures.
-5. Compare architectural alternatives against the verified baseline.
-6. Extend hardware capabilities and verification coverage.
-7. Explore additional FPGA families and toolchains.
-8. Document experimental results and engineering trade-offs.
+### Short-Term Objectives
+
+1. Complete the final repository and artifact review.
+2. Verify Python script syntax and dependencies.
+3. Preserve the Performance reference release using a Git tag.
+4. Complete the clean-library simulation reproducibility review.
+5. Program the new bitstreams onto the Basys3 board.
+6. Execute the complete supported hardware KAT regressions.
+7. Collect FPGA and host-side performance measurements.
+
+### Architectural and Engineering Extensions
+
+1. Investigate extended multi-block authenticated decryption.
+2. Evaluate shared-engine and separate-engine architectures.
+3. Improve external GPIO timing and CDC verification.
+4. Investigate high-fanout control-signal optimization.
+5. Analyze authentication-dependent critical paths.
+6. Perform frequency-sweep implementation experiments.
+7. Improve power estimation using representative switching activity.
+8. Perform physical FPGA power measurements.
+
+### Cross-Platform Development
+
+1. Port the ASCON architecture to additional FPGA families.
+2. Evaluate alternative FPGA development tools.
+3. Compare resource utilization across FPGA architectures.
+4. Compare latency, throughput, timing, and power.
+5. Investigate platform-independent and platform-specific architectural optimizations.
 
 ---
 
 **Project type:** Electrical / Computer Engineering Final Project  
-**Hardware description language:** VHDL  
-**Algorithm:** ASCON AEAD-128  
-**Initial hardware platform:** Digilent Basys 3 (Xilinx Artix-7)  
+**Algorithm:** ASCON-AEAD128  
+**Hardware description language:** VHDL-2008  
+**Implementation variant:** Performance  
+**Hardware platform:** Digilent Basys3 — AMD Xilinx Artix-7  
 **External verification host:** Raspberry Pi 5  
-**Baseline version:** `baseline-v1.0`
+**Git branch:** `performance`  
+**Reference implementation:** `basys3-basic-v1.1`  
+**Implementation status:** Encryption and decryption completed  
+**Current hardware verification:** Pending  
+**Planned release:** `basys3-performance-v1.0`
