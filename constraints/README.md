@@ -423,22 +423,11 @@ For each Extended Decryption reference build:
 
 ## 17. Current Verification Status
 
-| Verification activity | Status |
-|---|---|
-| Encryption XDC comparison | Completed |
-| Decryption XDC comparison | Completed |
-| Comparison against Basic | Identical |
-| Comparison against Performance | Identical |
-| FPGA package pin mapping | Unchanged |
-| Internal clock constraint | Unchanged |
-| Additional GPIO requirements | None |
-| Extended Decryption host integration | Pending verification |
-| Release-specific synthesis | Pending |
-| Release-specific implementation | Pending |
-| Post-route timing analysis | Pending |
-| CDC and timing coverage review | Pending |
-| Release-specific bitstream generation | Pending |
-| Physical FPGA verification | Pending |
+| Release-specific synthesis | Passed |
+| Release-specific implementation | Passed |
+| Post-route timing analysis | Completed |
+| CDC and timing coverage review | Partial — external interface timing validation pending |
+| Release-specific bitstream generation | Completed |
 
 The XDC files remain unchanged during Extended Decryption release preparation.
 

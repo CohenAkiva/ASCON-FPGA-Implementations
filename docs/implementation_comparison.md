@@ -531,3 +531,11 @@ All six implementations satisfy the specified 100 MHz timing constraints on the 
 The results establish the implementation feasibility of the proposed architectures and provide a quantitative foundation for future performance measurements, security improvements, and cross-platform FPGA research.
 
 Physical validation and workload-specific performance measurements remain necessary to complete the experimental evaluation.
+
+### Note on Reported Slice Availability
+
+Vivado 2024.1 reports 8,150 available slices, whereas the XC7A35T device organization corresponds to 5,200 physical slices.
+
+The reason for this discrepancy has not been established. The original reports are preserved without modification.
+
+Architectural comparisons are based on absolute occupied slice counts. Reported slice utilization percentages should not be interpreted as independently verified physical device utilization.

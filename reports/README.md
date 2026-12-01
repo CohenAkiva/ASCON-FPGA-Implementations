@@ -370,3 +370,11 @@ Compared with Basic decryption, the observed implementation requires approximate
 The results demonstrate the hardware feasibility of the proposed architecture under the Trusted Replay assumption.
 
 Physical hardware validation, external interface verification, and execution-time measurements remain necessary before the implementation can be considered fully validated.
+
+### Note on Reported Slice Availability
+
+Vivado 2024.1 reports 8,150 available slices, whereas the XC7A35T device organization corresponds to 5,200 physical slices.
+
+The reason for this discrepancy has not been established. The original reports are preserved without modification.
+
+Architectural comparisons are based on absolute occupied slice counts. Reported slice utilization percentages should not be interpreted as independently verified physical device utilization.
