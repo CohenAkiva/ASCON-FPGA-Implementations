@@ -1,231 +1,558 @@
 # ASCON FPGA Implementations
 
-## Project Overview
+![HDL](https://img.shields.io/badge/HDL-VHDL--2008-blue)
+![Algorithm](https://img.shields.io/badge/Algorithm-ASCON-green)
+![FPGA](https://img.shields.io/badge/FPGA-Xilinx%20Artix--7-orange)
+![Tools](https://img.shields.io/badge/Tools-Vivado%20%7C%20ModelSim-blue)
+![Host](https://img.shields.io/badge/Host-Raspberry%20Pi%205-red)
+![Project](https://img.shields.io/badge/Project-Engineering%20Research-purple)
 
-This Electrical and Computer Engineering final project focuses on the design, implementation, verification, and performance evaluation of **ASCON AEAD-128 authenticated encryption and decryption hardware** using VHDL.
+## 1. Project Overview
 
-The initial implementation platform is the **Digilent Basys 3 FPGA development board (Xilinx Artix-7)**, with a **Raspberry Pi 5** serving as an external GPIO-based control and verification host.
+This Electrical and Computer Engineering final project investigates the design, implementation, verification, and performance evaluation of ASCON authenticated encryption and decryption architectures on FPGA platforms.
 
-The project currently includes independently implemented encryption and decryption designs, reusable ASCON permutation components, board-level interfaces, simulation testbenches, automated verification scripts, and archived FPGA implementation reports.
+The project combines cryptographic algorithm implementation, digital hardware design, hardware-software integration, functional verification, and comparative engineering analysis.
 
-The verified starting point is preserved under the Git tag **`baseline-v1.0`**.
+The initial implementation platform is the Digilent Basys 3 development board, based on the Xilinx Artix-7 FPGA family. A Raspberry Pi 5 serves as an external control, communication, and verification platform.
 
-The longer-term research objective is to investigate alternative hardware architectures, evaluate resource and performance trade-offs, and explore implementation portability across FPGA platforms and toolchains.
+The research is organized around multiple independently maintained hardware implementations, each addressing a different engineering objective:
 
-**Shared-engine and dual-engine architectural comparisons remain planned research activities, not completed experimental results.**
+- Establishing a functional reference architecture.
+- Introducing hardware performance measurement capabilities.
+- Extending authenticated decryption to multi-block ciphertext transactions.
+- Investigating alternative cryptographic hardware architectures.
+- Evaluating portability across FPGA families and development toolchains.
 
----
-
-## Project Objectives
-
-1. Implement ASCON authenticated encryption and decryption in synthesizable VHDL.
-2. Verify functional correctness through simulation, testbenches, and known-answer tests (KATs).
-3. Integrate FPGA implementations with Raspberry Pi GPIO-based control and verification.
-4. Evaluate hardware resource utilization, timing, latency, throughput, and power estimates.
-5. Investigate shared-engine and separate-engine architectures.
-6. Establish reproducible development and verification workflows using Git and GitHub.
-7. Explore portability to additional FPGA platforms, including Intel FPGA devices.
-
-## Current Implementation Status
-
-| Component | Description | Status |
-|---|---|---|
-| Encryption core | ASCON authenticated encryption and tag generation | Implemented and verified |
-| Decryption core | ASCON authenticated decryption and tag verification | Implemented and verified |
-| Common permutation logic | Reusable package, round function, and permutation controller | Implemented |
-| Encryption interface | Basys 3 GPIO wrapper for Raspberry Pi communication | Implemented and hardware-tested |
-| Decryption interface | Basys 3 GPIO wrapper with authentication status and controlled plaintext release | Implemented and hardware-tested |
-| Verification environment | VHDL testbenches, KAT files, simulation scripts, and Python utilities | Implemented |
-| Baseline repository | Organized source tree, documentation, reports, and version tag | Completed — `baseline-v1.0` |
-| Shared-engine architecture | Unified encryption/decryption hardware investigation | Planned |
-| Dual-engine architecture | Separate-engine architectural investigation and comparison | Planned |
-| Additional FPGA platforms | Porting and comparative implementation | Planned |
-
-## ASCON Processing Architecture
-
-The ASCON permutation operates on a **320-bit internal state**, consisting of five 64-bit words.
-
-Each permutation round applies three transformations:
-
-- **pC:** Addition of round constants.
-- **pS:** Nonlinear substitution layer.
-- **pL:** Linear diffusion layer.
-
-The implementation separates the round function, permutation controller, algorithm-level control logic, and board-specific interfaces where practical.
-
-The reusable permutation components support the encryption and decryption implementations.
-
-See [`rtl/README.md`](rtl/README.md) for additional information about the RTL organization.
+The long-term objective is to understand the architectural trade-offs between functionality, hardware resource utilization, processing performance, security, and implementation portability.
 
 ---
 
-## Verification Results
+## 2. Project Objectives
 
-The following results were obtained during the development and verification of the baseline implementations.
-
-| Verification activity | Recorded result | Scope |
-|---|---|---|
-| Encryption simulation KAT | **1,089 / 1,089 PASS** | Full encryption KAT |
-| Decryption simulation KAT | **1,089 / 1,089 PASS** | Full decryption KAT |
-| Encryption performance testbench | **24 / 24 PASS** | Recorded performance-oriented tests |
-| Decryption negative/authentication tests | **4,290 PASS, 0 FAIL** | Recorded negative-test suite |
-| Decryption wrapper integration | **8 PASS** | Valid and corrupted authentication cases |
-| Encryption Raspberry Pi / FPGA hardware KAT | **1,089 / 1,089 PASS** | Recorded hardware verification |
-| Decryption Raspberry Pi / FPGA hardware tests | **1,122 / 1,122 PASS** | 561 eligible vectors with valid and corrupted tags |
-
-### Verification Scope and Limitations
-
-The decryption wrapper currently supports a maximum of **16 ciphertext bytes per transaction**.
-
-In the recorded decryption hardware verification:
-
-- 561 eligible KAT vectors were exercised.
-- Both valid and corrupted authentication tags were tested.
-- 1,122 hardware test cases passed.
-- 528 longer KAT vectors were skipped because they exceeded the wrapper's transaction-length capability.
-
-Skipped vectors are **not** counted as passed tests.
-
-The full decryption core simulation covers a broader set of vectors than the current hardware wrapper.
-
-Following repository reorganization, the full decryption core KAT was rerun successfully, with **1,089 / 1,089 passing**. Other recorded results should not be interpreted as evidence that every simulation script has been rerun from a fresh repository checkout.
-
-For additional information, see:
-
-- [`simulation/README.md`](simulation/README.md)
-- [`software/README.md`](software/README.md)
-- [`reports/README.md`](reports/README.md)
+1. Implement ASCON authenticated encryption and decryption using synthesizable VHDL.
+2. Develop reusable cryptographic permutation components.
+3. Verify functional correctness using official Known Answer Tests (KATs).
+4. Establish reliable communication between an FPGA and an external Raspberry Pi controller.
+5. Investigate FPGA resource utilization, timing, latency, throughput, and power consumption.
+6. Evaluate the hardware cost of performance measurement instrumentation.
+7. Support authenticated decryption of multi-block ciphertext transactions.
+8. Investigate shared-engine and separate-engine cryptographic architectures.
+9. Explore implementation portability across FPGA vendors.
+10. Establish reproducible development, verification, and documentation workflows.
 
 ---
 
-## FPGA Implementation Results
+## 3. Implementation Variants
 
-### Development Platform
+The repository maintains three independent Basys 3 implementation variants.
 
-- **Development board:** Digilent Basys 3
-- **FPGA device:** Xilinx Artix-7 XC7A35T-1CPG236C
-- **Clock constraint:** 100 MHz (10 ns)
-- **Implementation tool:** AMD Vivado 2024.1
-- **Simulation tool:** ModelSim – Intel FPGA Starter Edition 2020.1
+Each variant contains its own RTL source files, simulation environment, hardware constraints, host software, build scripts, implementation reports, bitstreams, and technical documentation.
 
-### Recorded Post-Implementation Results
+| Implementation | Primary Objective | Branch | Version |
+|---|---|---|---|
+| Basic | Functional reference architecture | [basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic) | [v1.1](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1) |
+| Performance | Hardware performance instrumentation | [performance](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0) |
+| Extended Decryption | Multi-block authenticated decryption | [extended-decryption](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0) |
 
-| Metric | Encryption | Decryption |
-|---|---:|---:|
-| LUTs | 1,986 | 2,159 |
-| Flip-Flops | 2,521 | 2,540 |
-| Occupied Slices | 726 | 743 |
-| Worst Negative Slack (WNS) | +2.439 ns | +2.707 ns |
-| Total Negative Slack (TNS) | 0 ns | 0 ns |
-| Clock constraint | 100 MHz | 100 MHz |
+The `main` branch serves as the central project documentation and comparative research hub.
 
-These are recorded implementation results for the corresponding designs and should not be interpreted as the resource requirements of a combined dual-engine implementation.
+It does not represent an additional synthesizable hardware implementation.
 
-### Timing Considerations
+### 3.1 Basic Implementation
 
-The archived routed timing reports indicate that the specified internal timing constraints were satisfied at the 100 MHz target.
+The Basic implementation establishes the reference architecture for evaluating subsequent hardware modifications.
 
-However, external GPIO input/output timing is not fully constrained. In particular, the available reports identify missing input and output delay constraints.
+Its main characteristics are:
 
-Therefore, these results do **not** constitute complete timing sign-off for the external GPIO interface.
+- Independent encryption and decryption implementations.
+- Reusable ASCON permutation components.
+- Multi-block encryption.
+- Multi-block associated-data processing.
+- Authenticated decryption of ciphertext transactions up to 16 bytes.
+- GPIO-based communication with the Raspberry Pi.
+- No dedicated hardware performance counters.
 
-A 100 MHz clock constraint also does not establish an independently measured maximum operating frequency.
+The Basic implementation provides a reference for resource utilization, timing, and architectural complexity.
 
-### Power Evaluation
+[Basic implementation documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic)
 
-The archived decryption implementation includes an estimated total power of approximately **0.120 W**.
+### 3.2 Performance Implementation
 
-This is a tool-generated estimate with limited confidence, not a direct physical measurement of FPGA board power consumption.
+The Performance implementation extends the reference architecture with dedicated performance measurement capabilities.
 
-Future architectural comparisons should use consistent implementation settings and measurement methodologies.
+Its main characteristics are:
+
+- Hardware cycle-counting instrumentation.
+- Command-level processing measurements.
+- Accumulated transaction processing measurements.
+- Internal core latency and activity measurements.
+- Dedicated performance verification testbenches.
+- Comparative evaluation of instrumentation overhead.
+
+Wrapper-level cycle counters are accessible through the external GPIO interface.
+
+Core-level measurement signals are currently observed through simulation and are not mapped to the external register interface.
+
+The Performance implementation retains the Basic decryption wrapper's 16-byte ciphertext transaction limitation.
+
+[Performance implementation documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance)
+
+### 3.3 Extended Decryption Implementation
+
+The Extended Decryption implementation investigates authenticated decryption of ciphertext transactions that exceed the capacity of a single 128-bit data block.
+
+It introduces a two-pass authenticated-decryption protocol:
+
+1. **Verification Pass:** Process the complete authenticated transaction without releasing plaintext.
+2. **Release Pass:** Replay the verified transaction and release plaintext block by block.
+
+The architecture reuses the existing decryption core and does not require a full-message plaintext buffer inside the FPGA.
+
+The implementation supports empty, partial-block, full-block, and multi-block ciphertext transactions.
+
+The encryption implementation remains unchanged relative to the Basic reference architecture.
+
+The two-pass protocol operates under a Trusted Replay assumption, described in Section 6.
+
+[Extended Decryption implementation documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption)
 
 ---
 
-## Repository Structure
+## 4. ASCON Hardware Architecture
 
-```text
-ASCON-FPGA-Implementations/
-├── rtl/
-│   ├── common/           # Shared ASCON components
-│   ├── encryption/       # Encryption top level
-│   ├── decryption/       # Decryption top level
-│   └── interfaces/       # FPGA board/host wrappers
-├── simulation/
-│   ├── encryption/       # Encryption testbenches and scripts
-│   └── decryption/       # Decryption testbenches and scripts
-├── software/
-│   ├── encryption/       # Raspberry Pi encryption tests
-│   └── decryption/       # Raspberry Pi decryption tests
-├── constraints/          # Basys 3 XDC constraints
-├── verification/
-│   └── KAT/              # Known-answer test vectors
-├── reports/
-│   ├── encryption/       # Encryption results and Vivado reports
-│   ├── decryption/       # Decryption results and Vivado reports
-│   └── comparisons/      # Future comparative analysis
-├── docs/                 # Technical documentation
-├── boards/               # Board-specific documentation
-├── scripts/              # Supporting utilities
-├── .gitignore
-└── README.md
-```
+The implemented authenticated-encryption architecture uses a 320-bit internal cryptographic state, organized into five 64-bit words.
 
-## Documentation Guide
+The ASCON permutation consists of three transformations:
 
-| Location | Contents |
+| Transformation | Function |
 |---|---|
-| [`rtl/README.md`](rtl/README.md) | VHDL modules and interfaces |
-| [`simulation/README.md`](simulation/README.md) | Testbenches, simulation scripts, and verification |
-| [`constraints/README.md`](constraints/README.md) | FPGA pin mapping and timing constraints |
-| [`software/README.md`](software/README.md) | Raspberry Pi Python verification scripts |
-| [`reports/README.md`](reports/README.md) | Verification, utilization, timing, and power results |
-| [`docs/README.md`](docs/README.md) | Technical documentation index |
-| [`docs/development_environment.md`](docs/development_environment.md) | Tool versions, development environment, and reproducibility |
+| pC | Round constant addition |
+| pS | Nonlinear substitution |
+| pL | Linear diffusion |
+
+The hardware architecture separates the cryptographic algorithm into reusable functional modules.
+
+### Architectural Layers
+
+    Application and Verification Software
+                     |
+             Raspberry Pi 5
+                     |
+            GPIO / PMOD Interface
+                     |
+              FPGA Wrapper
+                     |
+         Encryption or Decryption Core
+                     |
+           ASCON Permutation Engine
+                     |
+              ASCON Round Logic
+                     |
+               320-bit State
+
+### Common RTL Components
+
+| Module | Responsibility |
+|---|---|
+| `ascon_pack` | Common types, constants, and supporting functions |
+| `ASCON_ROUND` | Combinational permutation round |
+| `ASCON_PERMUTATION` | Iterative permutation execution |
+| `ASCON_TOP_LEVEL` | Authenticated encryption control |
+| `ASCON_DECRYPT_TOP_LEVEL` | Authenticated decryption control |
+| `wrapper` | Board-level communication and transaction management |
+
+The permutation architecture supports:
+
+- 12-round permutations for initialization and finalization.
+- 8-round permutations for intermediate processing.
+- 128-bit data processing blocks.
+- Iterative round execution.
+- Shared cryptographic component definitions.
+
+The encryption and decryption designs are currently implemented as separate FPGA builds.
+
+A unified encryption/decryption engine remains a future architectural investigation.
 
 ---
 
-## Version Control and Baseline
+## 5. Hardware and Software Platform
 
-The project is maintained using Git and GitHub.
+| Parameter | Configuration |
+|---|---|
+| FPGA board | Digilent Basys 3 |
+| FPGA family | Xilinx Artix-7 |
+| FPGA device | XC7A35T |
+| Vivado device identifier | `xc7a35tcpg236-1` |
+| Target clock frequency | 100 MHz |
+| Clock period | 10 ns |
+| Hardware description language | VHDL-2008 |
+| FPGA implementation tool | AMD Vivado 2024.1 |
+| RTL simulation | ModelSim |
+| External controller | Raspberry Pi 5 |
+| Host programming language | Python 3 |
+| Communication interface | GPIO through PMOD connectors |
+| External data width | 8 bits per direction |
+| Address width | 6 bits |
 
-### Baseline Version
+The external communication architecture uses byte-oriented register access and separate read and write control signals.
 
-**Tag: `baseline-v1.0`**
+Two-stage synchronization is applied to the asynchronous control strobes.
 
-This version preserves the organized encryption and decryption implementations, verification infrastructure, FPGA constraints, archived reports, and technical documentation.
-
-The baseline serves as a reference point for subsequent architectural development and comparative analysis.
-
-Future implementations should be evaluated against this baseline using consistent verification and reporting procedures.
-
----
-
-## Reproducibility and Current Limitations
-
-- The repository source tree has been reorganized. Not all simulation and build flows have been rerun from a fresh checkout.
-- The full decryption KAT was successfully rerun after the repository reorganization.
-- The encryption and decryption board wrappers define the same VHDL entity name, `wrapper`; they should be compiled in separate configurations or compilation libraries.
-- External GPIO timing is not fully constrained by the current XDC files.
-- Hardware decryption testing is currently limited to ciphertext transactions of up to 16 bytes.
-- Archived power results are estimates rather than direct board measurements.
-- Architectural comparisons and additional FPGA platform implementations have not yet been completed.
-
-## Future Development
-
-1. Complete reproducibility checks for the baseline simulation and build workflows.
-2. Establish consistent methods for measuring latency, throughput, resource utilization, timing, and power.
-3. Design and implement a shared encryption/decryption engine.
-4. Investigate separate-engine and combined-engine architectures.
-5. Compare architectural alternatives against the verified baseline.
-6. Extend hardware capabilities and verification coverage.
-7. Explore additional FPGA families and toolchains.
-8. Document experimental results and engineering trade-offs.
+Complete external interface timing characterization remains part of the planned verification work.
 
 ---
 
-**Project type:** Electrical / Computer Engineering Final Project  
-**Hardware description language:** VHDL  
-**Algorithm:** ASCON AEAD-128  
-**Initial hardware platform:** Digilent Basys 3 (Xilinx Artix-7)  
-**External verification host:** Raspberry Pi 5  
-**Baseline version:** `baseline-v1.0`
+## 6. Extended Authenticated Decryption
+
+Conventional authenticated decryption requires authentication verification before plaintext can be safely released.
+
+Buffering an entire plaintext message inside an FPGA introduces storage requirements that increase with message length.
+
+The Extended Decryption implementation investigates an alternative architecture based on two processing passes.
+
+### Two-Pass Processing
+
+    Ciphertext + Associated Data + Authentication Tag
+                            |
+                            v
+                   Pass 1: Verification
+                            |
+                   Authentication Result
+                      /             \
+                   Invalid          Valid
+                      |               |
+                   Reject             v
+                              Pass 2: Replay
+                                      |
+                              Plaintext Release
+
+The first pass verifies the complete transaction without making plaintext available through the external interface.
+
+Following successful verification, the second pass processes the same transaction and releases plaintext blocks.
+
+### Trusted Replay Assumption
+
+The external controller must replay exactly the same:
+
+- Cryptographic key.
+- Nonce.
+- Associated data.
+- Ciphertext.
+- Authentication tag.
+- Block ordering, lengths, and transaction metadata.
+
+The current FPGA architecture does not independently enforce complete replay identity.
+
+A final authentication failure during the release pass cannot retract plaintext blocks that have already been released.
+
+Consequently, this architecture must not be interpreted as providing security against an adversarial replay controller.
+
+Hardware-enforced replay integrity remains a future research objective.
+
+---
+
+## 7. Comparative FPGA Implementation Results
+
+All six evaluated builds were implemented using Vivado 2024.1, the same FPGA device, and a 100 MHz clock constraint.
+
+The following results were obtained from the archived post-route implementation reports.
+
+### 7.1 Encryption Resource Utilization
+
+| Resource | Basic | Performance | Extended |
+|---|---:|---:|---:|
+| Slice LUTs | 1,899 | 1,956 | 1,899 |
+| Flip-flops | 2,425 | 2,521 | 2,425 |
+| Occupied slices | 667 | 686 | 667 |
+| Block RAM | 0 | 0 | 0 |
+| DSP blocks | 0 | 0 | 0 |
+
+### 7.2 Decryption Resource Utilization
+
+| Resource | Basic | Performance | Extended |
+|---|---:|---:|---:|
+| Slice LUTs | 2,069 | 2,132 | 2,158 |
+| Flip-flops | 2,444 | 2,540 | 2,446 |
+| Occupied slices | 684 | 733 | 716 |
+| Block RAM | 0 | 0 | 0 |
+| DSP blocks | 0 | 0 | 0 |
+
+### 7.3 Timing Results
+
+| Implementation | Encryption WNS | Decryption WNS |
+|---|---:|---:|
+| Basic | +2.052 ns | +2.868 ns |
+| Performance | +2.533 ns | +2.543 ns |
+| Extended | +2.052 ns | +2.595 ns |
+
+All six builds satisfy the reported user-specified timing constraints at the 100 MHz target frequency.
+
+Total Negative Slack (TNS) and Total Hold Slack (THS) are zero for all six builds.
+
+These results do not establish complete external GPIO timing sign-off or independently measured maximum operating frequencies.
+
+### 7.4 Estimated On-Chip Power
+
+| Implementation | Encryption | Decryption |
+|---|---:|---:|
+| Basic | 112 mW | 119 mW |
+| Performance | 112 mW | 120 mW |
+| Extended | 112 mW | 120 mW |
+
+These values are low-confidence Vivado power estimates, not physical board power measurements.
+
+Small differences between the estimates should not be interpreted as experimentally established power differences.
+
+### 7.5 Architectural Observations
+
+Relative to the Basic implementation:
+
+- Performance encryption introduces 57 additional LUTs and 96 additional flip-flops.
+- Performance decryption introduces 63 additional LUTs and 96 additional flip-flops.
+- Extended decryption introduces 89 additional LUTs and only 2 additional flip-flops.
+- Extended decryption requires no additional Block RAM or DSP resources.
+- Extended encryption retains the same reported utilization and timing results as Basic encryption.
+
+The Extended Decryption architecture increases decryption LUT utilization by approximately 4.30% while extending the supported ciphertext transaction length.
+
+These observations apply to the evaluated implementations and build configurations.
+
+Absolute occupied slice counts are used for architectural comparisons because an unresolved discrepancy exists between Vivado-reported slice availability and the physical device organization.
+
+[Detailed comparative implementation analysis](docs/implementation_comparison.md)
+
+---
+
+## 8. Performance Measurement
+
+The Performance implementation introduces hardware instrumentation for evaluating cryptographic processing intervals.
+
+The measurement architecture distinguishes between:
+
+- Command processing cycles.
+- Accumulated transaction processing cycles.
+- Core service latency.
+- Core active processing cycles.
+- External communication overhead.
+
+At a 100 MHz clock frequency, one clock cycle corresponds to 10 ns.
+
+Representative encryption simulation results are presented below.
+
+| Payload | Associated Data | Processing Cycles | Calculated Latency |
+|---:|---:|---:|---:|
+| 1 byte | 0 bytes | 35 | 350 ns |
+| 16 bytes | 0 bytes | 47 | 470 ns |
+| 17 bytes | 0 bytes | 47 | 470 ns |
+| 32 bytes | 0 bytes | 59 | 590 ns |
+| 32 bytes | 32 bytes | 95 | 950 ns |
+
+These results are derived from simulation-based cycle measurements.
+
+They exclude Raspberry Pi GPIO communication time and idle intervals between commands.
+
+They must not be interpreted as measured end-to-end hardware latency.
+
+[Performance measurement documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance)
+
+---
+
+## 9. Verification Methodology
+
+The project employs multiple complementary verification methods.
+
+### RTL Verification
+
+- Cryptographic Known Answer Tests.
+- Encryption and decryption core testbenches.
+- Wrapper integration testbenches.
+- Authentication failure and corrupted-input tests.
+- Performance counter verification.
+- Multi-block and partial-block processing tests.
+- Two-pass protocol verification.
+
+### Software Verification
+
+- Python syntax validation.
+- Host-side protocol unit tests.
+- Mock FPGA interface testing.
+- KAT parsing and automated result comparison.
+- Positive and negative authentication test workflows.
+
+### FPGA Implementation Verification
+
+- RTL synthesis.
+- Placement and routing.
+- Resource utilization analysis.
+- Timing analysis.
+- Design rule checks.
+- Bitstream generation.
+- Build artifact identification and checksum recording.
+
+### Physical Hardware Verification
+
+The original Basys 3 baseline includes recorded Raspberry Pi and FPGA hardware verification results.
+
+These historical results must be distinguished from the validation status of the subsequently reorganized implementation variants.
+
+The current implementation versions require release-specific physical hardware verification.
+
+---
+
+## 10. Implementation Reproducibility
+
+Each current implementation variant includes automated Vivado build scripts, archived implementation reports, and generated bitstreams.
+
+The project uses Git branches and version tags to preserve implementation configurations.
+
+Build documentation records relevant information such as:
+
+- Source revision.
+- FPGA device.
+- Development tool version.
+- Clock constraints.
+- Build identifier.
+- Implementation results.
+- Generated artifacts.
+
+A binary comparison between the Basic and Extended encryption bitstreams established that their FPGA configuration payloads are byte-for-byte identical.
+
+The complete bitstream files differ because of build header metadata.
+
+This provides additional evidence of encryption implementation reproducibility across the two evaluated builds.
+
+---
+
+## 11. Repository Organization
+
+The repository separates project-level documentation from implementation-specific source trees.
+
+### Main Branch
+
+Central project documentation, research objectives, architectural descriptions, comparative analysis, verification summaries, and development roadmap.
+
+### Implementation Branches
+
+Each implementation branch maintains an independent development and verification environment:
+
+    rtl/
+    simulation/
+    software/
+    constraints/
+    scripts/
+    reports/
+    bitstreams/
+    verification/
+
+This organization reduces source duplication within the main documentation branch and prevents historical implementations from being confused with current research variants.
+
+---
+
+## 12. Version History
+
+| Version | Description |
+|---|---|
+| [Original Baseline v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-original-baseline-v1.0) | Original organized and verified Basys 3 baseline |
+| [Basic v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.0) | Initial simplified reference implementation |
+| [Basic v1.1](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1) | Updated reference implementation |
+| [Performance v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0) | Instrumented hardware implementation |
+| [Extended Decryption v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0) | Multi-block two-pass authenticated decryption |
+
+Historical source files, verification results, and development artifacts remain accessible through Git history and the corresponding version tags.
+
+---
+
+## 13. Research Roadmap
+
+| Research Activity | Status |
+|---|---|
+| ASCON encryption architecture | Implemented |
+| ASCON decryption architecture | Implemented |
+| Basys 3 reference implementation | Implemented |
+| Hardware performance instrumentation | Implemented |
+| Extended two-pass decryption | Implemented |
+| Comparative FPGA resource analysis | Completed for current builds |
+| Comparative timing analysis | Completed for current builds |
+| Release-specific physical hardware verification | Pending |
+| End-to-end performance measurements | Pending |
+| Physical power and energy measurements | Planned |
+| Hardware-enforced replay integrity | Planned |
+| Unified encryption/decryption engine | Planned |
+| Combined separate-engine architecture | Planned |
+| Intel / Altera FPGA implementation | Planned |
+| Additional FPGA vendor implementation | Planned |
+| Cross-platform architectural comparison | Planned |
+
+Future investigations will evaluate hardware reuse, parallelism, resource sharing, processing efficiency, security properties, and portability.
+
+---
+
+## 14. Current Limitations
+
+- The current implementation variants use separate encryption and decryption FPGA builds.
+- Basic and Performance decryption wrappers are limited to 16 ciphertext bytes per transaction.
+- Extended Decryption relies on a Trusted Replay assumption.
+- Physical validation of the current implementation versions remains pending.
+- Complete external GPIO timing constraints and characterization remain pending.
+- Archived power estimates are not physical measurements.
+- Simulation-derived processing latency does not include host communication overhead.
+- Release-specific simulation transcript archiving remains incomplete.
+- Additional FPGA platform implementations have not yet been completed.
+
+---
+
+## 15. Project Documentation
+
+### Central Project Documentation
+
+| Document | Description |
+|---|---|
+| [Documentation Index](docs/README.md) | Central technical documentation |
+| [Project Overview](docs/project_overview.md) | Research objectives, scope, and methodology |
+| [ASCON Architecture](docs/ascon_architecture.md) | Cryptographic architecture and hardware organization |
+| [Implementation Comparison](docs/implementation_comparison.md) | Comparative engineering analysis |
+| [Verification Summary](docs/verification_summary.md) | Verification status and hardware testing plan |
+| [Development Environment](docs/development_environment.md) | Development tools and reproducibility |
+| [Research Roadmap](docs/roadmap.md) | Planned research and development activities |
+| [FPGA Platforms](boards/README.md) | Hardware platform documentation |
+| [Basys 3 Hardware Platform](boards/basys3.md) | Hardware configuration and GPIO wiring |
+
+### Implementation-Specific Documentation
+
+| Implementation | Development Branch | Reference Version |
+|---|---|---|
+| Basic | [Branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic) | [v1.1](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1) |
+| Performance | [Branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0) |
+| Extended Decryption | [Branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0) |
+
+### Historical Reference
+
+The [Original Baseline v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-original-baseline-v1.0) preserves the original implementation and recorded hardware verification results.
+
+---
+
+## 16. Project Summary
+
+This project establishes a modular FPGA-based platform for investigating ASCON authenticated encryption and decryption.
+
+The three current implementation variants provide a foundation for studying functional correctness, hardware measurement instrumentation, authenticated-decryption scalability, and implementation trade-offs.
+
+The development methodology emphasizes reproducible builds, structured verification, independent implementation variants, documented engineering results, and explicit identification of security and verification limitations.
+
+The next research stages will focus on physical validation, architectural optimization, combined encryption/decryption engines, and comparative implementation across additional FPGA platforms.
+
+---
+
+**Project type:** Electrical and Computer Engineering Final Project
+
+**Research area:** FPGA-based cryptographic hardware architectures
+
+**Hardware description language:** VHDL-2008
+
+**Initial FPGA platform:** Digilent Basys 3 — Xilinx Artix-7
+
+**External controller:** Raspberry Pi 5
+
+**Development tools:** Vivado, ModelSim, Python, Git and GitHub
+
+**Project status:** Active research and development

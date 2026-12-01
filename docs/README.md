@@ -1,32 +1,152 @@
-# Project Documentation
+# ASCON FPGA Implementations — Technical Documentation
 
-This directory contains engineering documentation for the **ASCON FPGA Implementations** project, including encryption and authenticated decryption on the Digilent Basys3 FPGA board and Raspberry Pi 5 integration.
+## 1. Introduction
 
-## Documentation index
+This directory contains the central technical, engineering, and research documentation of the ASCON FPGA Implementations final project.
 
-| Document | Purpose |
-| --- | --- |
-| [`development_environment.md`](development_environment.md) | Verified tool versions, target hardware, clock constraint, dependencies, and reproducibility notes. |
-| [`../rtl/README.md`](../rtl/README.md) | VHDL design organization and architecture. |
-| [`../simulation/README.md`](../simulation/README.md) | Simulation suites, testbenches, and ModelSim run scripts. |
-| [`../constraints/README.md`](../constraints/README.md) | Basys3 pin constraints and FPGA clock. |
-| [`../software/README.md`](../software/README.md) | Raspberry Pi Python tools and hardware testing. |
-| [`../reports/README.md`](../reports/README.md) | KAT evidence, synthesis, implementation, timing, and power reports. |
+The documentation provides a project-wide perspective covering the cryptographic architecture, implementation methodology, verification strategy, experimental results, engineering decisions, and future research directions.
 
-## Verification and reproducibility
+Unlike the implementation-specific branches, this documentation focuses on the project as a whole and on the relationships between its different hardware architectures.
 
-The repository separates **RTL simulation**, **FPGA implementation**, and **physical hardware tests**. Passing one stage does not imply that every other stage has been verified. Read the relevant README and retain the original logs/reports for each baseline release.
+---
 
-For a reproducible baseline, record the exact Git commit or tag, source file versions, constraint file, tool versions, run commands, and generated report dates. Do not treat an existing report as evidence that a newly edited RTL revision has passed.
+## 2. Documentation Index
 
-## Documentation conventions
+| Document | Description |
+|---|---|
+| [Project Overview](project_overview.md) | Research objectives, engineering requirements, project scope, and methodology |
+| [ASCON Architecture](ascon_architecture.md) | Cryptographic processing, permutation architecture, RTL hierarchy, and hardware interfaces |
+| [Implementation Comparison](implementation_comparison.md) | Comparative analysis of FPGA resource utilization, timing, performance, and estimated power |
+| [Verification Summary](verification_summary.md) | Functional verification, simulation results, hardware testing, and verification limitations |
+| [Development Environment](development_environment.md) | Hardware platforms, development tools, software environment, and reproducibility |
+| [Research Roadmap](roadmap.md) | Planned architectural investigations, optimization, verification, and FPGA portability |
 
-- Paths are relative to the repository root unless otherwise noted.
-- Clock periods are given in nanoseconds; frequencies are given in MHz.
-- FPGA active-cycle counts exclude Raspberry Pi GPIO transfer time unless explicitly stated.
-- Physical pin names in XDC files are **FPGA package pins**, not Raspberry Pi BCM GPIO numbers.
-- Reported timing closure applies to the constrained paths only; external I/O timing constraints must be reviewed separately.
+---
 
-## Baseline status
+## 3. Implementation-Specific Documentation
 
-Documentation is being prepared for a version-controlled baseline. Final Git commit identifiers and release tags should be added only after all sources, constraints, scripts, and evidence have been reviewed and committed.
+Each implementation variant maintains its own technical documentation and development environment.
+
+### Basic Implementation
+
+The functional reference architecture without dedicated performance measurement counters.
+
+- [Development branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic)
+- [Version v1.1](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1)
+
+### Performance Implementation
+
+The instrumented architecture for investigating FPGA processing latency, cycle counts, and measurement overhead.
+
+- [Development branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance)
+- [Version v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0)
+
+### Extended Decryption Implementation
+
+The multi-block authenticated-decryption architecture based on a two-pass processing protocol under a Trusted Replay assumption.
+
+- [Development branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption)
+- [Version v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0)
+
+---
+
+## 4. Historical Reference
+
+The original Basys 3 baseline preserves earlier hardware implementations, verification results, development artifacts, and FPGA implementation reports.
+
+[Original Baseline v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-original-baseline-v1.0)
+
+Historical verification results must be interpreted within the scope of the corresponding implementation and must not automatically be attributed to subsequent versions.
+
+---
+
+## 5. Documentation Hierarchy
+
+The project documentation is organized into three complementary levels.
+
+### Level 1 — Project-Level Documentation
+
+Maintained in the `main` branch.
+
+Focuses on:
+
+- Research objectives.
+- Common architecture.
+- Comparative engineering analysis.
+- Project-wide verification methodology.
+- Future research directions.
+
+### Level 2 — Implementation-Level Documentation
+
+Maintained within each implementation branch.
+
+Focuses on:
+
+- RTL modules.
+- State machines and control logic.
+- Register maps.
+- Simulation workflows.
+- FPGA constraints.
+- Raspberry Pi software.
+- Automated build procedures.
+- Implementation reports and bitstreams.
+
+### Level 3 — Experimental Evidence
+
+Maintained within the relevant implementation branches and version tags.
+
+Includes:
+
+- Known Answer Test vectors.
+- Testbenches.
+- Recorded verification results.
+- Synthesis reports.
+- Post-route implementation reports.
+- Timing and power reports.
+- Generated bitstreams.
+- Build metadata and checksums.
+
+---
+
+## 6. Documentation and Research Principles
+
+The project follows the following engineering documentation principles:
+
+1. Maintain a clear distinction between implemented functionality and planned research.
+2. Preserve the original experimental evidence.
+3. Identify the source revision associated with implementation results.
+4. Distinguish simulation-derived results from physical hardware measurements.
+5. Document security assumptions and architectural limitations explicitly.
+6. Compare implementations using consistent experimental conditions.
+7. Avoid attributing historical verification results to untested hardware revisions.
+8. Preserve reproducible implementation configurations using Git branches and version tags.
+9. Identify unresolved technical discrepancies rather than silently modifying original reports.
+10. Maintain traceability between architectural decisions and experimental results.
+
+---
+
+## 7. FPGA Platforms
+
+Platform-specific information is maintained separately from the general cryptographic architecture.
+
+See the [FPGA Platforms Documentation](../boards/README.md).
+
+The initial platform is the Digilent Basys 3 development board, based on the Xilinx Artix-7 FPGA family.
+
+Additional FPGA platforms and cross-vendor comparisons remain planned research activities.
+
+---
+
+## 8. Documentation Status
+
+This documentation is maintained as part of an active engineering research project.
+
+The current Basys 3 implementation variants have completed FPGA synthesis, implementation, and bitstream generation.
+
+Physical validation of the current implementation versions, complete external interface timing characterization, additional performance measurements, and further architectural investigations remain ongoing or planned activities.
+
+The documentation will be updated as new experimental results become available.
+
+---
+
+[Return to Project Overview](../README.md)
