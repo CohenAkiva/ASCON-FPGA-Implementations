@@ -1,0 +1,1857 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Tue Dec  1 20:16:57 2026
+| Host         : LAPTOP-FJ60Q5H6 running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 20 -file C:/FPGA_Projects/ASCON-FPGA-Implementations/reports/decryption/20261201_201201/impl_timing_paths.rpt
+| Design       : wrapper
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.595ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[11]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.124ns  (logic 2.803ns (39.347%)  route 4.321ns (60.653%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.272    12.384    u_ascon/PERM_INST_n_0
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[11]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.611    14.952    u_ascon/CLK_IBUF_BUFG
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[11]/C
+                         clock pessimism              0.267    15.219    
+                         clock uncertainty           -0.035    15.184    
+    SLICE_X13Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.979    u_ascon/DATA_OUT_reg[11]
+  -------------------------------------------------------------------
+                         required time                         14.979    
+                         arrival time                         -12.384    
+  -------------------------------------------------------------------
+                         slack                                  2.595    
+
+Slack (MET) :             2.595ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[1]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.124ns  (logic 2.803ns (39.347%)  route 4.321ns (60.653%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.272    12.384    u_ascon/PERM_INST_n_0
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.611    14.952    u_ascon/CLK_IBUF_BUFG
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[1]/C
+                         clock pessimism              0.267    15.219    
+                         clock uncertainty           -0.035    15.184    
+    SLICE_X13Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.979    u_ascon/DATA_OUT_reg[1]
+  -------------------------------------------------------------------
+                         required time                         14.979    
+                         arrival time                         -12.384    
+  -------------------------------------------------------------------
+                         slack                                  2.595    
+
+Slack (MET) :             2.595ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[2]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.124ns  (logic 2.803ns (39.347%)  route 4.321ns (60.653%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.272    12.384    u_ascon/PERM_INST_n_0
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.611    14.952    u_ascon/CLK_IBUF_BUFG
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[2]/C
+                         clock pessimism              0.267    15.219    
+                         clock uncertainty           -0.035    15.184    
+    SLICE_X13Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.979    u_ascon/DATA_OUT_reg[2]
+  -------------------------------------------------------------------
+                         required time                         14.979    
+                         arrival time                         -12.384    
+  -------------------------------------------------------------------
+                         slack                                  2.595    
+
+Slack (MET) :             2.595ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[5]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.124ns  (logic 2.803ns (39.347%)  route 4.321ns (60.653%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.272    12.384    u_ascon/PERM_INST_n_0
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.611    14.952    u_ascon/CLK_IBUF_BUFG
+    SLICE_X13Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[5]/C
+                         clock pessimism              0.267    15.219    
+                         clock uncertainty           -0.035    15.184    
+    SLICE_X13Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.979    u_ascon/DATA_OUT_reg[5]
+  -------------------------------------------------------------------
+                         required time                         14.979    
+                         arrival time                         -12.384    
+  -------------------------------------------------------------------
+                         slack                                  2.595    
+
+Slack (MET) :             2.629ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[10]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.127ns  (logic 2.803ns (39.330%)  route 4.324ns (60.670%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.953ns = ( 14.953 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.275    12.387    u_ascon/PERM_INST_n_0
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.612    14.953    u_ascon/CLK_IBUF_BUFG
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[10]/C
+                         clock pessimism              0.267    15.220    
+                         clock uncertainty           -0.035    15.185    
+    SLICE_X12Y111        FDCE (Setup_fdce_C_CE)      -0.169    15.016    u_ascon/DATA_OUT_reg[10]
+  -------------------------------------------------------------------
+                         required time                         15.016    
+                         arrival time                         -12.387    
+  -------------------------------------------------------------------
+                         slack                                  2.629    
+
+Slack (MET) :             2.629ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[14]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.127ns  (logic 2.803ns (39.330%)  route 4.324ns (60.670%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.953ns = ( 14.953 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.275    12.387    u_ascon/PERM_INST_n_0
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.612    14.953    u_ascon/CLK_IBUF_BUFG
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[14]/C
+                         clock pessimism              0.267    15.220    
+                         clock uncertainty           -0.035    15.185    
+    SLICE_X12Y111        FDCE (Setup_fdce_C_CE)      -0.169    15.016    u_ascon/DATA_OUT_reg[14]
+  -------------------------------------------------------------------
+                         required time                         15.016    
+                         arrival time                         -12.387    
+  -------------------------------------------------------------------
+                         slack                                  2.629    
+
+Slack (MET) :             2.629ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[9]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.127ns  (logic 2.803ns (39.330%)  route 4.324ns (60.670%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.953ns = ( 14.953 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.275    12.387    u_ascon/PERM_INST_n_0
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[9]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.612    14.953    u_ascon/CLK_IBUF_BUFG
+    SLICE_X12Y111        FDCE                                         r  u_ascon/DATA_OUT_reg[9]/C
+                         clock pessimism              0.267    15.220    
+                         clock uncertainty           -0.035    15.185    
+    SLICE_X12Y111        FDCE (Setup_fdce_C_CE)      -0.169    15.016    u_ascon/DATA_OUT_reg[9]
+  -------------------------------------------------------------------
+                         required time                         15.016    
+                         arrival time                         -12.387    
+  -------------------------------------------------------------------
+                         slack                                  2.629    
+
+Slack (MET) :             2.670ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[13]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.061ns  (logic 2.803ns (39.695%)  route 4.258ns (60.305%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.210    12.322    u_ascon/PERM_INST_n_0
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.610    14.951    u_ascon/CLK_IBUF_BUFG
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[13]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X16Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.992    u_ascon/DATA_OUT_reg[13]
+  -------------------------------------------------------------------
+                         required time                         14.992    
+                         arrival time                         -12.322    
+  -------------------------------------------------------------------
+                         slack                                  2.670    
+
+Slack (MET) :             2.670ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[4]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.061ns  (logic 2.803ns (39.695%)  route 4.258ns (60.305%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.210    12.322    u_ascon/PERM_INST_n_0
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.610    14.951    u_ascon/CLK_IBUF_BUFG
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[4]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X16Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.992    u_ascon/DATA_OUT_reg[4]
+  -------------------------------------------------------------------
+                         required time                         14.992    
+                         arrival time                         -12.322    
+  -------------------------------------------------------------------
+                         slack                                  2.670    
+
+Slack (MET) :             2.670ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[6]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.061ns  (logic 2.803ns (39.695%)  route 4.258ns (60.305%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.210    12.322    u_ascon/PERM_INST_n_0
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.610    14.951    u_ascon/CLK_IBUF_BUFG
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[6]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X16Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.992    u_ascon/DATA_OUT_reg[6]
+  -------------------------------------------------------------------
+                         required time                         14.992    
+                         arrival time                         -12.322    
+  -------------------------------------------------------------------
+                         slack                                  2.670    
+
+Slack (MET) :             2.670ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[7]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        7.061ns  (logic 2.803ns (39.695%)  route 4.258ns (60.305%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.210    12.322    u_ascon/PERM_INST_n_0
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.610    14.951    u_ascon/CLK_IBUF_BUFG
+    SLICE_X16Y112        FDCE                                         r  u_ascon/DATA_OUT_reg[7]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X16Y112        FDCE (Setup_fdce_C_CE)      -0.205    14.992    u_ascon/DATA_OUT_reg[7]
+  -------------------------------------------------------------------
+                         required time                         14.992    
+                         arrival time                         -12.322    
+  -------------------------------------------------------------------
+                         slack                                  2.670    
+
+Slack (MET) :             2.769ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[70]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.946ns  (logic 2.803ns (40.353%)  route 4.143ns (59.647%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.094    12.206    u_ascon/PERM_INST_n_0
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[70]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.608    14.949    u_ascon/CLK_IBUF_BUFG
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[70]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X15Y116        FDCE (Setup_fdce_C_CE)      -0.205    14.976    u_ascon/DATA_OUT_reg[70]
+  -------------------------------------------------------------------
+                         required time                         14.976    
+                         arrival time                         -12.206    
+  -------------------------------------------------------------------
+                         slack                                  2.769    
+
+Slack (MET) :             2.769ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[74]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.946ns  (logic 2.803ns (40.353%)  route 4.143ns (59.647%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.094    12.206    u_ascon/PERM_INST_n_0
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[74]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.608    14.949    u_ascon/CLK_IBUF_BUFG
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[74]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X15Y116        FDCE (Setup_fdce_C_CE)      -0.205    14.976    u_ascon/DATA_OUT_reg[74]
+  -------------------------------------------------------------------
+                         required time                         14.976    
+                         arrival time                         -12.206    
+  -------------------------------------------------------------------
+                         slack                                  2.769    
+
+Slack (MET) :             2.769ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[75]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.946ns  (logic 2.803ns (40.353%)  route 4.143ns (59.647%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.094    12.206    u_ascon/PERM_INST_n_0
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[75]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.608    14.949    u_ascon/CLK_IBUF_BUFG
+    SLICE_X15Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[75]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X15Y116        FDCE (Setup_fdce_C_CE)      -0.205    14.976    u_ascon/DATA_OUT_reg[75]
+  -------------------------------------------------------------------
+                         required time                         14.976    
+                         arrival time                         -12.206    
+  -------------------------------------------------------------------
+                         slack                                  2.769    
+
+Slack (MET) :             2.799ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[15]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.932ns  (logic 2.803ns (40.437%)  route 4.129ns (59.563%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.950ns = ( 14.950 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.080    12.192    u_ascon/PERM_INST_n_0
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[15]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.609    14.950    u_ascon/CLK_IBUF_BUFG
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[15]/C
+                         clock pessimism              0.281    15.231    
+                         clock uncertainty           -0.035    15.196    
+    SLICE_X19Y114        FDCE (Setup_fdce_C_CE)      -0.205    14.991    u_ascon/DATA_OUT_reg[15]
+  -------------------------------------------------------------------
+                         required time                         14.991    
+                         arrival time                         -12.192    
+  -------------------------------------------------------------------
+                         slack                                  2.799    
+
+Slack (MET) :             2.799ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[76]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.932ns  (logic 2.803ns (40.437%)  route 4.129ns (59.563%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.950ns = ( 14.950 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.080    12.192    u_ascon/PERM_INST_n_0
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[76]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.609    14.950    u_ascon/CLK_IBUF_BUFG
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[76]/C
+                         clock pessimism              0.281    15.231    
+                         clock uncertainty           -0.035    15.196    
+    SLICE_X19Y114        FDCE (Setup_fdce_C_CE)      -0.205    14.991    u_ascon/DATA_OUT_reg[76]
+  -------------------------------------------------------------------
+                         required time                         14.991    
+                         arrival time                         -12.192    
+  -------------------------------------------------------------------
+                         slack                                  2.799    
+
+Slack (MET) :             2.799ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[79]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.932ns  (logic 2.803ns (40.437%)  route 4.129ns (59.563%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.950ns = ( 14.950 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.080    12.192    u_ascon/PERM_INST_n_0
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[79]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.609    14.950    u_ascon/CLK_IBUF_BUFG
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[79]/C
+                         clock pessimism              0.281    15.231    
+                         clock uncertainty           -0.035    15.196    
+    SLICE_X19Y114        FDCE (Setup_fdce_C_CE)      -0.205    14.991    u_ascon/DATA_OUT_reg[79]
+  -------------------------------------------------------------------
+                         required time                         14.991    
+                         arrival time                         -12.192    
+  -------------------------------------------------------------------
+                         slack                                  2.799    
+
+Slack (MET) :             2.799ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[99]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.932ns  (logic 2.803ns (40.437%)  route 4.129ns (59.563%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.950ns = ( 14.950 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.080    12.192    u_ascon/PERM_INST_n_0
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[99]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.609    14.950    u_ascon/CLK_IBUF_BUFG
+    SLICE_X19Y114        FDCE                                         r  u_ascon/DATA_OUT_reg[99]/C
+                         clock pessimism              0.281    15.231    
+                         clock uncertainty           -0.035    15.196    
+    SLICE_X19Y114        FDCE (Setup_fdce_C_CE)      -0.205    14.991    u_ascon/DATA_OUT_reg[99]
+  -------------------------------------------------------------------
+                         required time                         14.991    
+                         arrival time                         -12.192    
+  -------------------------------------------------------------------
+                         slack                                  2.799    
+
+Slack (MET) :             2.805ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[66]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.946ns  (logic 2.803ns (40.353%)  route 4.143ns (59.647%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.094    12.206    u_ascon/PERM_INST_n_0
+    SLICE_X14Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[66]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.608    14.949    u_ascon/CLK_IBUF_BUFG
+    SLICE_X14Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[66]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X14Y116        FDCE (Setup_fdce_C_CE)      -0.169    15.012    u_ascon/DATA_OUT_reg[66]
+  -------------------------------------------------------------------
+                         required time                         15.012    
+                         arrival time                         -12.206    
+  -------------------------------------------------------------------
+                         slack                                  2.805    
+
+Slack (MET) :             2.805ns  (required time - arrival time)
+  Source:                 u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_ascon/DATA_OUT_reg[69]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.946ns  (logic 2.803ns (40.353%)  route 4.143ns (59.647%))
+  Logic Levels:           14  (CARRY4=11 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.260ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.739     5.260    u_ascon/PERM_INST/CLK_IBUF_BUFG
+    SLICE_X17Y108        FDCE                                         r  u_ascon/PERM_INST/STATE_OUT_reg[314]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y108        FDCE (Prop_fdce_C_Q)         0.456     5.716 r  u_ascon/PERM_INST/STATE_OUT_reg[314]/Q
+                         net (fo=2, routed)           1.167     6.883    u_ascon/PERM_INST/perm_state_out[314]
+    SLICE_X18Y105        LUT6 (Prop_lut6_I0_O)        0.124     7.007 r  u_ascon/PERM_INST/DATA_OUT[127]_i_99/O
+                         net (fo=1, routed)           0.978     7.985    u_ascon/PERM_INST/DATA_OUT[127]_i_99_n_0
+    SLICE_X31Y101        LUT4 (Prop_lut4_I0_O)        0.124     8.109 r  u_ascon/PERM_INST/DATA_OUT[127]_i_91/O
+                         net (fo=1, routed)           0.000     8.109    u_ascon/PERM_INST/DATA_OUT[127]_i_91_n_0
+    SLICE_X31Y101        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.641 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79/CO[3]
+                         net (fo=1, routed)           0.000     8.641    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_79_n_0
+    SLICE_X31Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.755 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70/CO[3]
+                         net (fo=1, routed)           0.000     8.755    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_70_n_0
+    SLICE_X31Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.869 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61/CO[3]
+                         net (fo=1, routed)           0.000     8.869    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_61_n_0
+    SLICE_X31Y104        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.983 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52/CO[3]
+                         net (fo=1, routed)           0.000     8.983    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_52_n_0
+    SLICE_X31Y105        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.097 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     9.097    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_43_n_0
+    SLICE_X31Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.211 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34/CO[3]
+                         net (fo=1, routed)           0.000     9.211    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_34_n_0
+    SLICE_X31Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.325 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25/CO[3]
+                         net (fo=1, routed)           0.000     9.325    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_25_n_0
+    SLICE_X31Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.439 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     9.439    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_16_n_0
+    SLICE_X31Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.553 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     9.553    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_9_n_0
+    SLICE_X31Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.667 r  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     9.667    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_5_n_0
+    SLICE_X31Y111        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     9.895 f  u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3/CO[2]
+                         net (fo=2, routed)           0.904    10.799    u_ascon/PERM_INST/DATA_OUT_reg[127]_i_3_n_1
+    SLICE_X30Y123        LUT6 (Prop_lut6_I0_O)        0.313    11.112 r  u_ascon/PERM_INST/DATA_OUT[127]_i_1/O
+                         net (fo=128, routed)         1.094    12.206    u_ascon/PERM_INST_n_0
+    SLICE_X14Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[69]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=2446, routed)        1.608    14.949    u_ascon/CLK_IBUF_BUFG
+    SLICE_X14Y116        FDCE                                         r  u_ascon/DATA_OUT_reg[69]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X14Y116        FDCE (Setup_fdce_C_CE)      -0.169    15.012    u_ascon/DATA_OUT_reg[69]
+  -------------------------------------------------------------------
+                         required time                         15.012    
+                         arrival time                         -12.206    
+  -------------------------------------------------------------------
+                         slack                                  2.805    
+
+
+
+

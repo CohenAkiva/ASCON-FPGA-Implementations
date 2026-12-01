@@ -15,6 +15,41 @@ DATA_OUT_PINS = [21, 4, 18, 14, 15, 7, 8, 9]
 READ_PIN = 11
 WRITE_PIN = 10
 
+# Wrapper register addresses
+ADDR_KEY          = 0
+ADDR_NONCE        = 16
+ADDR_INPUT        = 32
+ADDR_PLAINTEXT    = 0
+
+ADDR_COMMAND      = 48
+ADDR_STATUS       = 49
+ADDR_DATA_BYTES   = 50
+ADDR_BLOCK_FLAGS  = 51
+ADDR_INIT_HAS_AD  = 52
+ADDR_RESULT_BYTES = 53
+ADDR_TAG_BANK     = 62
+
+# Wrapper commands
+CMD_PROCESS_BLOCK = 0x02
+CMD_VERIFY_INIT   = 0x03
+CMD_RELEASE_INIT  = 0x04
+
+# Status register masks
+STATUS_READY      = 0x01
+STATUS_VALID      = 0x02
+STATUS_DONE       = 0x04
+STATUS_ERROR      = 0x08
+STATUS_AUTH       = 0x10
+STATUS_TAG_BANK   = 0x20
+STATUS_VERIFIED   = 0x40
+STATUS_RELEASE    = 0x80
+
+# ASCON parameters (bytes)
+BLOCK_SIZE = 16
+KEY_SIZE   = 16
+NONCE_SIZE = 16
+TAG_SIZE   = 16
+
 KEY = bytes.fromhex('000102030405060708090A0B0C0D0E0F')
 NONCE = bytes.fromhex('101112131415161718191A1B1C1D1E1F')
 CIPHERTEXT = bytes.fromhex('E8')
@@ -43,7 +78,7 @@ class Interface:
         return obj
 
     def _in(self, pin):
-        obj = DigitalInputDevice(pin, pull_up=None, pin_factory=self.factory)
+        obj = DigitalInputDevice(pin, pull_up=None, active_state=True, pin_factory=self.factory)
         self.inputs.append(obj)
         return obj
 
@@ -100,43 +135,271 @@ class Interface:
         self.factory.close()
 
 
+
+def prepare_transaction(bus, key, nonce, ad, tag):
+    """Load the cryptographic transaction parameters."""
+
+    if len(key) != KEY_SIZE:
+        raise ValueError('Invalid key length')
+
+    if len(nonce) != NONCE_SIZE:
+        raise ValueError('Invalid nonce length')
+
+    if len(tag) != TAG_SIZE:
+        raise ValueError('Invalid tag length')
+
+    bus.write_bytes(ADDR_KEY, key)
+    bus.write_bytes(ADDR_NONCE, nonce)
+
+    # Select authentication tag input bank.
+    bus.write(ADDR_TAG_BANK, 1)
+    bus.write_bytes(ADDR_INPUT, tag)
+
+    # Return to ciphertext / AD input bank.
+    bus.write(ADDR_TAG_BANK, 0)
+
+    bus.write(ADDR_INIT_HAS_AD, int(bool(ad)))
+
+
+def send_block(bus, payload, is_ad, is_last):
+    """Submit one block and wait for completion."""
+
+    if len(payload) > BLOCK_SIZE:
+        raise ValueError('Invalid block length')
+
+    bus.write(ADDR_TAG_BANK, 0)
+    bus.write_bytes(ADDR_INPUT, payload)
+
+    bus.write(ADDR_DATA_BYTES, len(payload))
+
+    flags = int(is_ad) | (int(is_last) << 1)
+    bus.write(ADDR_BLOCK_FLAGS, flags)
+
+    bus.write(ADDR_COMMAND, CMD_PROCESS_BLOCK)
+
+    return bus.wait_status(
+        STATUS_READY,
+        STATUS_READY
+    )
+
+
+def check_hidden(bus):
+    """Verify that plaintext is not externally accessible."""
+
+    length = bus.read(ADDR_RESULT_BYTES)
+
+    result = bytes(
+        bus.read(ADDR_PLAINTEXT + i)
+        for i in range(BLOCK_SIZE)
+    )
+
+    if length != 0 or result != bytes(BLOCK_SIZE):
+        raise AssertionError(
+            'Plaintext exposed before authorized release'
+        )
+
+
+def run_pass(bus, ad, ciphertext, release=False):
+    """Execute one complete verification or release pass."""
+
+    command = (
+        CMD_RELEASE_INIT if release
+        else CMD_VERIFY_INIT
+    )
+
+    bus.write(ADDR_COMMAND, command)
+
+    status = bus.wait_status(
+        STATUS_READY,
+        STATUS_READY
+    )
+
+    if status & STATUS_ERROR:
+        raise RuntimeError('Pass initialization failed')
+
+    if bool(status & STATUS_RELEASE) != release:
+        raise RuntimeError('Incorrect wrapper mode')
+
+    if release and not (status & STATUS_VERIFIED):
+        raise RuntimeError('Release is not authorized')
+
+    if not release:
+        check_hidden(bus)
+
+    # Process all associated-data blocks.
+    for offset in range(0, len(ad), BLOCK_SIZE):
+
+        chunk = ad[offset:offset + BLOCK_SIZE]
+
+        is_last = offset + len(chunk) == len(ad)
+
+        status = send_block(
+            bus, chunk,
+            is_ad=True,
+            is_last=is_last
+        )
+
+        if status & STATUS_ERROR:
+            raise RuntimeError('AD processing failed')
+
+    plaintext = bytearray()
+
+    # An empty ciphertext requires one final zero-byte block.
+    offsets = (
+        range(0, len(ciphertext), BLOCK_SIZE)
+        if ciphertext else [0]
+    )
+
+    # Process all ciphertext blocks.
+    for offset in offsets:
+
+        chunk = ciphertext[offset:offset + BLOCK_SIZE]
+
+        is_last = (
+            offset + len(chunk) == len(ciphertext)
+        )
+
+        status = send_block(
+            bus, chunk,
+            is_ad=False,
+            is_last=is_last
+        )
+
+        # Authentication failure is expected in negative tests.
+        if status & STATUS_ERROR:
+
+            if not release and is_last:
+                if (
+                    status & STATUS_DONE
+                    and not status & STATUS_AUTH
+                    and not status & STATUS_VERIFIED
+                ):
+                    check_hidden(bus)
+                    return b'', status
+
+            raise RuntimeError(
+                f'Block processing failed: 0x{status:02X}'
+            )
+
+        if release:
+
+            if not status & STATUS_VERIFIED:
+                raise RuntimeError('Verification state lost')
+
+            if chunk and not status & STATUS_VALID:
+                raise RuntimeError('Plaintext is not valid')
+
+            length = bus.read(ADDR_RESULT_BYTES)
+
+            if length != len(chunk):
+                raise RuntimeError('Incorrect result length')
+
+            # Read the current block before sending the next.
+            for i in range(length):
+                plaintext.append(
+                    bus.read(ADDR_PLAINTEXT + i)
+                )
+
+        else:
+            check_hidden(bus)
+
+    status = bus.wait_status(
+        STATUS_DONE,
+        STATUS_DONE
+    )
+
+    return bytes(plaintext), status
+
+
+def decrypt_two_pass(bus, key, nonce, ad, ciphertext, tag):
+    """Authenticate and decrypt using trusted identical replay."""
+
+    # Preserve immutable copies for both passes.
+    key = bytes(key)
+    nonce = bytes(nonce)
+    ad = bytes(ad)
+    ciphertext = bytes(ciphertext)
+    tag = bytes(tag)
+
+    prepare_transaction(
+        bus, key, nonce, ad, tag
+    )
+
+    # PASS 1: VERIFY
+    _, verify_status = run_pass(
+        bus, ad, ciphertext,
+        release=False
+    )
+
+    verified = bool(verify_status & STATUS_VERIFIED)
+    authenticated = bool(verify_status & STATUS_AUTH)
+    error = bool(verify_status & STATUS_ERROR)
+
+    # Reject unauthenticated transactions without releasing data.
+    if not verified or not authenticated or error:
+        check_hidden(bus)
+        return None, verify_status
+
+    # PASS 2: RELEASE
+    # Replay exactly the same AD and ciphertext.
+    plaintext, release_status = run_pass(
+        bus, ad, ciphertext,
+        release=True
+    )
+
+    required = (
+        STATUS_DONE
+        | STATUS_AUTH
+        | STATUS_VERIFIED
+        | STATUS_RELEASE
+    )
+
+    if (
+        (release_status & required) != required
+        or release_status & STATUS_ERROR
+    ):
+        raise RuntimeError(
+            'Final release authentication failed'
+        )
+
+    return plaintext, release_status
+
+
 def run_case(bus, tag, should_authenticate):
-    bus.write_bytes(0, KEY)
-    bus.write_bytes(16, NONCE)
-    bus.write(62, 1)  # TAG input bank
-    bus.write_bytes(32, tag)
-    bus.write(62, 0)  # Ciphertext input bank
-    bus.write(52, 0)  # No associated data
-    bus.write(48, 1)  # INIT
-    bus.wait_status(0x01, 0x01)
+    """Run the original single-vector hardware test."""
 
-    # Plaintext must not be visible before authentication.
-    before = bus.read(0)
-    assert before == 0, f'Plaintext visible before completion: 0x{before:02X}'
+    plaintext, status = decrypt_two_pass(
+        bus,
+        KEY,
+        NONCE,
+        b'',
+        CIPHERTEXT,
+        tag
+    )
 
-    bus.write_bytes(32, CIPHERTEXT)
-    bus.write(50, len(CIPHERTEXT))
-    bus.write(51, 2)  # IS_LAST=1, PROCESS_AD=0
-    bus.write(48, 2)  # PROCESS BLOCK
-    status = bus.wait_status(0x04, 0x04)
-    length = bus.read(53)
-    result = bytes(bus.read(i) for i in range(16))
-    auth = bool(status & 0x10)
-    valid = bool(status & 0x02)
-    error = bool(status & 0x08)
-    print(f'STATUS=0x{status:02X}  AUTH={int(auth)}  VALID={int(valid)}  ERROR={int(error)}')
-    print(f'Length={length}  Plaintext register={result.hex().upper()}')
-    if error:
-        raise AssertionError('Wrapper ERROR flag is set')
+    print(f'STATUS=0x{status:02X}')
+
     if should_authenticate:
-        assert auth and valid, 'Valid TAG was rejected'
-        assert length == len(PLAINTEXT), 'Incorrect plaintext length'
-        assert result[:length] == PLAINTEXT, 'Plaintext does not match KAT'
-        print('PASS: Valid TAG accepted, plaintext matches KAT')
+
+        if plaintext != PLAINTEXT:
+            raise AssertionError('Plaintext mismatch')
+
+        print(f'Plaintext: {plaintext.hex().upper()}')
+        print('PASS: Valid TAG accepted')
+
     else:
-        assert not auth and not valid, 'Invalid TAG was accepted!'
-        assert length == 0 and result == bytes(16), 'Plaintext leaked on authentication failure!'
-        print('PASS: Invalid TAG rejected; plaintext hidden')
+
+        if plaintext is not None:
+            raise AssertionError('Invalid TAG accepted')
+
+        if not status & STATUS_ERROR:
+            raise AssertionError('Expected ERROR flag')
+
+        check_hidden(bus)
+
+        print('PASS: Invalid TAG rejected')
+        print('PASS: Plaintext remains hidden')
+
 
 
 def main():

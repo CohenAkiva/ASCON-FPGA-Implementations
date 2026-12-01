@@ -1,0 +1,41 @@
+Implementation: ASCON Extended Decryption
+Operation: Encryption
+Build timestamp: 20261201_195154
+Branch: extended-decryption
+Source commit: c893df27580b31e82bcce100f03375f6c4308f3d
+Vivado: 2024.1
+Project: ASCON_Extended_Encryption
+Part: xc7a35tcpg236-1
+Target clock: 100 MHz
+Top level: wrapper
+VHDL standard: VHDL 2008
+Parallel jobs: 4
+
+RTL sources:
+  rtl/common/ascon_pack.vhd
+  rtl/common/ASCON_ROUND.vhd
+  rtl/common/ASCON_PERMUTATION.vhd
+  rtl/encryption/ASCON_TOP_LEVEL.vhd
+  rtl/interfaces/wrapper_encrypt.vhd
+
+XDC: constraints/basys3_encrypt.xdc
+
+Working tree changes at build start:
+ M constraints/README.md
+ D simulation/decryption/README.txt
+ M software/decryption/test_ascon_decrypt_pi.py
+ M software/decryption/test_ascon_decrypt_report.py
+ M software/encryption/ascon_kat_v2.py
+?? rtl/README.md
+?? scripts/
+?? simulation/README.md
+?? software/README.md
+?? software/tests/
+
+Build status: Completed
+Synthesis status: synth_design Complete!
+Implementation status: route_design Complete!
+Bitstream: C:/FPGA_Projects/ASCON-FPGA-Implementations/bitstreams/encryption/20261201_195154/ascon_extended_encrypt.bit
+Bitstream size: 2192115 bytes
+Local source snapshot: C:/FPGA_Projects/Vivado_Projects/ASCON_Extended_Encryption/build_artifacts/20261201_195154/sources
+Timing sign-off: Requires report review
