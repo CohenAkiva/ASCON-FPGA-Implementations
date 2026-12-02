@@ -1,0 +1,5069 @@
+ASCON-AEAD128 EXTENDED DECRYPTION
+HARDWARE KAT REPORT
+2026-10-06T10:14:46
+
+Platform: Digilent Basys3 / Raspberry Pi 5
+Architecture: Two-Pass authenticated decryption
+Security assumption: Trusted identical replay
+KAT vectors selected: 40
+GPIO phase delay: 5.0 ms
+Timing: host wall-clock time including GPIO.
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=529
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : E8C3DEEE246CC5EAE3E872313897A2BB
+  TAG_IN     : 9EAA915C9DD3245D77048F24D46D27A7
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.295797 seconds
+======================================================================
+Count=529 AD=0 PT=16 POSITIVE PASS time=2.296s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=529
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : E8C3DEEE246CC5EAE3E872313897A2BB
+  TAG_IN     : 1EAA915C9DD3245D77048F24D46D27A7
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 1.905199 seconds
+======================================================================
+Count=529 AD=0 PT=16 INVALID_TAG PASS time=1.905s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=529
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : 68C3DEEE246CC5EAE3E872313897A2BB
+  TAG_IN     : 9EAA915C9DD3245D77048F24D46D27A7
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 1.909870 seconds
+======================================================================
+Count=529 AD=0 PT=16 INVALID_CT PASS time=1.910s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=530
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6
+  TAG_IN     : B48691673A22DA04BCC261FEE0FD6A4D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.475394 seconds
+======================================================================
+Count=530 AD=1 PT=16 POSITIVE PASS time=2.475s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=530
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6
+  TAG_IN     : 348691673A22DA04BCC261FEE0FD6A4D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.000929 seconds
+======================================================================
+Count=530 AD=1 PT=16 INVALID_TAG PASS time=2.001s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=530
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 16107D8A29A7529A7941BDC7DF1FE3C6
+  TAG_IN     : B48691673A22DA04BCC261FEE0FD6A4D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.000930 seconds
+======================================================================
+Count=530 AD=1 PT=16 INVALID_CT PASS time=2.001s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=530
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6
+  TAG_IN     : B48691673A22DA04BCC261FEE0FD6A4D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.000846 seconds
+======================================================================
+Count=530 AD=1 PT=16 INVALID_AD PASS time=2.001s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=531
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BA
+  TAG_IN     : 262BAB513A2B1149CD8F98E0A8D69CDE
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.505567 seconds
+======================================================================
+Count=531 AD=2 PT=16 POSITIVE PASS time=2.506s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=531
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BA
+  TAG_IN     : A62BAB513A2B1149CD8F98E0A8D69CDE
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.018159 seconds
+======================================================================
+Count=531 AD=2 PT=16 INVALID_TAG PASS time=2.018s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=531
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : B0FCEFAD28275DF1A31E10C05795C7BA
+  TAG_IN     : 262BAB513A2B1149CD8F98E0A8D69CDE
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.017278 seconds
+======================================================================
+Count=531 AD=2 PT=16 INVALID_CT PASS time=2.017s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=531
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BA
+  TAG_IN     : 262BAB513A2B1149CD8F98E0A8D69CDE
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.017429 seconds
+======================================================================
+Count=531 AD=2 PT=16 INVALID_AD PASS time=2.017s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=532
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4
+  TAG_IN     : FDD427DD8122BF41378574F9997711AD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.539294 seconds
+======================================================================
+Count=532 AD=3 PT=16 POSITIVE PASS time=2.539s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=532
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4
+  TAG_IN     : 7DD427DD8122BF41378574F9997711AD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.034327 seconds
+======================================================================
+Count=532 AD=3 PT=16 INVALID_TAG PASS time=2.034s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=532
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : E6D0D52BF401C6DC1C0AD4DACD1D94C4
+  TAG_IN     : FDD427DD8122BF41378574F9997711AD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.034458 seconds
+======================================================================
+Count=532 AD=3 PT=16 INVALID_CT PASS time=2.034s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=532
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4
+  TAG_IN     : FDD427DD8122BF41378574F9997711AD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.032491 seconds
+======================================================================
+Count=532 AD=3 PT=16 INVALID_AD PASS time=2.032s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=533
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC
+  TAG_IN     : B2EA6460CFAF4023E574D0D2D9DE2C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.568349 seconds
+======================================================================
+Count=533 AD=4 PT=16 POSITIVE PASS time=2.568s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=533
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC
+  TAG_IN     : 32EA6460CFAF4023E574D0D2D9DE2C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.046832 seconds
+======================================================================
+Count=533 AD=4 PT=16 INVALID_TAG PASS time=2.047s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=533
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : 4F5337FCB70EC45D179E0C3F51BB25AC
+  TAG_IN     : B2EA6460CFAF4023E574D0D2D9DE2C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.046614 seconds
+======================================================================
+Count=533 AD=4 PT=16 INVALID_CT PASS time=2.047s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=533
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC
+  TAG_IN     : B2EA6460CFAF4023E574D0D2D9DE2C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.046984 seconds
+======================================================================
+Count=533 AD=4 PT=16 INVALID_AD PASS time=2.047s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=534
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E
+  TAG_IN     : 46F157C79A766F890E75439636E99487
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.596766 seconds
+======================================================================
+Count=534 AD=5 PT=16 POSITIVE PASS time=2.597s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=534
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E
+  TAG_IN     : C6F157C79A766F890E75439636E99487
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.062247 seconds
+======================================================================
+Count=534 AD=5 PT=16 INVALID_TAG PASS time=2.062s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=534
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : B076658CBA8BF3BB6DCCAA2F1255EE2E
+  TAG_IN     : 46F157C79A766F890E75439636E99487
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.063636 seconds
+======================================================================
+Count=534 AD=5 PT=16 INVALID_CT PASS time=2.064s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=534
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E
+  TAG_IN     : 46F157C79A766F890E75439636E99487
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.063436 seconds
+======================================================================
+Count=534 AD=5 PT=16 INVALID_AD PASS time=2.063s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=535
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA31243
+  TAG_IN     : 130C5118F88BA70838B7473162F85984
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.629945 seconds
+======================================================================
+Count=535 AD=6 PT=16 POSITIVE PASS time=2.630s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=535
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA31243
+  TAG_IN     : 930C5118F88BA70838B7473162F85984
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.077867 seconds
+======================================================================
+Count=535 AD=6 PT=16 INVALID_TAG PASS time=2.078s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=535
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 1310C6DD8E9CBC3E406C0EBFBEA31243
+  TAG_IN     : 130C5118F88BA70838B7473162F85984
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.078669 seconds
+======================================================================
+Count=535 AD=6 PT=16 INVALID_CT PASS time=2.079s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=535
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA31243
+  TAG_IN     : 130C5118F88BA70838B7473162F85984
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.077028 seconds
+======================================================================
+Count=535 AD=6 PT=16 INVALID_AD PASS time=2.077s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=536
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536
+  CIPHERTEXT : 6E024BD403F386EB9D1C56F459CFDCDE
+  TAG_IN     : FCC3A7567D27F75E8C554AB411D9B6EC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.659366 seconds
+======================================================================
+Count=536 AD=7 PT=16 POSITIVE PASS time=2.659s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=536
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536
+  CIPHERTEXT : 6E024BD403F386EB9D1C56F459CFDCDE
+  TAG_IN     : 7CC3A7567D27F75E8C554AB411D9B6EC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.093124 seconds
+======================================================================
+Count=536 AD=7 PT=16 INVALID_TAG PASS time=2.093s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=536
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536
+  CIPHERTEXT : EE024BD403F386EB9D1C56F459CFDCDE
+  TAG_IN     : FCC3A7567D27F75E8C554AB411D9B6EC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.092828 seconds
+======================================================================
+Count=536 AD=7 PT=16 INVALID_CT PASS time=2.093s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=536
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0313233343536
+  CIPHERTEXT : 6E024BD403F386EB9D1C56F459CFDCDE
+  TAG_IN     : FCC3A7567D27F75E8C554AB411D9B6EC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.094423 seconds
+======================================================================
+Count=536 AD=7 PT=16 INVALID_AD PASS time=2.094s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=537
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334353637
+  CIPHERTEXT : FABE2CB1E7EBA6329A30080F26E7DC72
+  TAG_IN     : 053D4B066B939796125BEB583009FE0D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.690322 seconds
+======================================================================
+Count=537 AD=8 PT=16 POSITIVE PASS time=2.690s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=537
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334353637
+  CIPHERTEXT : FABE2CB1E7EBA6329A30080F26E7DC72
+  TAG_IN     : 853D4B066B939796125BEB583009FE0D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.107771 seconds
+======================================================================
+Count=537 AD=8 PT=16 INVALID_TAG PASS time=2.108s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=537
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334353637
+  CIPHERTEXT : 7ABE2CB1E7EBA6329A30080F26E7DC72
+  TAG_IN     : 053D4B066B939796125BEB583009FE0D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.107690 seconds
+======================================================================
+Count=537 AD=8 PT=16 INVALID_CT PASS time=2.108s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=537
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B031323334353637
+  CIPHERTEXT : FABE2CB1E7EBA6329A30080F26E7DC72
+  TAG_IN     : 053D4B066B939796125BEB583009FE0D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.107706 seconds
+======================================================================
+Count=537 AD=8 PT=16 INVALID_AD PASS time=2.108s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=538
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738
+  CIPHERTEXT : BF79D7476D6FB05B8891A079BE8A1992
+  TAG_IN     : 2D7060462FC0BA739C5EB208490C44E5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.718901 seconds
+======================================================================
+Count=538 AD=9 PT=16 POSITIVE PASS time=2.719s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=538
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738
+  CIPHERTEXT : BF79D7476D6FB05B8891A079BE8A1992
+  TAG_IN     : AD7060462FC0BA739C5EB208490C44E5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.123592 seconds
+======================================================================
+Count=538 AD=9 PT=16 INVALID_TAG PASS time=2.124s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=538
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738
+  CIPHERTEXT : 3F79D7476D6FB05B8891A079BE8A1992
+  TAG_IN     : 2D7060462FC0BA739C5EB208490C44E5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.123822 seconds
+======================================================================
+Count=538 AD=9 PT=16 INVALID_CT PASS time=2.124s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=538
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738
+  CIPHERTEXT : BF79D7476D6FB05B8891A079BE8A1992
+  TAG_IN     : 2D7060462FC0BA739C5EB208490C44E5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.124730 seconds
+======================================================================
+Count=538 AD=9 PT=16 INVALID_AD PASS time=2.125s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=539
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536373839
+  CIPHERTEXT : 12042996DA42B4536E5A5FBC1D9B2326
+  TAG_IN     : A05ED8E6771C2297EF92F8E1F2115B11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.750190 seconds
+======================================================================
+Count=539 AD=10 PT=16 POSITIVE PASS time=2.750s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=539
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536373839
+  CIPHERTEXT : 12042996DA42B4536E5A5FBC1D9B2326
+  TAG_IN     : 205ED8E6771C2297EF92F8E1F2115B11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.138756 seconds
+======================================================================
+Count=539 AD=10 PT=16 INVALID_TAG PASS time=2.139s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=539
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536373839
+  CIPHERTEXT : 92042996DA42B4536E5A5FBC1D9B2326
+  TAG_IN     : A05ED8E6771C2297EF92F8E1F2115B11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.138229 seconds
+======================================================================
+Count=539 AD=10 PT=16 INVALID_CT PASS time=2.138s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=539
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0313233343536373839
+  CIPHERTEXT : 12042996DA42B4536E5A5FBC1D9B2326
+  TAG_IN     : A05ED8E6771C2297EF92F8E1F2115B11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.138042 seconds
+======================================================================
+Count=539 AD=10 PT=16 INVALID_AD PASS time=2.138s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=540
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A
+  CIPHERTEXT : 16C36E25FBA893EB467330C2C80B34DA
+  TAG_IN     : 4EFD4DCDAD7F528228B59D1360D9C338
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.780379 seconds
+======================================================================
+Count=540 AD=11 PT=16 POSITIVE PASS time=2.780s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=540
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A
+  CIPHERTEXT : 16C36E25FBA893EB467330C2C80B34DA
+  TAG_IN     : CEFD4DCDAD7F528228B59D1360D9C338
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.154742 seconds
+======================================================================
+Count=540 AD=11 PT=16 INVALID_TAG PASS time=2.155s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=540
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A
+  CIPHERTEXT : 96C36E25FBA893EB467330C2C80B34DA
+  TAG_IN     : 4EFD4DCDAD7F528228B59D1360D9C338
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.153973 seconds
+======================================================================
+Count=540 AD=11 PT=16 INVALID_CT PASS time=2.154s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=540
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A
+  CIPHERTEXT : 16C36E25FBA893EB467330C2C80B34DA
+  TAG_IN     : 4EFD4DCDAD7F528228B59D1360D9C338
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.154423 seconds
+======================================================================
+Count=540 AD=11 PT=16 INVALID_AD PASS time=2.154s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=541
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B
+  CIPHERTEXT : B83A1C62AD05C670D6E9220E0DD9BE46
+  TAG_IN     : 56D3B6858BB1B3A1503F6360F82D6022
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.811184 seconds
+======================================================================
+Count=541 AD=12 PT=16 POSITIVE PASS time=2.811s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=541
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B
+  CIPHERTEXT : B83A1C62AD05C670D6E9220E0DD9BE46
+  TAG_IN     : D6D3B6858BB1B3A1503F6360F82D6022
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.169400 seconds
+======================================================================
+Count=541 AD=12 PT=16 INVALID_TAG PASS time=2.169s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=541
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B
+  CIPHERTEXT : 383A1C62AD05C670D6E9220E0DD9BE46
+  TAG_IN     : 56D3B6858BB1B3A1503F6360F82D6022
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.169013 seconds
+======================================================================
+Count=541 AD=12 PT=16 INVALID_CT PASS time=2.169s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=541
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B
+  CIPHERTEXT : B83A1C62AD05C670D6E9220E0DD9BE46
+  TAG_IN     : 56D3B6858BB1B3A1503F6360F82D6022
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.171012 seconds
+======================================================================
+Count=541 AD=12 PT=16 INVALID_AD PASS time=2.171s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=542
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C
+  CIPHERTEXT : 8C839BA1B04F19FFE26C69A28F56350F
+  TAG_IN     : E7D6E00BE9794619B58614A29CD6BC0A
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.841107 seconds
+======================================================================
+Count=542 AD=13 PT=16 POSITIVE PASS time=2.841s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=542
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C
+  CIPHERTEXT : 8C839BA1B04F19FFE26C69A28F56350F
+  TAG_IN     : 67D6E00BE9794619B58614A29CD6BC0A
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.185118 seconds
+======================================================================
+Count=542 AD=13 PT=16 INVALID_TAG PASS time=2.185s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=542
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C
+  CIPHERTEXT : 0C839BA1B04F19FFE26C69A28F56350F
+  TAG_IN     : E7D6E00BE9794619B58614A29CD6BC0A
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.185011 seconds
+======================================================================
+Count=542 AD=13 PT=16 INVALID_CT PASS time=2.185s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=542
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C
+  CIPHERTEXT : 8C839BA1B04F19FFE26C69A28F56350F
+  TAG_IN     : E7D6E00BE9794619B58614A29CD6BC0A
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.185698 seconds
+======================================================================
+Count=542 AD=13 PT=16 INVALID_AD PASS time=2.186s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=543
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB
+  TAG_IN     : D7D6235BB2E84EA1039C9D83C63F601C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.872690 seconds
+======================================================================
+Count=543 AD=14 PT=16 POSITIVE PASS time=2.873s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=543
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB
+  TAG_IN     : 57D6235BB2E84EA1039C9D83C63F601C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.201591 seconds
+======================================================================
+Count=543 AD=14 PT=16 INVALID_TAG PASS time=2.202s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=543
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 818C9859DC3935CDEAA3388459C8A7EB
+  TAG_IN     : D7D6235BB2E84EA1039C9D83C63F601C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.199300 seconds
+======================================================================
+Count=543 AD=14 PT=16 INVALID_CT PASS time=2.199s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=543
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB
+  TAG_IN     : D7D6235BB2E84EA1039C9D83C63F601C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.199923 seconds
+======================================================================
+Count=543 AD=14 PT=16 INVALID_AD PASS time=2.200s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=544
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E
+  CIPHERTEXT : 20FD19DABC1A5CC449A621D34DAC6013
+  TAG_IN     : 72248BB7D46CC4A7F5F9C1AB782255B6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.903053 seconds
+======================================================================
+Count=544 AD=15 PT=16 POSITIVE PASS time=2.903s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=544
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E
+  CIPHERTEXT : 20FD19DABC1A5CC449A621D34DAC6013
+  TAG_IN     : F2248BB7D46CC4A7F5F9C1AB782255B6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.215657 seconds
+======================================================================
+Count=544 AD=15 PT=16 INVALID_TAG PASS time=2.216s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=544
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E
+  CIPHERTEXT : A0FD19DABC1A5CC449A621D34DAC6013
+  TAG_IN     : 72248BB7D46CC4A7F5F9C1AB782255B6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.215051 seconds
+======================================================================
+Count=544 AD=15 PT=16 INVALID_CT PASS time=2.215s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=544
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E
+  CIPHERTEXT : 20FD19DABC1A5CC449A621D34DAC6013
+  TAG_IN     : 72248BB7D46CC4A7F5F9C1AB782255B6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.214551 seconds
+======================================================================
+Count=544 AD=15 PT=16 INVALID_AD PASS time=2.215s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=545
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F
+  CIPHERTEXT : 6373EBB28BE97C9BAC090CF399C13EF1
+  TAG_IN     : 3ABFC0D209E8F4844C90814D13F32C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.932311 seconds
+======================================================================
+Count=545 AD=16 PT=16 POSITIVE PASS time=2.932s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=545
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F
+  CIPHERTEXT : 6373EBB28BE97C9BAC090CF399C13EF1
+  TAG_IN     : BABFC0D209E8F4844C90814D13F32C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.229680 seconds
+======================================================================
+Count=545 AD=16 PT=16 INVALID_TAG PASS time=2.230s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=545
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F
+  CIPHERTEXT : E373EBB28BE97C9BAC090CF399C13EF1
+  TAG_IN     : 3ABFC0D209E8F4844C90814D13F32C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.230185 seconds
+======================================================================
+Count=545 AD=16 PT=16 INVALID_CT PASS time=2.230s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=545
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F
+  CIPHERTEXT : 6373EBB28BE97C9BAC090CF399C13EF1
+  TAG_IN     : 3ABFC0D209E8F4844C90814D13F32C59
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.230404 seconds
+======================================================================
+Count=545 AD=16 PT=16 INVALID_AD PASS time=2.230s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=546
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40
+  CIPHERTEXT : BF77C71B3DE9F1C5B372EF273A08E89B
+  TAG_IN     : 6A67A7A5995C860CE8F00BC0FC2EBAD6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.115733 seconds
+======================================================================
+Count=546 AD=17 PT=16 POSITIVE PASS time=3.116s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=546
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40
+  CIPHERTEXT : BF77C71B3DE9F1C5B372EF273A08E89B
+  TAG_IN     : EA67A7A5995C860CE8F00BC0FC2EBAD6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.322398 seconds
+======================================================================
+Count=546 AD=17 PT=16 INVALID_TAG PASS time=2.322s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=546
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40
+  CIPHERTEXT : 3F77C71B3DE9F1C5B372EF273A08E89B
+  TAG_IN     : 6A67A7A5995C860CE8F00BC0FC2EBAD6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.323373 seconds
+======================================================================
+Count=546 AD=17 PT=16 INVALID_CT PASS time=2.323s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=546
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F40
+  CIPHERTEXT : BF77C71B3DE9F1C5B372EF273A08E89B
+  TAG_IN     : 6A67A7A5995C860CE8F00BC0FC2EBAD6
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.322055 seconds
+======================================================================
+Count=546 AD=17 PT=16 INVALID_AD PASS time=2.322s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=547
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041
+  CIPHERTEXT : B3B05F0A08C5769749A3B5658BCB1D40
+  TAG_IN     : 979F12D6EE61B76EB08A192D7E385A11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.146263 seconds
+======================================================================
+Count=547 AD=18 PT=16 POSITIVE PASS time=3.146s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=547
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041
+  CIPHERTEXT : B3B05F0A08C5769749A3B5658BCB1D40
+  TAG_IN     : 179F12D6EE61B76EB08A192D7E385A11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.337655 seconds
+======================================================================
+Count=547 AD=18 PT=16 INVALID_TAG PASS time=2.338s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=547
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041
+  CIPHERTEXT : 33B05F0A08C5769749A3B5658BCB1D40
+  TAG_IN     : 979F12D6EE61B76EB08A192D7E385A11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.338426 seconds
+======================================================================
+Count=547 AD=18 PT=16 INVALID_CT PASS time=2.338s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=547
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F4041
+  CIPHERTEXT : B3B05F0A08C5769749A3B5658BCB1D40
+  TAG_IN     : 979F12D6EE61B76EB08A192D7E385A11
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.336718 seconds
+======================================================================
+Count=547 AD=18 PT=16 INVALID_AD PASS time=2.337s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=548
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142
+  CIPHERTEXT : A967C136D389E007BA42FBC6747E55A6
+  TAG_IN     : CEDE0A5DD5B6DB8AC83FC53FDB29829E
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.177262 seconds
+======================================================================
+Count=548 AD=19 PT=16 POSITIVE PASS time=3.177s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=548
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142
+  CIPHERTEXT : A967C136D389E007BA42FBC6747E55A6
+  TAG_IN     : 4EDE0A5DD5B6DB8AC83FC53FDB29829E
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.351987 seconds
+======================================================================
+Count=548 AD=19 PT=16 INVALID_TAG PASS time=2.352s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=548
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142
+  CIPHERTEXT : 2967C136D389E007BA42FBC6747E55A6
+  TAG_IN     : CEDE0A5DD5B6DB8AC83FC53FDB29829E
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.352003 seconds
+======================================================================
+Count=548 AD=19 PT=16 INVALID_CT PASS time=2.352s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=548
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142
+  CIPHERTEXT : A967C136D389E007BA42FBC6747E55A6
+  TAG_IN     : CEDE0A5DD5B6DB8AC83FC53FDB29829E
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.351949 seconds
+======================================================================
+Count=548 AD=19 PT=16 INVALID_AD PASS time=2.352s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=549
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243
+  CIPHERTEXT : D7FDDE3BE4E1BB8A71570BD346C45996
+  TAG_IN     : 556477A5D80D116A12B901CB56011E8D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.208158 seconds
+======================================================================
+Count=549 AD=20 PT=16 POSITIVE PASS time=3.208s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=549
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243
+  CIPHERTEXT : D7FDDE3BE4E1BB8A71570BD346C45996
+  TAG_IN     : D56477A5D80D116A12B901CB56011E8D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.368197 seconds
+======================================================================
+Count=549 AD=20 PT=16 INVALID_TAG PASS time=2.368s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=549
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243
+  CIPHERTEXT : 57FDDE3BE4E1BB8A71570BD346C45996
+  TAG_IN     : 556477A5D80D116A12B901CB56011E8D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.368965 seconds
+======================================================================
+Count=549 AD=20 PT=16 INVALID_CT PASS time=2.369s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=549
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F40414243
+  CIPHERTEXT : D7FDDE3BE4E1BB8A71570BD346C45996
+  TAG_IN     : 556477A5D80D116A12B901CB56011E8D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.367603 seconds
+======================================================================
+Count=549 AD=20 PT=16 INVALID_AD PASS time=2.368s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=550
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344
+  CIPHERTEXT : CC261D9F8FB8842E82E22B106796CD70
+  TAG_IN     : 61E2C411F70ABAC962BCEBF6CD0EA5FD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.238254 seconds
+======================================================================
+Count=550 AD=21 PT=16 POSITIVE PASS time=3.238s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=550
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344
+  CIPHERTEXT : CC261D9F8FB8842E82E22B106796CD70
+  TAG_IN     : E1E2C411F70ABAC962BCEBF6CD0EA5FD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.382687 seconds
+======================================================================
+Count=550 AD=21 PT=16 INVALID_TAG PASS time=2.383s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=550
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344
+  CIPHERTEXT : 4C261D9F8FB8842E82E22B106796CD70
+  TAG_IN     : 61E2C411F70ABAC962BCEBF6CD0EA5FD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.383664 seconds
+======================================================================
+Count=550 AD=21 PT=16 INVALID_CT PASS time=2.384s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=550
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F4041424344
+  CIPHERTEXT : CC261D9F8FB8842E82E22B106796CD70
+  TAG_IN     : 61E2C411F70ABAC962BCEBF6CD0EA5FD
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.382796 seconds
+======================================================================
+Count=550 AD=21 PT=16 INVALID_AD PASS time=2.383s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=551
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445
+  CIPHERTEXT : 96A3AB365E57746625562F5CE7C54109
+  TAG_IN     : FA955C668AAE924F0EA67E1C7AC396A5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.268684 seconds
+======================================================================
+Count=551 AD=22 PT=16 POSITIVE PASS time=3.269s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=551
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445
+  CIPHERTEXT : 96A3AB365E57746625562F5CE7C54109
+  TAG_IN     : 7A955C668AAE924F0EA67E1C7AC396A5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.397753 seconds
+======================================================================
+Count=551 AD=22 PT=16 INVALID_TAG PASS time=2.398s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=551
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445
+  CIPHERTEXT : 16A3AB365E57746625562F5CE7C54109
+  TAG_IN     : FA955C668AAE924F0EA67E1C7AC396A5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.398069 seconds
+======================================================================
+Count=551 AD=22 PT=16 INVALID_CT PASS time=2.398s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=551
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445
+  CIPHERTEXT : 96A3AB365E57746625562F5CE7C54109
+  TAG_IN     : FA955C668AAE924F0EA67E1C7AC396A5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.398705 seconds
+======================================================================
+Count=551 AD=22 PT=16 INVALID_AD PASS time=2.399s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=552
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546
+  CIPHERTEXT : 7814592EEAE415B75C50EB97F59BA554
+  TAG_IN     : 853FDADB36B8F4AAB88A7B4D90D44D97
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.300017 seconds
+======================================================================
+Count=552 AD=23 PT=16 POSITIVE PASS time=3.300s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=552
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546
+  CIPHERTEXT : 7814592EEAE415B75C50EB97F59BA554
+  TAG_IN     : 053FDADB36B8F4AAB88A7B4D90D44D97
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.413159 seconds
+======================================================================
+Count=552 AD=23 PT=16 INVALID_TAG PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=552
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546
+  CIPHERTEXT : F814592EEAE415B75C50EB97F59BA554
+  TAG_IN     : 853FDADB36B8F4AAB88A7B4D90D44D97
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.413121 seconds
+======================================================================
+Count=552 AD=23 PT=16 INVALID_CT PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=552
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F40414243444546
+  CIPHERTEXT : 7814592EEAE415B75C50EB97F59BA554
+  TAG_IN     : 853FDADB36B8F4AAB88A7B4D90D44D97
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.413090 seconds
+======================================================================
+Count=552 AD=23 PT=16 INVALID_AD PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=553
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344454647
+  CIPHERTEXT : 9D29F9D52ADF9470AF4CBCE0A4481AC7
+  TAG_IN     : 33767E555C575DFDE3A9CC530140549D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.330164 seconds
+======================================================================
+Count=553 AD=24 PT=16 POSITIVE PASS time=3.330s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=553
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344454647
+  CIPHERTEXT : 9D29F9D52ADF9470AF4CBCE0A4481AC7
+  TAG_IN     : B3767E555C575DFDE3A9CC530140549D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.429446 seconds
+======================================================================
+Count=553 AD=24 PT=16 INVALID_TAG PASS time=2.429s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=553
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F4041424344454647
+  CIPHERTEXT : 1D29F9D52ADF9470AF4CBCE0A4481AC7
+  TAG_IN     : 33767E555C575DFDE3A9CC530140549D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.428548 seconds
+======================================================================
+Count=553 AD=24 PT=16 INVALID_CT PASS time=2.429s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=553
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F4041424344454647
+  CIPHERTEXT : 9D29F9D52ADF9470AF4CBCE0A4481AC7
+  TAG_IN     : 33767E555C575DFDE3A9CC530140549D
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.428819 seconds
+======================================================================
+Count=553 AD=24 PT=16 INVALID_AD PASS time=2.429s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=554
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748
+  CIPHERTEXT : 16CB13E5853541E2F36B38240366ACEE
+  TAG_IN     : 3403571B5EDD6D8330BF7584F2AB9026
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.360411 seconds
+======================================================================
+Count=554 AD=25 PT=16 POSITIVE PASS time=3.360s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=554
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748
+  CIPHERTEXT : 16CB13E5853541E2F36B38240366ACEE
+  TAG_IN     : B403571B5EDD6D8330BF7584F2AB9026
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.444053 seconds
+======================================================================
+Count=554 AD=25 PT=16 INVALID_TAG PASS time=2.444s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=554
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748
+  CIPHERTEXT : 96CB13E5853541E2F36B38240366ACEE
+  TAG_IN     : 3403571B5EDD6D8330BF7584F2AB9026
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.444042 seconds
+======================================================================
+Count=554 AD=25 PT=16 INVALID_CT PASS time=2.444s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=554
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748
+  CIPHERTEXT : 16CB13E5853541E2F36B38240366ACEE
+  TAG_IN     : 3403571B5EDD6D8330BF7584F2AB9026
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.444407 seconds
+======================================================================
+Count=554 AD=25 PT=16 INVALID_AD PASS time=2.444s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=555
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546474849
+  CIPHERTEXT : A92EF70DF2EF0FAA74A21F9739FB8923
+  TAG_IN     : 0ADDB423696769E6B7AA669DEFB422B1
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.392092 seconds
+======================================================================
+Count=555 AD=26 PT=16 POSITIVE PASS time=3.392s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=555
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546474849
+  CIPHERTEXT : A92EF70DF2EF0FAA74A21F9739FB8923
+  TAG_IN     : 8ADDB423696769E6B7AA669DEFB422B1
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.459091 seconds
+======================================================================
+Count=555 AD=26 PT=16 INVALID_TAG PASS time=2.459s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=555
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F40414243444546474849
+  CIPHERTEXT : 292EF70DF2EF0FAA74A21F9739FB8923
+  TAG_IN     : 0ADDB423696769E6B7AA669DEFB422B1
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.459942 seconds
+======================================================================
+Count=555 AD=26 PT=16 INVALID_CT PASS time=2.460s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=555
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F40414243444546474849
+  CIPHERTEXT : A92EF70DF2EF0FAA74A21F9739FB8923
+  TAG_IN     : 0ADDB423696769E6B7AA669DEFB422B1
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.459354 seconds
+======================================================================
+Count=555 AD=26 PT=16 INVALID_AD PASS time=2.459s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=556
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A
+  CIPHERTEXT : E4C1BB6B1B264F12EEC2ABB542761ABB
+  TAG_IN     : F95F87916643B7F4CE8E2078D077BF64
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.421471 seconds
+======================================================================
+Count=556 AD=27 PT=16 POSITIVE PASS time=3.421s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=556
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A
+  CIPHERTEXT : E4C1BB6B1B264F12EEC2ABB542761ABB
+  TAG_IN     : 795F87916643B7F4CE8E2078D077BF64
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.474678 seconds
+======================================================================
+Count=556 AD=27 PT=16 INVALID_TAG PASS time=2.475s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=556
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A
+  CIPHERTEXT : 64C1BB6B1B264F12EEC2ABB542761ABB
+  TAG_IN     : F95F87916643B7F4CE8E2078D077BF64
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.474848 seconds
+======================================================================
+Count=556 AD=27 PT=16 INVALID_CT PASS time=2.475s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=556
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A
+  CIPHERTEXT : E4C1BB6B1B264F12EEC2ABB542761ABB
+  TAG_IN     : F95F87916643B7F4CE8E2078D077BF64
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.474053 seconds
+======================================================================
+Count=556 AD=27 PT=16 INVALID_AD PASS time=2.474s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=557
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B
+  CIPHERTEXT : 52476FE14A8119E7CE3696C48930208F
+  TAG_IN     : 05BE07F1AF54AD2CB0B32A99CC868BAF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.452256 seconds
+======================================================================
+Count=557 AD=28 PT=16 POSITIVE PASS time=3.452s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=557
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B
+  CIPHERTEXT : 52476FE14A8119E7CE3696C48930208F
+  TAG_IN     : 85BE07F1AF54AD2CB0B32A99CC868BAF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.490403 seconds
+======================================================================
+Count=557 AD=28 PT=16 INVALID_TAG PASS time=2.490s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=557
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B
+  CIPHERTEXT : D2476FE14A8119E7CE3696C48930208F
+  TAG_IN     : 05BE07F1AF54AD2CB0B32A99CC868BAF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.490737 seconds
+======================================================================
+Count=557 AD=28 PT=16 INVALID_CT PASS time=2.491s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=557
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A4B
+  CIPHERTEXT : 52476FE14A8119E7CE3696C48930208F
+  TAG_IN     : 05BE07F1AF54AD2CB0B32A99CC868BAF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.489395 seconds
+======================================================================
+Count=557 AD=28 PT=16 INVALID_AD PASS time=2.489s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=558
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C
+  CIPHERTEXT : 432F0CB672E75FE412F94B56CB0A4C2E
+  TAG_IN     : F13858B7B827BAF971D539FD9A037BBC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.483340 seconds
+======================================================================
+Count=558 AD=29 PT=16 POSITIVE PASS time=3.483s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=558
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C
+  CIPHERTEXT : 432F0CB672E75FE412F94B56CB0A4C2E
+  TAG_IN     : 713858B7B827BAF971D539FD9A037BBC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.504623 seconds
+======================================================================
+Count=558 AD=29 PT=16 INVALID_TAG PASS time=2.505s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=558
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C
+  CIPHERTEXT : C32F0CB672E75FE412F94B56CB0A4C2E
+  TAG_IN     : F13858B7B827BAF971D539FD9A037BBC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.504928 seconds
+======================================================================
+Count=558 AD=29 PT=16 INVALID_CT PASS time=2.505s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=558
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A4B4C
+  CIPHERTEXT : 432F0CB672E75FE412F94B56CB0A4C2E
+  TAG_IN     : F13858B7B827BAF971D539FD9A037BBC
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.504890 seconds
+======================================================================
+Count=558 AD=29 PT=16 INVALID_AD PASS time=2.505s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=559
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D
+  CIPHERTEXT : 565968B0563DF95EA9124E5F4506BC64
+  TAG_IN     : F773076D513316A880B97125F4413D38
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.513653 seconds
+======================================================================
+Count=559 AD=30 PT=16 POSITIVE PASS time=3.514s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=559
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D
+  CIPHERTEXT : 565968B0563DF95EA9124E5F4506BC64
+  TAG_IN     : 7773076D513316A880B97125F4413D38
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.520119 seconds
+======================================================================
+Count=559 AD=30 PT=16 INVALID_TAG PASS time=2.520s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=559
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D
+  CIPHERTEXT : D65968B0563DF95EA9124E5F4506BC64
+  TAG_IN     : F773076D513316A880B97125F4413D38
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.520070 seconds
+======================================================================
+Count=559 AD=30 PT=16 INVALID_CT PASS time=2.520s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=559
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D
+  CIPHERTEXT : 565968B0563DF95EA9124E5F4506BC64
+  TAG_IN     : F773076D513316A880B97125F4413D38
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.521234 seconds
+======================================================================
+Count=559 AD=30 PT=16 INVALID_AD PASS time=2.521s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=560
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E
+  CIPHERTEXT : 4B392E5FA60E0CBBCA547DB96E3262BD
+  TAG_IN     : FAE93D97F6134DD7A6F13E19D5A0DAF8
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.544681 seconds
+======================================================================
+Count=560 AD=31 PT=16 POSITIVE PASS time=3.545s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=560
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E
+  CIPHERTEXT : 4B392E5FA60E0CBBCA547DB96E3262BD
+  TAG_IN     : 7AE93D97F6134DD7A6F13E19D5A0DAF8
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.536009 seconds
+======================================================================
+Count=560 AD=31 PT=16 INVALID_TAG PASS time=2.536s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=560
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E
+  CIPHERTEXT : CB392E5FA60E0CBBCA547DB96E3262BD
+  TAG_IN     : FAE93D97F6134DD7A6F13E19D5A0DAF8
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.535468 seconds
+======================================================================
+Count=560 AD=31 PT=16 INVALID_CT PASS time=2.535s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=560
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E
+  CIPHERTEXT : 4B392E5FA60E0CBBCA547DB96E3262BD
+  TAG_IN     : FAE93D97F6134DD7A6F13E19D5A0DAF8
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.535704 seconds
+======================================================================
+Count=560 AD=31 PT=16 INVALID_AD PASS time=2.536s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=561
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F
+  CIPHERTEXT : CB34D04660A66DBFBE9C856601F5B8AA
+  TAG_IN     : 7A81D0A7A37F8A346C0F6FC60093D40B
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.575579 seconds
+======================================================================
+Count=561 AD=32 PT=16 POSITIVE PASS time=3.576s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=561
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F
+  CIPHERTEXT : CB34D04660A66DBFBE9C856601F5B8AA
+  TAG_IN     : FA81D0A7A37F8A346C0F6FC60093D40B
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.550733 seconds
+======================================================================
+Count=561 AD=32 PT=16 INVALID_TAG PASS time=2.551s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=561
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F
+  CIPHERTEXT : 4B34D04660A66DBFBE9C856601F5B8AA
+  TAG_IN     : 7A81D0A7A37F8A346C0F6FC60093D40B
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.550795 seconds
+======================================================================
+Count=561 AD=32 PT=16 INVALID_CT PASS time=2.551s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=561
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F
+  CIPHERTEXT : CB34D04660A66DBFBE9C856601F5B8AA
+  TAG_IN     : 7A81D0A7A37F8A346C0F6FC60093D40B
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.552106 seconds
+======================================================================
+Count=561 AD=32 PT=16 INVALID_AD PASS time=2.552s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=562
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : E8C3DEEE246CC5EAE3E872313897A2BB60
+  TAG_IN     : 301002539D456275DD0B0CEAB3B23844
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.765558 seconds
+======================================================================
+Count=562 AD=0 PT=17 POSITIVE PASS time=2.766s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=562
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : E8C3DEEE246CC5EAE3E872313897A2BB60
+  TAG_IN     : B01002539D456275DD0B0CEAB3B23844
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.260928 seconds
+======================================================================
+Count=562 AD=0 PT=17 INVALID_TAG PASS time=2.261s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=562
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : 68C3DEEE246CC5EAE3E872313897A2BB60
+  TAG_IN     : 301002539D456275DD0B0CEAB3B23844
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.267079 seconds
+======================================================================
+Count=562 AD=0 PT=17 INVALID_CT PASS time=2.267s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=563
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6C7
+  TAG_IN     : EA70D7986E7B59CD0D357239F5D25BF5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.943398 seconds
+======================================================================
+Count=563 AD=1 PT=17 POSITIVE PASS time=2.943s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=563
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6C7
+  TAG_IN     : 6A70D7986E7B59CD0D357239F5D25BF5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.347272 seconds
+======================================================================
+Count=563 AD=1 PT=17 INVALID_TAG PASS time=2.347s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=563
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : 16107D8A29A7529A7941BDC7DF1FE3C6C7
+  TAG_IN     : EA70D7986E7B59CD0D357239F5D25BF5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.351721 seconds
+======================================================================
+Count=563 AD=1 PT=17 INVALID_CT PASS time=2.352s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=563
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0
+  CIPHERTEXT : 96107D8A29A7529A7941BDC7DF1FE3C6C7
+  TAG_IN     : EA70D7986E7B59CD0D357239F5D25BF5
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.352456 seconds
+======================================================================
+Count=563 AD=1 PT=17 INVALID_AD PASS time=2.352s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=564
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BAC7
+  TAG_IN     : 51682DE2BA2F00EFCA8C1A9F03F3D615
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.978770 seconds
+======================================================================
+Count=564 AD=2 PT=17 POSITIVE PASS time=2.979s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=564
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BAC7
+  TAG_IN     : D1682DE2BA2F00EFCA8C1A9F03F3D615
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.367067 seconds
+======================================================================
+Count=564 AD=2 PT=17 INVALID_TAG PASS time=2.367s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=564
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : B0FCEFAD28275DF1A31E10C05795C7BAC7
+  TAG_IN     : 51682DE2BA2F00EFCA8C1A9F03F3D615
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.367480 seconds
+======================================================================
+Count=564 AD=2 PT=17 INVALID_CT PASS time=2.367s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=564
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B031
+  CIPHERTEXT : 30FCEFAD28275DF1A31E10C05795C7BAC7
+  TAG_IN     : 51682DE2BA2F00EFCA8C1A9F03F3D615
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.366988 seconds
+======================================================================
+Count=564 AD=2 PT=17 INVALID_AD PASS time=2.367s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=565
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4F3
+  TAG_IN     : 4845E7276E49BF721C3FC7A2F85F0945
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.008556 seconds
+======================================================================
+Count=565 AD=3 PT=17 POSITIVE PASS time=3.009s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=565
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4F3
+  TAG_IN     : C845E7276E49BF721C3FC7A2F85F0945
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.382676 seconds
+======================================================================
+Count=565 AD=3 PT=17 INVALID_TAG PASS time=2.383s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=565
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : E6D0D52BF401C6DC1C0AD4DACD1D94C4F3
+  TAG_IN     : 4845E7276E49BF721C3FC7A2F85F0945
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.383360 seconds
+======================================================================
+Count=565 AD=3 PT=17 INVALID_CT PASS time=2.383s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=565
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132
+  CIPHERTEXT : 66D0D52BF401C6DC1C0AD4DACD1D94C4F3
+  TAG_IN     : 4845E7276E49BF721C3FC7A2F85F0945
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.383287 seconds
+======================================================================
+Count=565 AD=3 PT=17 INVALID_AD PASS time=2.383s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=566
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC96
+  TAG_IN     : 912D1CD4E668B8CEBD17AA79154A24BF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.039151 seconds
+======================================================================
+Count=566 AD=4 PT=17 POSITIVE PASS time=3.039s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=566
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC96
+  TAG_IN     : 112D1CD4E668B8CEBD17AA79154A24BF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.397428 seconds
+======================================================================
+Count=566 AD=4 PT=17 INVALID_TAG PASS time=2.397s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=566
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : 4F5337FCB70EC45D179E0C3F51BB25AC96
+  TAG_IN     : 912D1CD4E668B8CEBD17AA79154A24BF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.397597 seconds
+======================================================================
+Count=566 AD=4 PT=17 INVALID_CT PASS time=2.398s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=566
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B0313233
+  CIPHERTEXT : CF5337FCB70EC45D179E0C3F51BB25AC96
+  TAG_IN     : 912D1CD4E668B8CEBD17AA79154A24BF
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.397491 seconds
+======================================================================
+Count=566 AD=4 PT=17 INVALID_AD PASS time=2.397s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=567
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E7D
+  TAG_IN     : 609638CD44C6CD4D5FBF32ED95EFCC14
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.069484 seconds
+======================================================================
+Count=567 AD=5 PT=17 POSITIVE PASS time=3.069s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=567
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E7D
+  TAG_IN     : E09638CD44C6CD4D5FBF32ED95EFCC14
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.412647 seconds
+======================================================================
+Count=567 AD=5 PT=17 INVALID_TAG PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=567
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : B076658CBA8BF3BB6DCCAA2F1255EE2E7D
+  TAG_IN     : 609638CD44C6CD4D5FBF32ED95EFCC14
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.412910 seconds
+======================================================================
+Count=567 AD=5 PT=17 INVALID_CT PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=567
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B031323334
+  CIPHERTEXT : 3076658CBA8BF3BB6DCCAA2F1255EE2E7D
+  TAG_IN     : 609638CD44C6CD4D5FBF32ED95EFCC14
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.413069 seconds
+======================================================================
+Count=567 AD=5 PT=17 INVALID_AD PASS time=2.413s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=568
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA312435F
+  TAG_IN     : D1BC180AF9989AFFC8C0637EB81D5299
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F30
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.101785 seconds
+======================================================================
+Count=568 AD=6 PT=17 POSITIVE PASS time=3.102s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=568
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA312435F
+  TAG_IN     : 51BC180AF9989AFFC8C0637EB81D5299
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.428298 seconds
+======================================================================
+Count=568 AD=6 PT=17 INVALID_TAG PASS time=2.428s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=568
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : 1310C6DD8E9CBC3E406C0EBFBEA312435F
+  TAG_IN     : D1BC180AF9989AFFC8C0637EB81D5299
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.427975 seconds
+======================================================================
+Count=568 AD=6 PT=17 INVALID_CT PASS time=2.428s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=568
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435
+  CIPHERTEXT : 9310C6DD8E9CBC3E406C0EBFBEA312435F
+  TAG_IN     : D1BC180AF9989AFFC8C0637EB81D5299
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.428160 seconds
+======================================================================
+Count=568 AD=6 PT=17 INVALID_AD PASS time=2.428s
+
+
+FINAL SUMMARY: 158 PASS, 0 FAIL, 158 EXECUTED; 40 KAT vectors selected
