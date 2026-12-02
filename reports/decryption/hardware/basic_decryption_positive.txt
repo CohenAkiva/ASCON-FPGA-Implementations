@@ -1,0 +1,5 @@
+Check common GND, 3.3V GPIO levels, FPGA bitstream and 100 MHz CLK.
+Press the Basys3 RESET button once, then press Enter to start.
+STATUS=0x17  AUTH=1  VALID=1  ERROR=0
+Length=1  Plaintext register=20000000000000000000000000000000
+PASS: Valid TAG accepted, plaintext matches KAT

@@ -1,3 +1,0 @@
-Press and release Basys3 center RESET before running the first case.
-Press ENTER to start...Count=529 AD=0 PT=16 PASS
-ALL 1 KAT CASES PASSED

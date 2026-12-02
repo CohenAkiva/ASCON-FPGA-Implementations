@@ -1,0 +1,5 @@
+Check common GND, 3.3V GPIO levels, FPGA bitstream and 100 MHz CLK.
+Press the Basys3 RESET button once, then press Enter to start.
+STATUS=0x05  AUTH=0  VALID=0  ERROR=0
+Length=0  Plaintext register=00000000000000000000000000000000
+PASS: Invalid TAG rejected; plaintext hidden
