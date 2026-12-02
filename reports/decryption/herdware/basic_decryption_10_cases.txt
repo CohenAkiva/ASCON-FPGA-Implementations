@@ -1,0 +1,427 @@
+ASCON DECRYPTION HARDWARE KAT REPORT | 2026-10-06T07:04:28
+Tested via Raspberry Pi GPIO and Basys3 wrapper_decrypt.
+Scope: <=16 bytes ciphertext per transaction; longer AD supported.
+Basic implementation: no hardware cycle counters.
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=1 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : (empty)
+  CIPHERTEXT: (empty)
+  TAG_IN    : 4F9C278211BEC9316BF68F46EE8B2EC6
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=1 AD=0 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=1 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : (empty)
+  CIPHERTEXT: (empty)
+  TAG_IN    : CF9C278211BEC9316BF68F46EE8B2EC6
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=1 AD=0 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=2 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30
+  CIPHERTEXT: (empty)
+  TAG_IN    : CCCB674FE18A09A285D6AB11B35675C0
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=2 AD=1 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=2 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30
+  CIPHERTEXT: (empty)
+  TAG_IN    : 4CCB674FE18A09A285D6AB11B35675C0
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=2 AD=1 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=3 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031
+  CIPHERTEXT: (empty)
+  TAG_IN    : F65B191550C4DF9CFDD4460EBBCCA782
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=3 AD=2 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=3 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031
+  CIPHERTEXT: (empty)
+  TAG_IN    : 765B191550C4DF9CFDD4460EBBCCA782
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=3 AD=2 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=4 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132
+  CIPHERTEXT: (empty)
+  TAG_IN    : D127CF7D2CD4DA8930616C70B3619F42
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=4 AD=3 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=4 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132
+  CIPHERTEXT: (empty)
+  TAG_IN    : 5127CF7D2CD4DA8930616C70B3619F42
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=4 AD=3 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=5 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30313233
+  CIPHERTEXT: (empty)
+  TAG_IN    : 000BA92E52B5ED6B97C9D913CC4C82DF
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=5 AD=4 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=5 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30313233
+  CIPHERTEXT: (empty)
+  TAG_IN    : 800BA92E52B5ED6B97C9D913CC4C82DF
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=5 AD=4 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=6 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031323334
+  CIPHERTEXT: (empty)
+  TAG_IN    : F7CC167F8FED3AEEA99B385B8622157E
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=6 AD=5 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=6 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031323334
+  CIPHERTEXT: (empty)
+  TAG_IN    : 77CC167F8FED3AEEA99B385B8622157E
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=6 AD=5 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=7 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132333435
+  CIPHERTEXT: (empty)
+  TAG_IN    : 51CCBC46D56E93B89B1A3BFDAD0AA4D5
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=7 AD=6 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=7 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132333435
+  CIPHERTEXT: (empty)
+  TAG_IN    : D1CCBC46D56E93B89B1A3BFDAD0AA4D5
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=7 AD=6 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=8 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30313233343536
+  CIPHERTEXT: (empty)
+  TAG_IN    : B38ABBD573E071C6265EEAC4A68F65AB
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=8 AD=7 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=8 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 30313233343536
+  CIPHERTEXT: (empty)
+  TAG_IN    : 338ABBD573E071C6265EEAC4A68F65AB
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=8 AD=7 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=9 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031323334353637
+  CIPHERTEXT: (empty)
+  TAG_IN    : 865C594093A9EDEE2C1D6384CCB4939E
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=9 AD=8 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=9 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 3031323334353637
+  CIPHERTEXT: (empty)
+  TAG_IN    : 065C594093A9EDEE2C1D6384CCB4939E
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=9 AD=8 PT=0 NEGATIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=10 | VALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132333435363738
+  CIPHERTEXT: (empty)
+  TAG_IN    : 24F13284A0F90F906B18C7E4061C0896
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (empty)
+  AUTH      : 1
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=10 AD=9 PT=0 POSITIVE PASS
+
+============================================================
+ASCON-AEAD128 DECRYPTION | KAT Count=10 | INVALID TAG
+============================================================
+INPUT - Sent to FPGA:
+  KEY       : 000102030405060708090A0B0C0D0E0F
+  NONCE     : 101112131415161718191A1B1C1D1E1F
+  AD        : 303132333435363738
+  CIPHERTEXT: (empty)
+  TAG_IN    : A4F13284A0F90F906B18C7E4061C0896
+OUTPUT - Read from FPGA:
+  PLAINTEXT : (empty)
+  STATUS    : 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0)
+  LENGTH    : 0
+EXPECTED - Official KAT / authentication policy:
+  PLAINTEXT : (hidden; zero length)
+  AUTH      : 0
+VERIFICATION:
+  Result    : PASS
+============================================================
+Count=10 AD=9 PT=0 NEGATIVE PASS
+
+
+FINAL SUMMARY: 20 PASS, 0 FAIL, 20 EXECUTED; 10 KAT vectors selected
