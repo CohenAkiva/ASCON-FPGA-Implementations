@@ -1,0 +1,34 @@
+Check common GND and 3.3V GPIO levels.
+Load Performance decryption bitstream.
+Press and release Basys3 center RESET.
+Press ENTER to start...
+ASCON PERFORMANCE - DECRYPTION
+KAT Count 34
+-------------------------------------------------------
+KEY        : 000102030405060708090A0B0C0D0E0F
+NONCE      : 101112131415161718191A1B1C1D1E1F
+AD         : (empty)
+CIPHERTEXT : E8
+TAG_IN     : 5D576ABA1CD3E6FC704DE02AEDB79588
+
+STATUS     : 0x05
+AUTH_VALID : 0
+VALID      : 0
+DONE       : 1
+ERROR      : 0
+LENGTH     : 0
+RESULT REG : 00000000000000000000000000000000
+
+PERFORMANCE MEASUREMENTS
+-------------------------------------------------------
+INIT cycles   : 18
+AD cycles     : 0
+CT cycles     : 17
+TOTAL cycles  : 35
+FPGA latency  : 350.0 ns
+Input throughput : 22.86 Mbit/s
+Authenticated output throughput : 0.00 Mbit/s
+Host time     : 1570.788 ms
+Host input throughput : 0.000005 Mbit/s
+
+PASS: Invalid TAG rejected; plaintext hidden

@@ -1,0 +1,904 @@
+ASCON PERFORMANCE DECRYPTION HARDWARE REPORT
+=================================================================
+Timestamp      : 2026-10-06T09:00:40.497570+03:00
+Git revision   : not recorded
+Host platform  : Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41
+Python version : 3.13.5
+Clock frequency: 100000000 Hz
+GPIO hold time : 5.0 ms
+KAT file       : /home/raspberrypi/ASCON/Performance/LWC_AEAD_KAT_128_128.txt
+KAT SHA-256    : bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33
+Total records  : 1089
+Supported      : 561
+Unsupported    : 528
+Selected       : 10
+Planned tests  : 20
+Scope          : Ciphertext <=16 bytes
+Metrics        : Wrapper-level counters
+FPGA times     : Calculated at nominal clock
+Host times     : Include GPIO and verification reads
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=1 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : (empty)
+  TAG_IN     : 4F9C278211BEC9316BF68F46EE8B2EC6
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 18
+  AD cycles    : 0
+  CT cycles    : 17
+  TOTAL cycles : 35
+  FPGA processing time : 350.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1554.137 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=1 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : (empty)
+  CIPHERTEXT : (empty)
+  TAG_IN     : CF9C278211BEC9316BF68F46EE8B2EC6
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 18
+  AD cycles    : 0
+  CT cycles    : 17
+  TOTAL cycles : 35
+  FPGA processing time : 350.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1554.334 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 35
+  Invalid TAG cycles : 35
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=2 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : (empty)
+  TAG_IN     : CCCB674FE18A09A285D6AB11B35675C0
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1693.365 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=2 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30
+  CIPHERTEXT : (empty)
+  TAG_IN     : 4CCB674FE18A09A285D6AB11B35675C0
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1695.527 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=3 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : (empty)
+  TAG_IN     : F65B191550C4DF9CFDD4460EBBCCA782
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1710.455 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=3 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031
+  CIPHERTEXT : (empty)
+  TAG_IN     : 765B191550C4DF9CFDD4460EBBCCA782
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1710.385 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=4 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : (empty)
+  TAG_IN     : D127CF7D2CD4DA8930616C70B3619F42
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1725.759 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=4 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132
+  CIPHERTEXT : (empty)
+  TAG_IN     : 5127CF7D2CD4DA8930616C70B3619F42
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1727.193 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=5 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : (empty)
+  TAG_IN     : 000BA92E52B5ED6B97C9D913CC4C82DF
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1741.634 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=5 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233
+  CIPHERTEXT : (empty)
+  TAG_IN     : 800BA92E52B5ED6B97C9D913CC4C82DF
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1741.058 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=6 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : (empty)
+  TAG_IN     : F7CC167F8FED3AEEA99B385B8622157E
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1756.451 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=6 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334
+  CIPHERTEXT : (empty)
+  TAG_IN     : 77CC167F8FED3AEEA99B385B8622157E
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1757.572 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=7 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : (empty)
+  TAG_IN     : 51CCBC46D56E93B89B1A3BFDAD0AA4D5
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1773.138 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=7 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435
+  CIPHERTEXT : (empty)
+  TAG_IN     : D1CCBC46D56E93B89B1A3BFDAD0AA4D5
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1772.357 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=8 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536
+  CIPHERTEXT : (empty)
+  TAG_IN     : B38ABBD573E071C6265EEAC4A68F65AB
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1787.787 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=8 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 30313233343536
+  CIPHERTEXT : (empty)
+  TAG_IN     : 338ABBD573E071C6265EEAC4A68F65AB
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1788.806 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=9 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334353637
+  CIPHERTEXT : (empty)
+  TAG_IN     : 865C594093A9EDEE2C1D6384CCB4939E
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1823.010 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=9 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 3031323334353637
+  CIPHERTEXT : (empty)
+  TAG_IN     : 065C594093A9EDEE2C1D6384CCB4939E
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1812.330 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=10 | VALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738
+  CIPHERTEXT : (empty)
+  TAG_IN     : 24F13284A0F90F906B18C7E4061C0896
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x17
+  AUTH_VALID : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 1
+  PLAINTEXT  : (empty)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1823.704 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+=================================================================
+ASCON PERFORMANCE DECRYPTION
+KAT Count=10 | INVALID TAG
+=================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738
+  CIPHERTEXT : (empty)
+  TAG_IN     : A4F13284A0F90F906B18C7E4061C0896
+
+OUTPUT - Read from FPGA:
+  STATUS     : 0x05
+  AUTH_VALID : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 0
+  LENGTH     : 0
+  RESULT REG : 00000000000000000000000000000000
+
+EXPECTED RESULT:
+  AUTH_VALID : 0
+  PLAINTEXT  : (hidden)
+
+PERFORMANCE MEASUREMENTS:
+  INIT cycles  : 17
+  AD cycles    : 13
+  CT cycles    : 17
+  TOTAL cycles : 47
+  FPGA processing time : 470.0 ns
+  Input throughput : 0.00 Mbit/s
+  Authenticated output throughput : 0.00 Mbit/s
+  Host transaction time : 1830.604 ms
+  Host input throughput : 0.000000 Mbit/s
+
+VERIFICATION:
+  Result : PASS
+=================================================================
+
+POSITIVE / NEGATIVE COMPARISON
+  Valid TAG cycles   : 47
+  Invalid TAG cycles : 47
+  Cycle difference   : +0
+  Time difference    : +0.0 ns
+
+
+=================================================================
+FINAL SUMMARY
+=================================================================
+Selected KAT vectors : 10
+Planned tests        : 20
+Started tests        : 20
+Completed tests      : 20
+Passed tests         : 20
+Failed tests         : 0
+Unfinished tests     : 0
+Not started          : 0
+Equal-cycle pairs    : 10
+Different-cycle pairs: 0
+Interrupted          : False
+
+POSITIVE TEST STATISTICS
+  Passing tests       : 10
+  Total input bytes   : 0
+  Released bytes      : 0
+  Total cycles        : 458
+  Minimum cycles      : 35
+  Maximum cycles      : 47
+  Average cycles      : 45.80
+  Aggregate input throughput : 0.00 Mbit/s
+  Aggregate authenticated throughput : 0.00 Mbit/s
+  Total measured host time : 17389.440 ms
+
+NEGATIVE TEST STATISTICS
+  Passing tests       : 10
+  Total input bytes   : 0
+  Released bytes      : 0
+  Total cycles        : 458
+  Minimum cycles      : 35
+  Maximum cycles      : 47
+  Average cycles      : 45.80
+  Aggregate input throughput : 0.00 Mbit/s
+  Aggregate authenticated throughput : 0.00 Mbit/s
+  Total measured host time : 17390.165 ms
+
+Cycle equality in tested cases does not establish
+constant-time or side-channel-resistant behavior.
+=================================================================

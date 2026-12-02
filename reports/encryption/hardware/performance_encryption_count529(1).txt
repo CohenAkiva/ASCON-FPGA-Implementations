@@ -1,0 +1,14 @@
+ASCON Performance - Encryption
+Check wiring and Performance bitstream.
+Press and release Basys3 RESET.
+Press ENTER to start...-------------------------------------------------------
+Count=529 AD=0 PT=16 PASS
+INIT cycles  : 18
+AD cycles    : 0
+PT cycles    : 29
+TOTAL cycles : 47
+FPGA latency : 470.0 ns
+Throughput   : 272.34 Mbit/s
+Host time    : 1523.536 ms
+ALL 1 KAT CASES PASSED
+Report saved to: /home/raspberrypi/ASCON/Performance/ascon_encrypt_performance.csv
