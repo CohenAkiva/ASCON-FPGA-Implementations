@@ -1,5 +1,5 @@
 Analysis & Synthesis report for wrapper
-Wed Dec 16 16:06:59 2026
+Wed Dec 16 16:47:48 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -49,7 +49,7 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Dec 16 16:06:59 2026           ;
+; Analysis & Synthesis Status        ; Successful - Wed Dec 16 16:47:48 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; wrapper                                         ;
 ; Top-level Entity Name              ; wrapper                                         ;
@@ -178,11 +178,11 @@ on the Quartus Prime software download page.
 +--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path           ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                                                        ; Library ;
 +--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
-; sources/rtl/common/ascon_pack.vhd          ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ascon_pack.vhd          ;         ;
-; sources/rtl/common/ASCON_ROUND.vhd         ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_ROUND.vhd         ;         ;
-; sources/rtl/common/ASCON_PERMUTATION.vhd   ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_PERMUTATION.vhd   ;         ;
-; sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ;         ;
-; sources/rtl/interfaces/wrapper_encrypt.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd ;         ;
+; sources/rtl/common/ascon_pack.vhd          ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ascon_pack.vhd          ;         ;
+; sources/rtl/common/ASCON_ROUND.vhd         ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_ROUND.vhd         ;         ;
+; sources/rtl/common/ASCON_PERMUTATION.vhd   ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_PERMUTATION.vhd   ;         ;
+; sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ;         ;
+; sources/rtl/interfaces/wrapper_encrypt.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd ;         ;
 +--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
 
 
@@ -450,34 +450,34 @@ Encoding Type:  One-Hot
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Wed Dec 16 16:06:19 2026
+    Info: Processing started: Wed Dec 16 16:47:09 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off wrapper -c wrapper
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
 Info (12021): Found 2 design units, including 0 entities, in source file sources/rtl/common/ascon_pack.vhd
-    Info (12022): Found design unit 1: ascon_pack File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ascon_pack.vhd Line: 5
-    Info (12022): Found design unit 2: ascon_pack-body File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ascon_pack.vhd Line: 26
+    Info (12022): Found design unit 1: ascon_pack File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ascon_pack.vhd Line: 5
+    Info (12022): Found design unit 2: ascon_pack-body File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ascon_pack.vhd Line: 26
 Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/common/ascon_round.vhd
-    Info (12022): Found design unit 1: ASCON_ROUND-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_ROUND.vhd Line: 13
-    Info (12023): Found entity 1: ASCON_ROUND File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_ROUND.vhd Line: 4
+    Info (12022): Found design unit 1: ASCON_ROUND-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_ROUND.vhd Line: 13
+    Info (12023): Found entity 1: ASCON_ROUND File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_ROUND.vhd Line: 4
 Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/common/ascon_permutation.vhd
-    Info (12022): Found design unit 1: ASCON_PERMUTATION-MY_ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 19
-    Info (12023): Found entity 1: ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 6
+    Info (12022): Found design unit 1: ASCON_PERMUTATION-MY_ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 19
+    Info (12023): Found entity 1: ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 6
 Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/encryption/ascon_top_level.vhd
-    Info (12022): Found design unit 1: ASCON_TOP_LEVEL-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 28
-    Info (12023): Found entity 1: ASCON_TOP_LEVEL File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 6
-Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(26) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 26
-Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(27) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 27
-Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(28) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 28
-Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(29) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 29
+    Info (12022): Found design unit 1: ASCON_TOP_LEVEL-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 28
+    Info (12023): Found entity 1: ASCON_TOP_LEVEL File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 6
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(26) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 26
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(27) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 27
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(28) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 28
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(29) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 29
 Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/interfaces/wrapper_encrypt.vhd
-    Info (12022): Found design unit 1: wrapper-wrapper_ARC File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 18
-    Info (12023): Found entity 1: wrapper File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 5
+    Info (12022): Found design unit 1: wrapper-wrapper_ARC File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 18
+    Info (12023): Found entity 1: wrapper File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 5
 Info (12127): Elaborating entity "wrapper" for the top level hierarchy
-Info (12128): Elaborating entity "ASCON_TOP_LEVEL" for hierarchy "ASCON_TOP_LEVEL:u_ascon" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 58
-Info (12128): Elaborating entity "ASCON_PERMUTATION" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 83
-Info (12128): Elaborating entity "ASCON_ROUND" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|ASCON_ROUND:ROUND_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 37
-Info (13000): Registers with preset signals will power-up high File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 23
+Info (12128): Elaborating entity "ASCON_TOP_LEVEL" for hierarchy "ASCON_TOP_LEVEL:u_ascon" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 58
+Info (12128): Elaborating entity "ASCON_PERMUTATION" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 83
+Info (12128): Elaborating entity "ASCON_ROUND" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|ASCON_ROUND:ROUND_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 37
+Info (13000): Registers with preset signals will power-up high File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 23
 Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
 Info (286030): Timing-Driven Synthesis is running
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
@@ -488,8 +488,8 @@ Info (21057): Implemented 3632 device resources after synthesis - the final reso
     Info (21061): Implemented 3606 logic cells
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 5 warnings
     Info: Peak virtual memory: 4916 megabytes
-    Info: Processing ended: Wed Dec 16 16:06:59 2026
-    Info: Elapsed time: 00:00:40
-    Info: Total CPU time (on all processors): 00:00:41
+    Info: Processing ended: Wed Dec 16 16:47:48 2026
+    Info: Elapsed time: 00:00:39
+    Info: Total CPU time (on all processors): 00:00:39
 
 

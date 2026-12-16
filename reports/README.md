@@ -2,26 +2,26 @@
 
 ## Scope and Provenance
 
-This directory records the initial ASCON Basic encryption implementation on the Terasic DE10-Lite (Altera MAX 10, `10M50DAF484C7G`). The build tool is Quartus Prime Lite 25.1std.0 Build 1129, with a 50 MHz (20 ns) target clock.
+This directory records the ASCON Basic encryption reference implementation on the Terasic DE10-Lite (Altera MAX 10, `10M50DAF484C7G`). The build tool is Quartus Prime Lite 25.1std.0 Build 1129, with a 50 MHz (20 ns) target clock.
 
 | Parameter | Value |
 |---|---|
 | Branch | `altera-basic` |
-| Trial build ID | [20261216_160616](encryption/20261216_160616/) |
-| Base Git commit recorded | `d49288115ff5f49844abe837b06cb3a687f7ba98` |
-| Local source snapshot | `C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/` |
+| Reference build ID | [20261216_164705](encryption/20261216_164705/) |
+| Source Git commit recorded | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
+| Local source snapshot | `C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_164705/sources/` |
 | Power command failed | 0 |
 | Extra timing command failed | 0 |
 | Missing required reports | None recorded |
 | Build status | BUILD COMPLETE — review reports before sign-off |
 
-The working tree at build start contained a modified `scripts/build_encrypt.tcl` and untracked `constraints/de10_lite_encrypt.qsf` and `constraints/de10_lite_encrypt.sdc`. The SHA identifies the base commit, not all actual build inputs. The automation preserves the actual input snapshot locally. Consult [build_info.txt](encryption/20261216_160616/build_info.txt).
+The working tree was clean at the start of the reference build. The source commit identifies its versioned inputs. The automation also preserves the actual input snapshot locally. Consult [build_info.txt](encryption/20261216_164705/build_info.txt).
 
-The figures below distinguish the initial manual Quartus run and the automated trial. Where a numerical result from the archived automatic build has not yet been examined, it is not presented as a verified final value. Generate a clean committed-source reference before final cross-platform analysis.
+This clean-source reference is the only active archived build. Earlier trial artifacts remain accessible in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/3626e78e135cc16ce6e56c972ebd2f03eec4bffb). Where detailed results were obtained from the earlier build, they are explicitly labeled as historical.
 
 ## Resource Utilization
 
-| Metric | Encryption (initial manual build) | Decryption |
+| Metric | Encryption (reference build) | Decryption |
 |---|---:|---|
 | Post-fit logic elements | 3,360 / 49,760 (6.75%) | Pending |
 | Registers | 2,425 | Pending |
@@ -31,9 +31,9 @@ The figures below distinguish the initial manual Quartus run and the automated t
 | PLLs | 0 | Pending |
 | UFM / ADC blocks | 0 / 0 | Pending |
 
-The initial Analysis & Synthesis log reports 3,606 logic cells, also reported by the automated synthesis log. This is not a post-fit LE count. Use `wrapper.map.rpt` and `wrapper.fit.rpt` / `wrapper.fit.summary` from the same archived build to establish official resource numbers.
+Both automated Analysis & Synthesis logs report 3,606 logic cells. The reference Fitter summary confirms 3,360 LEs, including 2,700 combinational functions, and 2,425 dedicated logic registers. The pre-fit logic cell count is not equivalent to the final LE count.
 
-### Hierarchical Utilization (initial synthesis)
+### Hierarchical Utilization (historical initial synthesis)
 
 | Hierarchy | Combinational functions (inclusive) | Registers (inclusive) | Exclusive combinational functions |
 |---|---:|---:|---:|
@@ -48,7 +48,7 @@ The MAX 10 LE combines LUT4-based logic and register resources. Artix-7 Slice LU
 
 ## Timing Analysis
 
-The automatic trial timing output reports the following internal slack values at the 20 ns clock period:
+The automatic reference timing output reports the following internal slack values at the 20 ns clock period:
 
 | Timing model | Setup slack (ns) | Hold slack (ns) | Minimum pulse width slack (ns) |
 |---|---:|---:|---:|
@@ -60,7 +60,7 @@ Reported setup TNS is zero on the analyzed paths. Review the native `wrapper.sta
 
 ### Fmax
 
-The initial manual TimeQuest Slow 1200 mV 85°C Fmax Summary reported 95.73 MHz (restricted Fmax also 95.73 MHz) for CLK. This is consistent with the reported 50 MHz setup slack: approximately 1000 / (20 − 9.554) = 95.73 MHz. The native automatic-build Fmax entry still needs to be checked.
+The earlier trial’s native Slow 1200 mV 85°C Fmax Summary reported 95.73 MHz (restricted Fmax also 95.73 MHz) for CLK. The reference setup slack gives the same estimate: approximately 1000 / (20 − 9.554) = 95.73 MHz. The native Fmax row of the reference build has not separately been inspected.
 
 This is a tool-derived estimate for eligible paths, not a validated operating frequency. A faster constrained implementation, complete timing review and hardware validation would be required to establish faster operation. Latency and throughput additionally require cycle counts and a defined measurement scope.
 
@@ -81,7 +81,7 @@ The path is routing-dominated. Confirm endpoint names and delay breakdown in the
 
 ## Estimated Power
 
-| Thermal power component | Encryption (initial manual Power Analyzer) |
+| Thermal power component | Encryption (reference Power Analyzer) |
 |---|---:|
 | Total | 143.94 mW |
 | Core static | 90.15 mW |
@@ -89,7 +89,7 @@ The path is routing-dominated. Confirm endpoint names and delay breakdown in the
 | I/O | 26.91 mW |
 | Estimation confidence | Low — insufficient user toggle-rate data |
 
-The automated power command succeeded. Its actual numerical results must be read from the archived `wrapper.pow.rpt` / `wrapper.pow.summary`; the table is the earlier manual estimate. These are model-based thermal power estimates, not measured board power. Compare power only with documented operating conditions, clock frequency and switching activity.
+The archived reference `wrapper.pow.summary` confirms all values shown above. These are model-based thermal power estimates, not measured board power. Compare power only with documented operating conditions, clock frequency and switching activity.
 
 ## Design Checks and Limitations
 
@@ -103,7 +103,7 @@ The automated power command succeeded. Its actual numerical results must be read
 
 ## Report Inventory
 
-The current trial directory contains 21 files:
+The expected reference report layout is the same 21-file set as the initial automated trial; build metadata confirms all required reports were generated:
 
 | Category | Files |
 |---|---|
@@ -121,10 +121,24 @@ Keep the native Quartus reports unchanged. The extra reports aid comparison with
 
 | Direction | Build ID | File |
 |---|---|---|
-| Encryption (trial) | 20261216_160616 | [ascon_basic_encrypt.sof](../bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof) |
+| Encryption (reference) | 20261216_164705 | [ascon_basic_encrypt.sof](../bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof) |
 | Decryption | — | Pending |
 
-See [bitstreams](../bitstreams/README.md). File size and hash should be recorded for the final reference. The current artifacts are local, not yet confirmed on GitHub.
+See [bitstreams](../bitstreams/README.md) for the verified SHA-256 and artifact-integrity notes. GitHub publication of the new reference artifact is to be verified after the next commit and push.
+
+## Build Reproducibility
+
+| Build | Source state | Role |
+|---|---|---|
+| 20261216_160616 | Modified/untracked build inputs | Historical automated trial |
+| 20261216_164705 | Clean commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` | Active reference |
+
+The two builds have identical reported synthesis logic cell count (3,606), fitted LE and register counts, internal setup/hold/pulse-width slack at all reported corners, and estimated power components. Their full SOF hashes differ:
+
+- Trial SHA-256: `da3144a394b445d0022820aefbaccd3aad87ead9c2ed654c708ec774d59eb863`
+- Reference SHA-256: `85df17a0a382301c49ae0053b4854cbbdad2e1b1d3bbd6bc65bb39934257dda7`
+
+Identical full binary files or identical internal configuration payloads have not been established. Differences may involve metadata or configuration data; the SOF format has not been parsed to determine the cause. Only the reference build is retained in the current artifact tree, while the trial is preserved in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/3626e78e135cc16ce6e56c972ebd2f03eec4bffb).
 
 ## Verification Status
 
@@ -133,7 +147,7 @@ See [bitstreams](../bitstreams/README.md). File size and hash should be recorded
 | Synthesis / fitting | Completed | Pending |
 | Internal timing at 50 MHz | Positive reported slack | Pending |
 | Report and programming file generation | Completed | Pending |
-| Clean committed-source reference build | Pending | Pending |
+| Clean committed-source reference build | Completed | Pending |
 | External interface timing, CDC and electrical review | Pending | Pending |
 | Physical FPGA programming (ASCON) | Pending | Pending |
 | Raspberry Pi KAT testing | Pending | Pending |
@@ -152,4 +166,4 @@ Historical Xilinx results are maintained in the original Xilinx branches. New DE
 
 ---
 
-**ASCON Basic — MAX 10 Preliminary Implementation Results**
+**ASCON Basic — MAX 10 Reference Build Results (hardware verification pending)**

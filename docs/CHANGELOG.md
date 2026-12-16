@@ -1,3 +1,24 @@
+## DE10-Lite Basic encryption reference build — 2026-12-16
+
+**Branch:** `altera-basic`
+
+**Status:** Clean-source reference build completed; hardware verification pending.
+
+- Reference build: `20261216_164705`, source commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb`.
+- Quartus Prime Lite 25.1std.0; MAX 10 `10M50DAF484C7G`; 50 MHz target.
+- Verified post-fit resource use: 3,360 LEs (6.75%), 2,425 registers and 26 user pins.
+- Worst reported setup and hold slack: +9.554 ns and +0.147 ns.
+- Total estimated thermal power: 143.94 mW, low estimation confidence.
+- Repeated the trial build from a clean committed source tree; observed matching reported utilization, internal timing and power.
+- Verified SHA-256 of the reference SOF: `85df17a0a382301c49ae0053b4854cbbdad2e1b1d3bbd6bc65bb39934257dda7`.
+- Full SOF hashes differ between builds; no internal payload equivalence claimed.
+- Replaced the active trial artifacts with the clean-source reference; the trial remains in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/3626e78e135cc16ce6e56c972ebd2f03eec4bffb).
+- External interface electrical/CDC/reset review, physical encryption KATs, and Altera decryption remain pending.
+
+See [reference reports](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).
+
+---
+
 ## DE10-Lite Basic encryption port — 2026-12-16 (trial milestone)
 
 **Branch:** `altera-basic`

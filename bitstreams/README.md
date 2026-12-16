@@ -6,22 +6,28 @@ This branch targets the Terasic DE10-Lite, MAX 10 `10M50DAF484C7G`, in Quartus P
 
 | Direction | Artifact path | Status |
 |---|---|---|
-| Encryption | `encryption/20261216_160616/ascon_basic_encrypt.sof` | Generated locally; trial build; hardware verification pending |
+| Encryption | `encryption/20261216_164705/ascon_basic_encrypt.sof` | Clean-source reference build; hardware verification pending |
 | Decryption | — | Quartus build pending |
 
 ### Bitstream File Verification
 
 | Parameter | Encryption |
 |---|---|
-| Build ID | 20261216_160616 |
+| Build ID | 20261216_164705 |
 | Format | SRAM Object File (SOF) |
-| Recorded base source commit | `d49288115ff5f49844abe837b06cb3a687f7ba98` |
+| Recorded source commit | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
 | Local file availability | Confirmed by recorded build and directory listing |
-| Exact file size and SHA-256 | Not yet recorded here |
-| GitHub availability | Not yet verified |
+| Exact file size | Not yet recorded here |
+| GitHub availability | Publication to be verified after commit and push |
 | Physical ASCON programming and verification | Pending |
 
-The build used modified/untracked input files; the commit alone does not identify its exact inputs. See the corresponding [build reports](../reports/encryption/20261216_160616/) and local source snapshot described in `build_info.txt`.
+The build started from a clean working tree at the recorded commit. Its full-file SHA-256 was verified locally using CertUtil:
+
+```text
+85df17a0a382301c49ae0053b4854cbbdad2e1b1d3bbd6bc65bb39934257dda7
+```
+
+The earlier trial (20261216_160616) is preserved in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/3626e78e135cc16ce6e56c972ebd2f03eec4bffb), with the same reported utilization, internal timing and power results. The complete SOF hashes differ; internal payload equality has not been verified. See the corresponding [build reports](../reports/encryption/20261216_164705/) and local source snapshot described in `build_info.txt`.
 
 ## Programming the DE10-Lite (planned)
 
@@ -45,11 +51,11 @@ Store hardware results separately from build artifacts, recording the exact arti
 
 Preserve each selected SOF alongside its matching timestamped report directory. Do not overwrite existing builds. Keep Quartus generated working databases outside Git, while retaining selected output reports, logs and SOF files.
 
-The initial trial is not a clean-source reference release. After committing the reviewed source configuration, rerun the automated build and record the artifact's exact file size and SHA-256, e.g. in PowerShell:
+The selected reference build was generated from a clean commit and its SHA-256 is recorded above. To recheck the hash or obtain the exact file size, use PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 "bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof"
-(Get-Item "bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof").Length
+Get-FileHash -Algorithm SHA256 "bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof"
+(Get-Item "bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof").Length
 ```
 
 Substitute the intended build ID for a later build. The commands are instructions, not previously recorded results.

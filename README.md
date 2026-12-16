@@ -6,7 +6,7 @@ This project presents a hardware implementation of the ASCON-AEAD128 authenticat
 
 The main objective is to design, implement, verify, and evaluate ASCON on different FPGA platforms, examining hardware resource utilization, timing performance, power consumption, and architectural trade-offs.
 
-The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is a successful automated encryption trial build in Quartus; hardware verification and the Altera decryption build remain pending. The Xilinx reference branches remain the historical comparison baseline.
+The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is a successful automated encryption reference build in Quartus from a clean committed source tree; hardware verification and the Altera decryption build remain pending. The Xilinx reference branches remain the historical comparison baseline.
 
 ## 2. Project Objectives
 
@@ -119,12 +119,12 @@ ASCON-FPGA-Implementations/
 |-- reports/
 |   |-- README.md
 |   +-- encryption/
-|       +-- 20261216_160616/
+|       +-- 20261216_164705/
 |
 |-- bitstreams/
 |   |-- README.md
 |   +-- encryption/
-|       +-- 20261216_160616/
+|       +-- 20261216_164705/
 |
 |-- verification/
 |   +-- KAT/
@@ -163,11 +163,11 @@ See [Simulation Documentation](simulation/README.md) for testbench descriptions 
 
 ## 8. FPGA Implementation Results
 
-The initial encryption implementation was compiled in Quartus on December 15–16, 2026. The automated trial build is `20261216_160616`. It generated reports and a volatile programming file (SOF). Altera decryption results are not yet available.
+The initial encryption implementation was compiled in Quartus on December 15–16, 2026. The selected automated reference build is `20261216_164705`, generated from clean source commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb`. It produced reports and a volatile programming file (SOF). The earlier trial build is retained in Git history, not in the active artifact directories. Altera decryption results are not yet available.
 
 ### Resource Utilization
 
-| Resource | Encryption — initial manual build | Decryption |
+| Resource | Encryption — reference build | Decryption |
 |---|---:|---|
 | Logic elements (LEs) | 3,360 / 49,760 (6.75%) | Pending |
 | Registers | 2,425 | Pending |
@@ -175,7 +175,7 @@ The initial encryption implementation was compiled in Quartus on December 15–1
 | Embedded memory bits | 0 | Pending |
 | Embedded multipliers, PLLs | 0 | Pending |
 
-The automated synthesis log reports 3,606 logic cells before fitting. Read the archived final Fitter report before adopting the manual post-fit counts as official automated results. A MAX 10 LE is not equivalent to an Artix-7 Slice LUT.
+The automated synthesis log reports 3,606 logic cells before fitting. The post-fit results above are confirmed by the reference build’s Fitter summary. A MAX 10 LE is not equivalent to an Artix-7 Slice LUT.
 
 ### Timing Performance
 
@@ -185,19 +185,19 @@ The automated synthesis log reports 3,606 logic cells before fitting. Read the a
 | Worst reported setup slack (slow 85°C) | +9.554 ns | Pending |
 | Reported setup TNS | 0.000 ns | Pending |
 | Worst reported hold slack (fast 0°C) | +0.147 ns | Pending |
-| Fmax (manual TimeQuest Fmax Summary, slow 85°C) | 95.73 MHz | Pending |
+| Estimated Fmax (slow 85°C) | 95.73 MHz | Pending |
 
-The automated timing output confirms positive internal slack at the 50 MHz target across the reported models. Fmax is a timing-model estimate for applicable paths, not a measured or guaranteed operating frequency. External timing, CDC and electrical checks remain open.
+The reference timing output confirms positive internal slack at the 50 MHz target across the reported models. The estimated Fmax (95.73 MHz) agrees with the earlier trial’s native Fmax Summary and is derived here from the reference setup slack. It is not a measured or guaranteed operating frequency. External timing, CDC and electrical checks remain open.
 
 ### Estimated Power Consumption
 
-The manual Power Analyzer run estimated 143.94 mW total thermal dissipation (90.15 mW core static, 26.88 mW core dynamic, 26.91 mW I/O), with low confidence because switching activity was insufficient. The automated power command completed, but its numerical results must be read from the corresponding archived summary.
+The reference Power Analyzer summary reports 143.94 mW total thermal dissipation (90.15 mW core static, 26.88 mW core dynamic, 26.91 mW I/O), with low confidence because switching activity was insufficient. These are model-based estimates, not measured power.
 
 ### Design Checks and Limitations
 
 Successful compilation does not establish electrical compatibility, complete CDC coverage, or hardware functional correctness. The asynchronous GPIO interface, reset, and I/O electrical requirements require review before connection.
 
-See [Implementation Reports](reports/README.md) for the build provenance, timing models, report inventory, and preliminary measurements.
+The two automated builds yielded matching reported resource counts, internal timing summaries and power estimates; their complete SOF SHA-256 values differ. Only the clean-source reference build is retained in the active tree. See [Implementation Reports](reports/README.md) for provenance and detailed results.
 
 ## 9. Automated FPGA Build
 
@@ -250,7 +250,7 @@ The Basic architecture serves as the reference for evaluating the resource and t
 | Altera encryption SOF generation | Confirmed locally |
 | Internal constrained timing at 50 MHz | Passed for reported paths |
 | Automated report generation | Completed; review pending |
-| Clean committed-source reference build | Pending (trial used a modified working tree) |
+| Clean committed-source reference build | Completed — `20261216_164705` |
 | External timing, CDC and electrical review | Pending |
 | Altera encryption programming and hardware KAT verification | Pending |
 | Altera decryption constraints, build and hardware verification | Pending |
@@ -260,7 +260,6 @@ The Basic architecture serves as the reference for evaluating the resource and t
 
 Planned development includes:
 
-- Review trial results, commit build inputs, and generate a traceable reference build.
 - Validate the DE10-Lite interface and execute encryption hardware KATs.
 - Port and verify Basic decryption.
 - Hardware-based latency and cycle-count measurement.

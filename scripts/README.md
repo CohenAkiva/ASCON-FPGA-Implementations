@@ -98,10 +98,10 @@ The reports, bitstream and local project directories share the same build ID (re
 
 ## Acceptance and troubleshooting
 
-The first automated trial output was `20261216_160616`. Its metadata reports successful compilation, no failed power/extra-timing commands, and no missing compulsory reports.
+The first automated trial was `20261216_160616`. The active clean-source reference is `20261216_164705` (source commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb`). Its metadata confirms successful compilation, no failed power/extra-timing commands, no missing required reports, and a clean working tree at build start.
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 
-If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite trial artifacts. An exact committed-source build must be generated and reviewed before the final reference release.
+If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history rather than duplicating them in the active tree. Further electrical, CDC and physical verification remains necessary before a hardware-validated release.
 
 See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).

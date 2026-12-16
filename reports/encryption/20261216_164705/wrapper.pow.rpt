@@ -1,5 +1,5 @@
 Power Analyzer report for wrapper
-Wed Dec 16 16:07:55 2026
+Wed Dec 16 16:48:47 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -52,19 +52,19 @@ on the Quartus Prime software download page.
 ; Number detected on machine ; 8           ;
 ; Maximum allowed            ; 4           ;
 ;                            ;             ;
-; Average used               ; 1.65        ;
+; Average used               ; 1.61        ;
 ; Maximum used               ; 4           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processors 2-4         ;  21.7%      ;
+;     Processors 2-4         ;  20.3%      ;
 +----------------------------+-------------+
 
 
 +-------------------------------------------------------------------------------------------+
 ; Power Analyzer Summary                                                                    ;
 +----------------------------------------+--------------------------------------------------+
-; Power Analyzer Status                  ; Successful - Wed Dec 16 16:07:55 2026            ;
+; Power Analyzer Status                  ; Successful - Wed Dec 16 16:48:47 2026            ;
 ; Quartus Prime Version                  ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition  ;
 ; Revision Name                          ; wrapper                                          ;
 ; Top-level Entity Name                  ; wrapper                                          ;
@@ -276,7 +276,7 @@ Info: Running Quartus Prime Power Analyzer
     Info: Altera and sold by Altera or its authorized distributors.  Please
     Info: refer to the Altera Software License Subscription Agreements 
     Info: on the Quartus Prime software download page.
-    Info: Processing started: Wed Dec 16 16:07:44 2026
+    Info: Processing started: Wed Dec 16 16:48:34 2026
 Info: Command: quartus_pow wrapper -c wrapper
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (21077): Low junction temperature is 0 degrees C
@@ -294,8 +294,8 @@ Info (215049): Average toggle rate for this design is 5.057 millions of transiti
 Info (215031): Total thermal power estimate for the design is 143.94 mW
 Info: Quartus Prime Power Analyzer was successful. 0 errors, 2 warnings
     Info: Peak virtual memory: 4933 megabytes
-    Info: Processing ended: Wed Dec 16 16:07:55 2026
-    Info: Elapsed time: 00:00:11
-    Info: Total CPU time (on all processors): 00:00:18
+    Info: Processing ended: Wed Dec 16 16:48:47 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:24
 
 
