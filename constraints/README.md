@@ -4,7 +4,7 @@
 
 The Quartus Settings File (QSF) contains device, pin, I/O and implementation assignments. The Synopsys Design Constraints (SDC) file defines the internal clock and initial timing exceptions. Together they replace the corresponding Xilinx XDC constraints for this port.
 
-The current constraints apply to encryption only. They are a compiled initial configuration, not a certified wiring diagram.
+The current encryption and decryption constraints use the same external interface and timing assumptions. Both configurations compiled successfully; the pin assignments are not a certified wiring diagram.
 
 ## 2. Directory Structure
 
@@ -12,6 +12,8 @@ The current constraints apply to encryption only. They are a compiled initial co
 constraints/
 ├── de10_lite_encrypt.qsf
 ├── de10_lite_encrypt.sdc
+├── de10_lite_decrypt.qsf
+├── de10_lite_decrypt.sdc
 └── README.md
 ```
 
@@ -19,8 +21,10 @@ constraints/
 |---|---|
 | `de10_lite_encrypt.qsf` | Device, physical and electrical I/O, and Quartus synchronizer assignments. |
 | `de10_lite_encrypt.sdc` | Clock and initial asynchronous-input timing exceptions. |
+| `de10_lite_decrypt.qsf` | Decryption device, pin, I/O and synchronizer settings (same assignments). |
+| `de10_lite_decrypt.sdc` | Decryption clock and asynchronous-input timing exceptions (same constraints). |
 
-The build script sources the QSF template and adds the matching SDC and source files. Decryption constraints are pending.
+Each build script sources the matching QSF template and adds its SDC and VHDL source files.
 
 ## 3. Target Hardware
 
@@ -82,7 +86,7 @@ The protocol uses 24 signals, excluding reset and ground. With the RESET and CLK
 
 ## 7. FPGA Pin Assignments
 
-The following package-pin assignments are transcribed from the supplied encryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the reset source require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
+The following package-pin assignments are transcribed from the encryption QSF and reused by the decryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the reset source require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
 
 ### DATA_IN
 
@@ -132,13 +136,13 @@ The following package-pin assignments are transcribed from the supplied encrypti
 
 ## 8. Electrical Configuration
 
-The QSF specifies 3.3-V LVTTL for all interface ports, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
+Both QSF files specify 3.3-V LVTTL for all interface ports, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
 
 Quartus reported warning 169177 concerning MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
 
 ## 9. Clock Domain Crossing and Synchronization
 
-The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited Basic RTL uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Quartus issues warning 10335 for the Xilinx-specific ASYNC_REG attribute. The current QSF applies the following Quartus assignment to each synchronizer register:
+The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited Basic RTL uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Quartus issues warning 10335 for the Xilinx-specific ASYNC_REG attribute. Both QSF files apply the following Quartus assignment to each synchronizer register:
 
 ```tcl
 set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to write_sync1
@@ -166,7 +170,7 @@ The paths between first and second stages remain timed. No external input/output
 - Device: `10M50DAF484C7G`
 - Constraints: `de10_lite_encrypt.qsf` and `de10_lite_encrypt.sdc`
 
-Run the [automated encryption build](../scripts/README.md). Do not compile both wrapper files in the same project. A separate decryption configuration will be added when the Altera decryption port is prepared.
+For decryption, select `rtl/interfaces/wrapper_decrypt.vhd` and `de10_lite_decrypt.qsf` / `de10_lite_decrypt.sdc`. Run the matching [automated build](../scripts/README.md). Do not compile both wrapper files in the same project.
 
 ## 12. Timing and Implementation Verification
 
@@ -188,13 +192,13 @@ Accept internal timing only if the relevant constrained paths meet setup, hold a
 | Verification activity | Status |
 |---|---|
 | Target device and top-level entity | Selected and compiled |
-| QSF/SDC encryption assignments | Applied |
+| QSF/SDC encryption and decryption assignments | Applied |
 | Internal 50 MHz timing | Positive slack on reported paths |
 | Fitter and SOF generation | Completed |
 | CDC and timing coverage review | Preliminary; final review pending |
 | JP1 physical mapping, electrical compatibility and reset | Pending |
-| Physical encryption verification | Pending |
-| Decryption QSF/SDC and implementation | Pending |
+| Physical encryption and decryption verification | Pending |
+| Decryption QSF/SDC and implementation | Completed |
 
 ## 14. Related Documentation
 

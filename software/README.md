@@ -33,7 +33,7 @@ software/
 - Raspberry Pi 5.
 - Terasic DE10-Lite development board.
 - Appropriate GPIO/JP1 interface and verified electrical compatibility.
-- Corresponding MAX 10 encryption SOF (decryption build pending).
+- Corresponding MAX 10 encryption or decryption SOF (both generated).
 - Independent board power arrangements and a verified ground reference.
 
 The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. The encryption QSF selects 3.3-V LVTTL for the interface. RESET is an external FPGA input in the current QSF (not the Basys3 center pushbutton); its external source and safe assertion/release procedure are pending.
@@ -89,7 +89,7 @@ The external communication interface consists of:
 
 Total protocol signals: 24, excluding ground and RESET. The current encryption design also has one external RESET input and the onboard CLK (26 FPGA user I/O pins in total).
 
-The logical protocol is shared by both Basic wrappers. The Altera decryption pin constraints have not yet been created.
+The logical protocol is shared by both Basic wrappers. The Altera encryption and decryption constraints use identical package-pin assignments; physical compatibility and wiring still require validation.
 
 ## 6. GPIO Mapping — Pending Board Validation
 
@@ -261,7 +261,7 @@ ALL 1089 KAT CASES PASSED
 
 **Script:** `decryption/test_ascon_decrypt_pi.py`
 
-This inherited script performs an initial hardware verification using a predefined KAT vector. Its Altera use is pending the decryption build and interface verification.
+This inherited script performs an initial hardware verification using a predefined KAT vector. The decryption reference SOF has been generated. Its Altera use remains pending interface verification and correct programming of the decryption SOF.
 
 It checks:
 

@@ -214,6 +214,6 @@ Its main objectives are:
 
 Functional simulations have been successfully completed using ModelSim 2020.1.
 
-The existing Basic RTL is reused on `altera-basic`. Quartus encryption synthesis, fitting and report generation have completed without changes to the shared RTL. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; the encryption QSF includes Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Altera decryption has not yet been compiled or tested on hardware.
+The existing Basic RTL is reused on `altera-basic`. Quartus encryption and decryption synthesis, fitting and report generation have completed without changes to the shared RTL. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; both QSF files include Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Neither Altera implementation has been validated on hardware.
 
 See the repository root README for the overall verification status.

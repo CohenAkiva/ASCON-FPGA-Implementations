@@ -6,7 +6,7 @@ This project presents a hardware implementation of the ASCON-AEAD128 authenticat
 
 The main objective is to design, implement, verify, and evaluate ASCON on different FPGA platforms, examining hardware resource utilization, timing performance, power consumption, and architectural trade-offs.
 
-The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is a successful automated encryption reference build in Quartus from a clean committed source tree; hardware verification and the Altera decryption build remain pending. The Xilinx reference branches remain the historical comparison baseline.
+The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is successful automated encryption and decryption reference builds in Quartus, each generated from a clean committed source tree. Physical hardware verification remains pending. The Xilinx reference branches remain the historical comparison baseline.
 
 ## 2. Project Objectives
 
@@ -29,7 +29,7 @@ The Basic version includes:
 - GPIO-based communication with Raspberry Pi 5.
 - Functional and negative testbenches.
 - Python hardware verification scripts.
-- Automated Quartus encryption build and reporting script (decryption adaptation pending).
+- Automated Quartus encryption and decryption build and reporting scripts.
 
 This version does not include dedicated hardware performance counters.
 
@@ -109,22 +109,28 @@ ASCON-FPGA-Implementations/
 |-- constraints/
 |   |-- README.md
 |   |-- de10_lite_encrypt.qsf
-|   +-- de10_lite_encrypt.sdc
+|   |-- de10_lite_encrypt.sdc
+|   |-- de10_lite_decrypt.qsf
+|   +-- de10_lite_decrypt.sdc
 |
 |-- scripts/
 |   |-- README.md
 |   |-- build_encrypt.tcl
-|   +-- build_decrypt.tcl (legacy Vivado; not for MAX 10)
+|   +-- build_decrypt.tcl
 |
 |-- reports/
 |   |-- README.md
-|   +-- encryption/
-|       +-- 20261216_164705/
+|   |-- encryption/
+|   |   +-- 20261216_164705/
+|   +-- decryption/
+|       +-- 20261216_180843/
 |
 |-- bitstreams/
 |   |-- README.md
-|   +-- encryption/
-|       +-- 20261216_164705/
+|   |-- encryption/
+|   |   +-- 20261216_164705/
+|   +-- decryption/
+|       +-- 20261216_180843/
 |
 |-- verification/
 |   +-- KAT/
@@ -163,53 +169,70 @@ See [Simulation Documentation](simulation/README.md) for testbench descriptions 
 
 ## 8. FPGA Implementation Results
 
-The initial encryption implementation was compiled in Quartus on December 15–16, 2026. The selected automated reference build is `20261216_164705`, generated from clean source commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb`. It produced reports and a volatile programming file (SOF). The earlier trial build is retained in Git history, not in the active artifact directories. Altera decryption results are not yet available.
+Both Basic configurations were compiled on December 16, 2026, using Quartus Prime Lite 25.1std.0. The active reference builds are:
+
+| Direction | Build ID | Source commit |
+|---|---|---|
+| Encryption | 20261216_164705 | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
+| Decryption | 20261216_180843 | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+
+The respective working trees were clean at build start. Earlier trial builds are not duplicated in the active artifact directories. The encryption and decryption builds use the same shared Basic RTL, the same 50 MHz constraint and the same external port/pin mapping.
 
 ### Resource Utilization
 
-| Resource | Encryption — reference build | Decryption |
-|---|---:|---|
-| Logic elements (LEs) | 3,360 / 49,760 (6.75%) | Pending |
-| Registers | 2,425 | Pending |
-| User I/O pins | 26 | Pending |
-| Embedded memory bits | 0 | Pending |
-| Embedded multipliers, PLLs | 0 | Pending |
+| Resource | Encryption | Decryption |
+|---|---:|---:|
+| Logic elements (LEs) | 3,360 / 49,760 (6.75%) | 3,642 / 49,760 (7.32%) |
+| Combinational functions | 2,700 | 2,977 |
+| Registers | 2,425 | 2,444 |
+| User I/O pins | 26 | 26 |
+| Embedded memory bits | 0 | 0 |
+| Embedded multipliers / PLLs | 0 / 0 | 0 / 0 |
 
-The automated synthesis log reports 3,606 logic cells before fitting. The post-fit results above are confirmed by the reference build’s Fitter summary. A MAX 10 LE is not equivalent to an Artix-7 Slice LUT.
+The decryption wrapper and core together require 282 more fitted LEs (+8.39%) and 19 more registers (+0.78%). Do not equate MAX 10 LEs with Artix-7 Slice LUTs when comparing devices.
 
 ### Timing Performance
 
 | Metric | Encryption | Decryption |
-|---|---:|---|
-| Constrained clock | 50 MHz (20 ns) | Pending |
-| Worst reported setup slack (slow 85°C) | +9.554 ns | Pending |
-| Reported setup TNS | 0.000 ns | Pending |
-| Worst reported hold slack (fast 0°C) | +0.147 ns | Pending |
-| Estimated Fmax (slow 85°C) | 95.73 MHz | Pending |
+|---|---:|---:|
+| Constrained clock | 50 MHz (20 ns) | 50 MHz (20 ns) |
+| Worst reported setup slack | +9.554 ns | +7.220 ns |
+| Worst reported hold slack | +0.147 ns | +0.147 ns |
+| Reported setup TNS | 0.000 ns | 0.000 ns |
+| Native TimeQuest Fmax (slow 85°C) | 95.73 MHz | 78.25 MHz |
 
-The reference timing output confirms positive internal slack at the 50 MHz target across the reported models. The estimated Fmax (95.73 MHz) agrees with the earlier trial’s native Fmax Summary and is derived here from the reference setup slack. It is not a measured or guaranteed operating frequency. External timing, CDC and electrical checks remain open.
+Both builds meet the reported internal constrained timing at the 50 MHz target. Fmax is a model-based result for eligible clock paths, not a measured or guaranteed operating frequency. External timing, CDC and electrical review remain open.
 
 ### Estimated Power Consumption
 
-The reference Power Analyzer summary reports 143.94 mW total thermal dissipation (90.15 mW core static, 26.88 mW core dynamic, 26.91 mW I/O), with low confidence because switching activity was insufficient. These are model-based estimates, not measured power.
+| Metric | Encryption | Decryption |
+|---|---:|---:|
+| Total thermal power | 143.94 mW | 145.95 mW |
+| Core static | 90.15 mW | 90.16 mW |
+| Core dynamic | 26.88 mW | 28.89 mW |
+| I/O | 26.91 mW | 26.91 mW |
+| Estimation confidence | Low | Low |
+
+These are Power Analyzer estimates, not measured board power. Insufficient user-provided switching activity limits confidence in both results.
 
 ### Design Checks and Limitations
 
-Successful compilation does not establish electrical compatibility, complete CDC coverage, or hardware functional correctness. The asynchronous GPIO interface, reset, and I/O electrical requirements require review before connection.
+Compilation and report generation succeeded for both directions. Review unresolved I/O electrical requirements, bundled-data timing, CDC and reset behavior before connecting the hardware. No ASCON test on the DE10-Lite or Raspberry Pi interface is claimed to have passed yet.
 
-The two automated builds yielded matching reported resource counts, internal timing summaries and power estimates; their complete SOF SHA-256 values differ. Only the clean-source reference build is retained in the active tree. See [Implementation Reports](reports/README.md) for provenance and detailed results.
+See [Implementation Reports](reports/README.md) for provenance, full corner-specific timing, artifact hashes, and reproducibility notes.
 
 ## 9. Automated FPGA Build
 
-Run the Quartus encryption build from the repository root, with Quartus and Git available on PATH:
+Run the appropriate script from the repository root, with Quartus and Git available on PATH:
 
 ```cmd
 quartus_sh -t scripts/build_encrypt.tcl
+quartus_sh -t scripts/build_decrypt.tcl
 ```
 
-The script creates a fresh Quartus project outside the repository, records the branch and source commit, snapshots the actual RTL/QSF/SDC files, compiles the design, runs Power Analyzer and extra Timing Analyzer reports, and copies reports and the SOF into timestamped directories.
+Each script creates a fresh direction-specific Quartus project outside the repository, records Git metadata, snapshots the actual input files, compiles the design, runs Power Analyzer and extra Timing Analyzer reports, and copies the reports and SOF into matching timestamped directories.
 
-No pre-created Quartus GUI project is required. The existing `scripts/build_decrypt.tcl` is a legacy Vivado script and must not be used for this Altera branch until adapted.
+No pre-created Quartus GUI project is required. Both scripts work with the Altera branch. Commit the intended inputs before generating reference outputs.
 
 See [Build Automation Documentation](scripts/README.md) for complete instructions.
 
@@ -246,14 +269,14 @@ The Basic architecture serves as the reference for evaluating the resource and t
 | Basic RTL and functional simulation | Inherited; five historical suites passed |
 | Negative authentication testing | Inherited simulation results |
 | Python test scripts | Inherited; DE10-Lite adaptation/validation pending |
-| Altera encryption analysis, synthesis and fitting | Completed |
-| Altera encryption SOF generation | Confirmed locally |
+| Altera encryption and decryption analysis, synthesis and fitting | Completed |
+| Altera encryption and decryption SOF generation | Confirmed locally |
 | Internal constrained timing at 50 MHz | Passed for reported paths |
 | Automated report generation | Completed; review pending |
-| Clean committed-source reference build | Completed — `20261216_164705` |
+| Clean committed-source reference builds | Completed — ENC `20261216_164705`, DEC `20261216_180843` |
 | External timing, CDC and electrical review | Pending |
 | Altera encryption programming and hardware KAT verification | Pending |
-| Altera decryption constraints, build and hardware verification | Pending |
+| Altera decryption programming and positive/negative hardware KAT verification | Pending |
 | Physical power measurements | Pending |
 
 ## 13. Future Development
@@ -261,7 +284,7 @@ The Basic architecture serves as the reference for evaluating the resource and t
 Planned development includes:
 
 - Validate the DE10-Lite interface and execute encryption hardware KATs.
-- Port and verify Basic decryption.
+- Verify Basic decryption and rejection of invalid authentication tags in hardware.
 - Hardware-based latency and cycle-count measurement.
 - Throughput and efficiency analysis.
 - Extended authenticated decryption using a two-pass architecture.

@@ -7,16 +7,16 @@
 - Repository checked out on `altera-basic`.
 - Write access to the repository's reports and bitstreams directories and its sibling `Altera_Projects` directory.
 
-The encryption build targets `10M50DAF484C7G`, top entity `wrapper`, and a 50 MHz board clock. The script creates a separate fresh project; an existing Quartus GUI project is not required.
+Both builds target `10M50DAF484C7G`, top entity `wrapper`, and a 50 MHz board clock. Each script creates a separate fresh project; an existing Quartus GUI project is not required.
 
 ## Scripts and inputs
 
 | Script | Core | Wrapper | Constraints |
 |---|---|---|---|
 | `build_encrypt.tcl` | `rtl/encryption/ASCON_TOP_LEVEL.vhd` | `rtl/interfaces/wrapper_encrypt.vhd` | `constraints/de10_lite_encrypt.qsf`, `constraints/de10_lite_encrypt.sdc` |
-| `build_decrypt.tcl` | Basic decryption core | Basic decryption wrapper | Legacy Vivado script; Altera adaptation pending |
+| `build_decrypt.tcl` | `rtl/decryption/ASCON_DECRYPT_TOP_LEVEL.vhd` | `rtl/interfaces/wrapper_decrypt.vhd` | `constraints/de10_lite_decrypt.qsf`, `constraints/de10_lite_decrypt.sdc` |
 
-The encryption script loads the shared files `rtl/common/ascon_pack.vhd`, `ASCON_ROUND.vhd`, and `ASCON_PERMUTATION.vhd` before the core and wrapper. Both wrappers declare the same entity name, so encryption and decryption require separate projects. The QSF template does not contain absolute source paths or a project-specific SDC assignment; the build script supplies those assignments from its source snapshot.
+Both scripts load the shared files `rtl/common/ascon_pack.vhd`, `ASCON_ROUND.vhd`, and `ASCON_PERMUTATION.vhd` before the core and wrapper. Both wrappers declare the same entity name, so encryption and decryption require separate projects. Each QSF template does not contain absolute source paths or a project-specific SDC assignment; each build script supplies those assignments from its source snapshot.
 
 ## Running a build
 
@@ -29,9 +29,12 @@ git status --short
 quartus_sh --version
 git --version
 quartus_sh -t scripts/build_encrypt.tcl
+
+REM For the independent decryption build:
+quartus_sh -t scripts/build_decrypt.tcl
 ```
 
-Prefer committing the intended build inputs before generating a reference build. The script checks the branch, source-file existence, target device and top entity. It records but does not reject a dirty working tree.
+Prefer committing the intended build inputs before generating a reference build. Each script checks the branch, source-file existence, target device and top entity. It records but does not reject a dirty working tree.
 
 ### Quartus or Git not found
 
@@ -81,8 +84,12 @@ ASCON-FPGA-Implementations/
         wrapper.fit.rpt
         wrapper.sta.rpt
         ...
+    reports/decryption/<YYYYMMDD_HHMMSS>/
+        (same report set)
     bitstreams/encryption/<YYYYMMDD_HHMMSS>/
         ascon_basic_encrypt.sof
+    bitstreams/decryption/<YYYYMMDD_HHMMSS>/
+        ascon_basic_decrypt.sof
 
 Altera_Projects/automated_basic_encrypt/<YYYYMMDD_HHMMSS>/
     wrapper.qpf
@@ -92,16 +99,23 @@ Altera_Projects/automated_basic_encrypt/<YYYYMMDD_HHMMSS>/
     output_files/
     db/
     incremental_db/
+Altera_Projects/automated_basic_decrypt/<YYYYMMDD_HHMMSS>/
+    (same project and snapshot layout)
 ```
 
 The reports, bitstream and local project directories share the same build ID (reports and bitstreams are within the ASCON repository; the Quartus working project is in its sibling directory). Retain selected reports and SOFs in Git and preserve local source snapshots and Quartus databases locally. No automatic Git commit is performed.
 
 ## Acceptance and troubleshooting
 
-The first automated trial was `20261216_160616`. The active clean-source reference is `20261216_164705` (source commit `3626e78e135cc16ce6e56c972ebd2f03eec4bffb`). Its metadata confirms successful compilation, no failed power/extra-timing commands, no missing required reports, and a clean working tree at build start.
+| Direction | Reference build | Source commit |
+|---|---|---|
+| Encryption | 20261216_164705 | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
+| Decryption | 20261216_180843 | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+
+Both metadata files confirm successful compilation, no failed power/extra-timing commands, no missing required reports, and a clean working tree at build start. Earlier trial builds are excluded from the active artifact directories.
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 
-If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history rather than duplicating them in the active tree. Further electrical, CDC and physical verification remains necessary before a hardware-validated release.
+If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history or separate local archives rather than duplicating them in the active tree. Further electrical, CDC and physical verification remains necessary before a hardware-validated release.
 
 See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).

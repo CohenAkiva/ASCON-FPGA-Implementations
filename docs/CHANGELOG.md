@@ -1,3 +1,28 @@
+## DE10-Lite Basic decryption reference build — 2026-12-16
+
+**Branch:** `altera-basic`
+
+**Status:** Clean-source reference builds of both encryption and decryption completed. Hardware verification pending.
+
+- Manually compiled and reviewed Basic decryption in Quartus using the inherited common RTL and the same external wrapper pin assignments as encryption.
+- Added `constraints/de10_lite_decrypt.qsf` and `constraints/de10_lite_decrypt.sdc` and adapted `scripts/build_decrypt.tcl` from the working Quartus encryption flow.
+- Decryption reference build: `20261216_180843`, source commit `5eeefbefdbbd06517bcfeaffe1309488439f8cfb`.
+- Decryption fitted utilization: 3,642 LEs, 2,444 registers, 26 pins; no dedicated RAM, multiplier or PLL usage.
+- Decryption native Fmax: 78.25 MHz. Reported worst setup and hold slack: +7.220 ns and +0.147 ns at the 50 MHz target.
+- Decryption estimated thermal power: 145.95 mW (low confidence).
+- Reference SOF SHA-256: `a915838de10f708ca2f83d731e0038d30f12893aa8c2b984dc31b7243bbe03f5`.
+- Trial `20261216_180407` was built with staged but uncommitted inputs; archived locally outside the active repository. The subsequent reference build used a clean committed source tree and produced identical reported resource, timing and power metrics. Full SOF hashes differ; internal configuration payload equality is not established.
+- Preserved the encryption reference build (`20261216_164705`) and all Basic RTL, testbench and Python code.
+- Updated the existing documentation to cover both directions with one active reference build per direction.
+
+Remaining work: verify GPIO electrical conditions, JP1 physical numbering, bundled-data timing, reset and CDC; program each SOF; execute positive and negative Raspberry Pi hardware verification. Do not treat a successful compilation as hardware sign-off.
+
+See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).
+
+---
+
+The following earlier entries are historical milestones; their pending items describe their status at the time, not the current status.
+
 ## DE10-Lite Basic encryption reference build — 2026-12-16
 
 **Branch:** `altera-basic`

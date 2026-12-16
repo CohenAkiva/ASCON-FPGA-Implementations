@@ -2,62 +2,63 @@
 
 ## Target and Reference Builds
 
-This branch targets the Terasic DE10-Lite, MAX 10 `10M50DAF484C7G`, in Quartus Prime Lite 25.1std.0 Build 1129, with a 50 MHz clock. Encryption and decryption require separate FPGA configurations.
+The selected encryption and decryption SOFs target the Terasic DE10-Lite MAX 10 `10M50DAF484C7G`, with Quartus Prime Lite 25.1std.0 Build 1129 and a 50 MHz board clock. They are separate FPGA configurations.
 
-| Direction | Artifact path | Status |
+| Direction | Reference bitstream path | Status |
 |---|---|---|
-| Encryption | `encryption/20261216_164705/ascon_basic_encrypt.sof` | Clean-source reference build; hardware verification pending |
-| Decryption | — | Quartus build pending |
+| Encryption | [ascon_basic_encrypt.sof](encryption/20261216_164705/ascon_basic_encrypt.sof) | Clean-source reference; hardware validation pending |
+| Decryption | [ascon_basic_decrypt.sof](decryption/20261216_180843/ascon_basic_decrypt.sof) | Clean-source reference; hardware validation pending |
 
 ### Bitstream File Verification
 
-| Parameter | Encryption |
-|---|---|
-| Build ID | 20261216_164705 |
-| Format | SRAM Object File (SOF) |
-| Recorded source commit | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
-| Local file availability | Confirmed by recorded build and directory listing |
-| Exact file size | Not yet recorded here |
-| GitHub availability | Publication to be verified after commit and push |
-| Physical ASCON programming and verification | Pending |
+| Parameter | Encryption | Decryption |
+|---|---|---|
+| Build ID | 20261216_164705 | 20261216_180843 |
+| Source commit | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+| Source working tree at build start | Clean | Clean |
+| File format | SOF | SOF |
+| Physical programming test | Pending | Pending |
+| Hardware functional verification | Pending | Pending |
 
-The build started from a clean working tree at the recorded commit. Its full-file SHA-256 was verified locally using CertUtil:
+Both full-file SHA-256 hashes were obtained locally using CertUtil:
+
+**Encryption**
 
 ```text
 85df17a0a382301c49ae0053b4854cbbdad2e1b1d3bbd6bc65bb39934257dda7
 ```
 
-The earlier trial (20261216_160616) is preserved in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/3626e78e135cc16ce6e56c972ebd2f03eec4bffb), with the same reported utilization, internal timing and power results. The complete SOF hashes differ; internal payload equality has not been verified. See the corresponding [build reports](../reports/encryption/20261216_164705/) and local source snapshot described in `build_info.txt`.
+**Decryption**
+
+```text
+a915838de10f708ca2f83d731e0038d30f12893aa8c2b984dc31b7243bbe03f5
+```
+
+Build metadata, source snapshot locations and reports are linked in [reports](../reports/README.md). The earlier trial builds are excluded from the active artifact tree. Their full SOF hashes differ from their respective references; internal payload equality has not been verified.
 
 ## Programming the DE10-Lite (planned)
 
-After reviewing the image and constraints, use Quartus Programmer with the board's USB-Blaster JTAG interface to select the target MAX 10 device and matching encryption SOF. Confirm the programming result before any functional tests.
+After performing the electrical and interface reviews, use Quartus Programmer with the board's USB-Blaster JTAG interface. Select the matching MAX 10 device and the SOF for the direction under test. Confirm programming success and reset/communication behavior before executing the corresponding hardware test suite.
 
-A JTAG-loaded SOF configures volatile logic; it does not program the persistent configuration flash. After power cycling, the board may load its previously stored configuration rather than this SOF. Persistent flash programming is a different workflow and is outside this milestone. Do not infer flash programming from successful SOF generation or JTAG loading.
-
-The earlier XOR demonstration is not evidence of ASCON programming or verification.
+A JTAG-loaded SOF configures volatile logic; it does not program the persistent configuration flash. After power cycling, the board may load its previously stored configuration rather than this SOF. Permanent flash programming is a separate workflow. The earlier XOR demonstration does not establish ASCON programming or verification.
 
 ## GPIO and Functional Verification
 
-The current pin assignments are documented in [constraints](../constraints/README.md); the inherited logical GPIO assignments and test scripts are in [software](../software/README.md).
+Use the assignments in [constraints](../constraints/README.md) and logical Raspberry Pi mapping in [software](../software/README.md). Do not connect or test until the JP1 physical layout, electrical requirements, GPIO directions, ground reference, reset and safe timing sequence are validated.
 
-Do not connect the Raspberry Pi or execute its hardware test commands until the board-level electrical requirements, JP1 pinout, GPIO directions, reset source and safe timing sequence are validated. After the interface has been reviewed and initial communication verified, the encryption smoke test can be followed by the ten-case and full KAT tests described in the software documentation.
-
-No Altera decryption SOF exists yet. Do not use an encryption SOF to test decryption.
-
-Store hardware results separately from build artifacts, recording the exact artifact and build ID used.
+Program the encryption SOF for encryption tests and the decryption SOF for decryption tests. After initial communication verification, run the smoke tests and full applicable KAT suites in the software documentation. Basic decryption supports at most 16 ciphertext bytes through the wrapper per authenticated transaction. Verify invalid-tag rejection and suppression of unauthenticated plaintext.
 
 ## Versioning and Release Policy
 
-Preserve each selected SOF alongside its matching timestamped report directory. Do not overwrite existing builds. Keep Quartus generated working databases outside Git, while retaining selected output reports, logs and SOF files.
+Keep a single active clean-source reference SOF and matching report directory per direction. Preserve superseded trial artifacts in Git history or a local archive. Record exact hashes of the programmed images together with hardware verification results.
 
-The selected reference build was generated from a clean commit and its SHA-256 is recorded above. To recheck the hash or obtain the exact file size, use PowerShell:
+To verify hashes in Windows Command Prompt:
 
-```powershell
-Get-FileHash -Algorithm SHA256 "bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof"
-(Get-Item "bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof").Length
+```cmd
+certutil -hashfile bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof SHA256
+certutil -hashfile bitstreams/decryption/20261216_180843/ascon_basic_decrypt.sof SHA256
 ```
 
-Substitute the intended build ID for a later build. The commands are instructions, not previously recorded results.
+If RTL, pin assignments or timing constraints change, regenerate the relevant reference image and reports and repeat validation on that image. The current reference milestone is a completed FPGA build, not a hardware-validated release.
 
 See [build automation](../scripts/README.md) and [implementation reports](../reports/README.md).
