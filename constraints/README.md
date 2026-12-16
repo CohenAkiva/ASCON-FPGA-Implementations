@@ -1,301 +1,212 @@
-# FPGA Constraints — ASCON Basic
+# FPGA Constraints — ASCON Basic (DE10-Lite)
 
 ## 1. Overview
 
-This directory contains the Xilinx Design Constraints (XDC) files used for implementing the ASCON Basic encryption and decryption architectures on the Digilent Basys3 development board.
+The Quartus Settings File (QSF) contains device, pin, I/O and implementation assignments. The Synopsys Design Constraints (SDC) file defines the internal clock and initial timing exceptions. Together they replace the corresponding Xilinx XDC constraints for this port.
 
-The constraint files define:
-
-- Target clock frequency.
-- Clock and reset pin assignments.
-- External GPIO and PMOD pin assignments.
-- Electrical I/O standards.
-- FPGA configuration voltage.
-
-Both encryption and decryption implementations use identical physical pin assignments, allowing the same Raspberry Pi wiring configuration to be used for both architectures.
+The current constraints apply to encryption only. They are a compiled initial configuration, not a certified wiring diagram.
 
 ## 2. Directory Structure
 
 ```text
 constraints/
-├── basys3_encrypt.xdc
-├── basys3_decrypt.xdc
+├── de10_lite_encrypt.qsf
+├── de10_lite_encrypt.sdc
 └── README.md
 ```
 
 | File | Description |
 |---|---|
-| `basys3_encrypt.xdc` | Constraints for the encryption wrapper. |
-| `basys3_decrypt.xdc` | Constraints for the decryption wrapper. |
+| `de10_lite_encrypt.qsf` | Device, physical and electrical I/O, and Quartus synchronizer assignments. |
+| `de10_lite_encrypt.sdc` | Clock and initial asynchronous-input timing exceptions. |
 
-Only the constraint file corresponding to the selected implementation should be included in each Vivado build.
+The build script sources the QSF template and adds the matching SDC and source files. Decryption constraints are pending.
 
 ## 3. Target Hardware
 
 | Parameter | Specification |
 |---|---|
-| Development board | Digilent Basys3 |
-| FPGA manufacturer | Xilinx |
-| FPGA family | Artix-7 |
-| FPGA part | xc7a35tcpg236-1 |
-| Target clock frequency | 100 MHz |
-| Clock period | 10 ns |
-| I/O standard | LVCMOS33 |
-| Configuration voltage | 3.3 V |
+| Development board | Terasic DE10-Lite |
+| Manufacturer / family | Altera MAX 10 |
+| FPGA part | 10M50DAF484C7G |
+| Target clock frequency | 50 MHz |
+| Clock period | 20 ns |
+| I/O standard assigned | 3.3-V LVTTL |
+| DATA_OUT drive strength assigned | 8 mA |
 | External host | Raspberry Pi 5 |
-| External interface | GPIO / PMOD |
+| External interface | GPIO / JP1 (planned) |
 
 ## 4. Clock Constraints
 
-The FPGA uses the onboard Basys3 oscillator as its primary clock source.
+The clock assignment selects the onboard oscillator identified in the QSF as MAX10_CLK1_50:
 
 ```tcl
-create_clock -name CLK -period 10 -waveform {0 5} [get_ports CLK]
+set_location_assignment PIN_P11 -to CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLK
 ```
 
-Clock pin assignment:
+The SDC defines:
 
 ```tcl
-set_property -dict { PACKAGE_PIN W5 IOSTANDARD LVCMOS33 } [get_ports { CLK }]
+create_clock -name CLK -period 20.000 [get_ports {CLK}]
+derive_clock_uncertainty
 ```
-
-The defined clock properties are:
 
 | Parameter | Value |
 |---|---|
 | Clock name | CLK |
-| Frequency | 100 MHz |
-| Period | 10 ns |
-| Rising edge | 0 ns |
-| Falling edge | 5 ns |
-| Duty cycle | 50% |
+| Frequency | 50 MHz |
+| Period | 20 ns |
 
-All internal synchronous hardware operates in the FPGA clock domain.
-
-The target clock frequency represents a design requirement. Successful operation at this frequency must be confirmed through post-implementation timing analysis.
+The design uses its FPGA clock domain. The Raspberry Pi does not supply a clock. The target frequency is the constrained design requirement and must be assessed in the fitted timing netlist.
 
 ## 5. Reset Configuration
 
-The RESET input is connected to the Basys3 center push button.
-
 ```tcl
-set_property -dict { PACKAGE_PIN U18 IOSTANDARD LVCMOS33 } [get_ports { RESET }]
+set_location_assignment PIN_AA8 -to RESET
 ```
 
-| Parameter | Value |
-|---|---|
-| Signal | RESET |
-| FPGA package pin | U18 |
-| Physical source | Center push button |
-| Active level | High |
-
-No external reset GPIO connection from the Raspberry Pi is required.
+RESET is an active-high input in the inherited Basic wrapper. Unlike the original Basys3 configuration, the current QSF assigns an external pin rather than the Basys3 center pushbutton. The physical source, reset sequence and safe deassertion must be established before hardware verification. No Raspberry Pi reset GPIO has yet been assigned in this port.
 
 ## 6. External Interface
 
-The Raspberry Pi communicates with the ASCON wrapper through three PMOD connectors.
+| Signal | Width | Direction |
+|---|---:|---|
+| DATA_IN | 8 | Raspberry Pi → FPGA |
+| DATA_OUT | 8 | FPGA → Raspberry Pi |
+| ADDRESS | 6 | Raspberry Pi → FPGA |
+| TO_READ | 1 | Raspberry Pi → FPGA |
+| TO_WRITE | 1 | Raspberry Pi → FPGA |
 
-| PMOD | Function | Number of Signals | Direction |
-|---|---|---:|---|
-| JA | Input data bus | 8 | Raspberry Pi → FPGA |
-| JB | Output data bus | 8 | FPGA → Raspberry Pi |
-| JC | Address and control signals | 8 | Raspberry Pi → FPGA |
-
-Total external communication signals: 24, excluding ground.
+The protocol uses 24 signals, excluding reset and ground. With the RESET and CLK inputs, the compiled wrapper has 26 user I/O signals.
 
 ## 7. FPGA Pin Assignments
 
-### PMOD JA — DATA_IN
+The following package-pin assignments are transcribed from the supplied encryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the reset source require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
 
-| Signal | PMOD Pin | FPGA Package Pin | I/O Standard |
-|---|---|---|---|
-| DATA_IN[0] | JA1 | J1 | LVCMOS33 |
-| DATA_IN[1] | JA2 | L2 | LVCMOS33 |
-| DATA_IN[2] | JA3 | J2 | LVCMOS33 |
-| DATA_IN[3] | JA4 | G2 | LVCMOS33 |
-| DATA_IN[4] | JA7 | H1 | LVCMOS33 |
-| DATA_IN[5] | JA8 | K2 | LVCMOS33 |
-| DATA_IN[6] | JA9 | H2 | LVCMOS33 |
-| DATA_IN[7] | JA10 | G3 | LVCMOS33 |
+### DATA_IN
 
-### PMOD JB — DATA_OUT
+| Signal | FPGA package pin | I/O standard |
+|---|---|---|
+| DATA_IN[0] | V10 | 3.3-V LVTTL |
+| DATA_IN[1] | W10 | 3.3-V LVTTL |
+| DATA_IN[2] | V9 | 3.3-V LVTTL |
+| DATA_IN[3] | W9 | 3.3-V LVTTL |
+| DATA_IN[4] | V8 | 3.3-V LVTTL |
+| DATA_IN[5] | W8 | 3.3-V LVTTL |
+| DATA_IN[6] | V7 | 3.3-V LVTTL |
+| DATA_IN[7] | W7 | 3.3-V LVTTL |
 
-| Signal | PMOD Pin | FPGA Package Pin | I/O Standard |
-|---|---|---|---|
-| DATA_OUT[0] | JB1 | A14 | LVCMOS33 |
-| DATA_OUT[1] | JB2 | A16 | LVCMOS33 |
-| DATA_OUT[2] | JB3 | B15 | LVCMOS33 |
-| DATA_OUT[3] | JB4 | B16 | LVCMOS33 |
-| DATA_OUT[4] | JB7 | A15 | LVCMOS33 |
-| DATA_OUT[5] | JB8 | A17 | LVCMOS33 |
-| DATA_OUT[6] | JB9 | C15 | LVCMOS33 |
-| DATA_OUT[7] | JB10 | C16 | LVCMOS33 |
+### DATA_OUT
 
-### PMOD JC — Address and Control
+| Signal | FPGA package pin | I/O standard |
+|---|---|---|
+| DATA_OUT[0] | W6 | 3.3-V LVTTL |
+| DATA_OUT[1] | V5 | 3.3-V LVTTL |
+| DATA_OUT[2] | W5 | 3.3-V LVTTL |
+| DATA_OUT[3] | AA15 | 3.3-V LVTTL |
+| DATA_OUT[4] | AA14 | 3.3-V LVTTL |
+| DATA_OUT[5] | W13 | 3.3-V LVTTL |
+| DATA_OUT[6] | W12 | 3.3-V LVTTL |
+| DATA_OUT[7] | AB13 | 3.3-V LVTTL |
 
-| Signal | PMOD Pin | FPGA Package Pin | I/O Standard |
-|---|---|---|---|
-| TO_READ | JC1 | K17 | LVCMOS33 |
-| TO_WRITE | JC2 | M18 | LVCMOS33 |
-| ADDRESS[0] | JC3 | N17 | LVCMOS33 |
-| ADDRESS[1] | JC4 | P18 | LVCMOS33 |
-| ADDRESS[2] | JC7 | L17 | LVCMOS33 |
-| ADDRESS[3] | JC8 | M19 | LVCMOS33 |
-| ADDRESS[4] | JC9 | P17 | LVCMOS33 |
-| ADDRESS[5] | JC10 | R18 | LVCMOS33 |
+### ADDRESS
 
-The Raspberry Pi BCM GPIO numbers and physical header pin assignments are documented in [software/README.md](../software/README.md).
+| Signal | FPGA package pin | I/O standard |
+|---|---|---|
+| ADDRESS[0] | AB12 | 3.3-V LVTTL |
+| ADDRESS[1] | Y11 | 3.3-V LVTTL |
+| ADDRESS[2] | AB11 | 3.3-V LVTTL |
+| ADDRESS[3] | W11 | 3.3-V LVTTL |
+| ADDRESS[4] | AB10 | 3.3-V LVTTL |
+| ADDRESS[5] | AA10 | 3.3-V LVTTL |
+
+### Control and clock
+
+| Signal | FPGA package pin | I/O standard |
+|---|---|---|
+| TO_WRITE | AA9 | 3.3-V LVTTL |
+| TO_READ | Y8 | 3.3-V LVTTL |
+| RESET | AA8 | 3.3-V LVTTL |
+| CLK | P11 | 3.3-V LVTTL |
 
 ## 8. Electrical Configuration
 
-All FPGA interface signals use the LVCMOS33 I/O standard.
+The QSF specifies 3.3-V LVTTL for all interface ports, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
 
-The configuration voltage settings are:
-
-```tcl
-set_property CFGBVS VCCO [current_design]
-set_property CONFIG_VOLTAGE 3.3 [current_design]
-```
-
-Electrical precautions:
-
-- Use compatible 3.3 V logic levels.
-- Connect a common ground between the FPGA and Raspberry Pi.
-- Do not connect the independent 3.3 V power rails together.
-- Never apply 5 V to the communication signals.
-- Disconnect power before changing physical connections.
-- Verify PMOD connector orientation before connecting the boards.
+Quartus reported warning 169177 concerning MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
 
 ## 9. Clock Domain Crossing and Synchronization
 
-The Raspberry Pi GPIO signals are asynchronous relative to the internal 100 MHz FPGA clock.
+The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited Basic RTL uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Quartus issues warning 10335 for the Xilinx-specific ASYNC_REG attribute. The current QSF applies the following Quartus assignment to each synchronizer register:
 
-The encryption and decryption wrappers implement two-stage synchronization for the external control signals:
+```tcl
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to write_sync1
+```
 
-- TO_READ.
-- TO_WRITE.
+The same assignment is applied to write_sync2, read_sync1 and read_sync2.
 
-Rising-edge detection is used to generate internal read and write events.
-
-The synchronization mechanism reduces the probability of metastability propagation into the internal control logic.
-
-However, the multi-bit ADDRESS and DATA_IN buses are not independently synchronized bit by bit.
-
-The communication protocol therefore requires the Raspberry Pi to establish stable address and data values before asserting the corresponding control signal and maintain them for sufficient time during the operation.
-
-The Python communication scripts implement settling and strobe delays for this purpose.
-
-The synchronization architecture must be reviewed through Vivado CDC analysis and physical hardware testing.
+The multi-bit ADDRESS and DATA_IN buses are not independently synchronized bit by bit. The bundled-data convention requires stable values around the synchronized strobes. The interface must be verified for data stability, readback timing, strobe widths and reset behavior. The presence of synchronizer assignments and a metastability report does not establish complete CDC safety.
 
 ## 10. Timing Constraint Scope
 
-The current XDC files explicitly define the internal FPGA clock and physical I/O assignments.
+The SDC excludes only the two asynchronous strobe paths to their first-stage registers from ordinary timing analysis:
 
-However, the sections reserved for input and output delay constraints are currently empty.
+```tcl
+set_false_path -from [get_ports {TO_WRITE}] -to [get_registers {write_sync1}]
+set_false_path -from [get_ports {TO_READ}] -to [get_registers {read_sync1}]
+```
 
-The current constraint files do not explicitly define:
+The paths between first and second stages remain timed. No external input/output delay model or complete reset/interface constraint model is defined. Review unconstrained paths and the actual communication protocol; do not use arbitrary delays or broad false-path exceptions to silence reports.
 
-- External input delays.
-- External output delays.
-- Asynchronous input timing exceptions.
-- Additional timing constraints for the GPIO communication protocol.
-
-The external Raspberry Pi interface is asynchronous and does not provide a shared interface clock.
-
-Appropriate timing exceptions or additional constraints should only be introduced after reviewing the actual clock-domain crossing architecture and bundled-data communication protocol.
-
-Timing exceptions must not be used simply to suppress timing violations.
-
-Passing internal FPGA timing analysis alone does not establish complete external GPIO timing correctness.
-
-## 11. Vivado Implementation Procedure
-
-Each implementation must be built independently using its corresponding RTL sources and XDC file.
-
-### Encryption
+## 11. Quartus Implementation Procedure
 
 - Top-level entity: `wrapper`
 - Wrapper source: `rtl/interfaces/wrapper_encrypt.vhd`
-- Constraint file: `constraints/basys3_encrypt.xdc`
+- Device: `10M50DAF484C7G`
+- Constraints: `de10_lite_encrypt.qsf` and `de10_lite_encrypt.sdc`
 
-### Decryption
-
-- Top-level entity: `wrapper`
-- Wrapper source: `rtl/interfaces/wrapper_decrypt.vhd`
-- Constraint file: `constraints/basys3_decrypt.xdc`
-
-Both implementations target:
-
-```text
-xc7a35tcpg236-1
-```
-
-The encryption and decryption wrappers must not be compiled together into the same active design because both declare an entity named `wrapper`.
+Run the [automated encryption build](../scripts/README.md). Do not compile both wrapper files in the same project. A separate decryption configuration will be added when the Altera decryption port is prepared.
 
 ## 12. Timing and Implementation Verification
 
-The following reports should be generated during FPGA synthesis and implementation:
-
 | Report | Purpose |
 |---|---|
-| Utilization | FPGA resource consumption. |
-| Timing Summary | Setup and hold timing verification. |
-| Timing Paths | Detailed critical path analysis. |
-| Clock Utilization | Clock network usage. |
-| CDC | Clock-domain crossing analysis. |
-| Control Sets | Register control signal distribution. |
-| IO | Physical I/O assignments. |
-| DRC | Design rule checks. |
-| Methodology | FPGA design methodology checks. |
-| Power | Estimated FPGA power consumption. |
+| `wrapper.map.rpt` | Synthesis and logic inference |
+| `wrapper.fit.rpt`, `wrapper.pin` | Fitted resources, package assignments and implementation checks |
+| `wrapper.sta.rpt`, `wrapper.sta.summary` | Multicorner setup, hold, pulse width and clock/Fmax checks |
+| `impl_timing_paths.rpt` | Detailed limited setup path analysis |
+| `impl_metastability.rpt` | Synchronizer identification and estimated settling / MTBF |
+| `impl_cdc_write.rpt`, `impl_cdc_read.rpt` | Targeted first-to-second-stage setup path reports |
+| `impl_check_timing.rpt` | Constraint coverage checks |
+| `wrapper.pow.rpt` | Estimated power |
 
-### Timing Acceptance Criteria
-
-| Metric | Target |
-|---|---|
-| WNS — Worst Negative Slack | ≥ 0 ns |
-| TNS — Total Negative Slack | 0 ns |
-| WHS — Worst Hold Slack | ≥ 0 ns |
-| THS — Total Hold Slack | 0 ns |
-| Setup timing violations | None |
-| Hold timing violations | None |
-| Blocking DRC violations | None |
-| Unconstrained paths | Identified and reviewed |
-| CDC findings | Reviewed and justified |
-| Bitstream generation | Successful |
-
-All timing results must be interpreted together with timing-constraint coverage.
-
-A successful bitstream generation does not necessarily imply that all timing requirements have been satisfied.
+Accept internal timing only if the relevant constrained paths meet setup, hold and pulse-width requirements, and review timing coverage and CDC separately. Review every electrical warning and fitted pin assignment before hardware use.
 
 ## 13. Verification Status
 
-| Verification Activity | Status |
+| Verification activity | Status |
 |---|---|
-| Encryption and decryption XDC comparison | Completed |
-| FPGA pin assignment consistency | Reviewed |
-| Raspberry Pi GPIO mapping consistency | Reviewed |
-| Internal clock constraint definition | Completed |
-| Vivado synthesis | Pending |
-| Vivado implementation | Pending |
-| Post-route timing verification | Pending |
-| Timing constraint coverage review | Pending |
-| CDC analysis | Pending |
-| Design rule checks | Pending |
-| Bitstream generation | Pending |
-| Physical hardware verification | Pending |
-
-The actual implementation results will be documented after completing the Vivado build process.
+| Target device and top-level entity | Selected and compiled |
+| QSF/SDC encryption assignments | Applied |
+| Internal 50 MHz timing | Positive slack on reported paths |
+| Fitter and SOF generation | Completed |
+| CDC and timing coverage review | Preliminary; final review pending |
+| JP1 physical mapping, electrical compatibility and reset | Pending |
+| Physical encryption verification | Pending |
+| Decryption QSF/SDC and implementation | Pending |
 
 ## 14. Related Documentation
 
 - [Project Overview](../README.md)
 - [RTL Architecture](../rtl/README.md)
 - [Simulation and Functional Verification](../simulation/README.md)
-- [Raspberry Pi Software and Wiring](../software/README.md)
+- [Raspberry Pi Software](../software/README.md)
+- [Implementation Reports](../reports/README.md)
 
-### External References
+### Manufacturer references for the next review
 
-- [Digilent Basys3 Reference Manual](https://digilent.com/reference/basys3/refmanual)
-- AMD Xilinx Vivado Design Suite User Guide: Using Constraints (UG903).
-- AMD Xilinx Vivado Design Suite User Guide: Design Analysis and Closure Techniques (UG906).
+- Terasic DE10-Lite User Manual and board schematic.
+- Altera MAX 10 General Purpose I/O User Guide.
+- Altera AN 447: Interfacing MAX 10 Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
+- Quartus Prime Standard Edition Timing Analyzer documentation.

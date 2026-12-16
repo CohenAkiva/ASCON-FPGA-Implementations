@@ -1,0 +1,15 @@
+Branch: altera-basic
+Source commit: d49288115ff5f49844abe837b06cb3a687f7ba98
+Quartus: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Device: 10M50DAF484C7G
+Target clock: 50 MHz
+Working tree changes at build start:
+ M scripts/build_encrypt.tcl
+?? constraints/de10_lite_encrypt.qsf
+?? constraints/de10_lite_encrypt.sdc
+Status: STARTED
+Local project and source snapshot: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616
+Power command failed: 0
+Extra timing command failed: 0
+Missing reports: 
+Status: BUILD COMPLETE - review reports before sign-off

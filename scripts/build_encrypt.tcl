@@ -1,58 +1,93 @@
-# ASCON Basic encryption | Vivado project-mode build
+# ASCON Basic Encryption - DE10-Lite / Quartus Prime
+# Run: quartus_sh -t scripts/build_encrypt.tcl
+package require ::quartus::project
+package require ::quartus::flow
 set root [file normalize [file join [file dirname [info script]] ..]]
-set expected_branch basic
-set expected_part xc7a35tcpg236-1
-if {[catch {exec git -C $root rev-parse --abbrev-ref HEAD} branch]} {error "Cannot verify Git branch: $branch"}
-if {$branch ne $expected_branch} {error "Expected branch $expected_branch, found $branch"}
+set expected_branch altera-basic
+set expected_part 10M50DAF484C7G
+set branch [exec git -C $root rev-parse --abbrev-ref HEAD]
+if {$branch ne $expected_branch} {error "Expected $expected_branch, found $branch"}
 set commit [exec git -C $root rev-parse HEAD]
 set dirty [exec git -C $root status --porcelain]
-if {[catch {current_project} proj] || $proj eq ""} {error "Open the dedicated Basic Encryption Vivado project first"}
-if {[get_property PART $proj] ne $expected_part} {error "Incorrect FPGA part"}
-if {[llength [get_files -quiet -of_objects [get_filesets sources_1]]] || [llength [get_files -quiet -of_objects [get_filesets constrs_1]]]} {error "Use a fresh empty project; existing sources were not modified"}
-set rtl [list rtl/common/ascon_pack.vhd rtl/common/ASCON_ROUND.vhd rtl/common/ASCON_PERMUTATION.vhd rtl/encryption/ASCON_TOP_LEVEL.vhd rtl/interfaces/wrapper_encrypt.vhd]
-set xdc constraints/basys3_encrypt.xdc
-foreach rel [concat $rtl [list $xdc]] {if {![file isfile [file join $root $rel]]} {error "Missing $rel"}}
+set rtl {rtl/common/ascon_pack.vhd rtl/common/ASCON_ROUND.vhd rtl/common/ASCON_PERMUTATION.vhd rtl/encryption/ASCON_TOP_LEVEL.vhd rtl/interfaces/wrapper_encrypt.vhd}
+set qsf constraints/de10_lite_encrypt.qsf
+set sdc constraints/de10_lite_encrypt.sdc
+set inputs [concat $rtl [list $qsf $sdc]]
+foreach rel $inputs {if {![file isfile [file join $root $rel]]} {error "Missing $rel"}}
 set stamp [clock format [clock seconds] -format %Y%m%d_%H%M%S]
+set local [file join [file dirname $root] Altera_Projects automated_basic_encrypt $stamp]
 set out [file join $root reports encryption $stamp]
 set bits [file join $root bitstreams encryption $stamp]
-set local [file join [get_property DIRECTORY $proj] build_artifacts $stamp]
-foreach dir [list $out $bits $local] {if {[file exists $dir]} {error "Output already exists: $dir"}; file mkdir $dir}
+foreach dir [list $local $out $bits] {if {[file exists $dir]} {error "Already exists: $dir"}}
+foreach dir [list $local $out $bits] {file mkdir $dir}
 set meta [open [file join $out build_info.txt] w]
-puts $meta "Branch: $branch\nSource commit: $commit\nVivado: [version -short]\nPart: $expected_part\nTarget clock: 100 MHz\nWorking tree changes at build start:\n$dirty"
+puts $meta "Branch: $branch\nSource commit: $commit\nQuartus: $::quartus(version)\nDevice: $expected_part\nTarget clock: 50 MHz\nWorking tree changes at build start:\n$dirty\nStatus: STARTED"
 close $meta
-# Preserve exact input files and a checksum-independent source snapshot locally.
-foreach rel [concat $rtl [list $xdc]] {set dst [file join $local sources $rel]; file mkdir [file dirname $dst]; file copy [file join $root $rel] $dst}
-foreach rel $rtl {add_files -norecurse [file join $local sources $rel]}
-set_property FILE_TYPE {VHDL 2008} [get_files -of_objects [get_filesets sources_1]]
-add_files -fileset constrs_1 -norecurse [file join $local sources $xdc]
-set_property top wrapper [get_filesets sources_1]
-update_compile_order -fileset sources_1
-proc ascon_report {cmd path args} {
-    if {[catch {$cmd {*}$args -file $path} msg]} {puts "WARNING: $cmd failed: $msg"; set f [open "${path}.error.txt" w]; puts $f $msg; close $f}
+foreach rel $inputs {
+    set dst [file join $local sources $rel]
+    file mkdir [file dirname $dst]
+    file copy [file join $root $rel] $dst
 }
-launch_runs synth_1 -jobs 4
-wait_on_run synth_1
-if {![string match {*Complete*} [get_property STATUS [get_runs synth_1]]]} {error "Synthesis failed: [get_property STATUS [get_runs synth_1]]"}
-open_run synth_1
-report_utilization -file [file join $out synth_utilization.rpt]
-report_timing_summary -file [file join $out synth_timing_summary.rpt]
-ascon_report report_utilization [file join $out synth_hierarchical_utilization.rpt] -hierarchical
-ascon_report report_timing [file join $out synth_timing_paths.rpt] -max_paths 20
-ascon_report report_control_sets [file join $out synth_control_sets.rpt]
-write_checkpoint -force [file join $local post_synth.dcp]
-close_design
-launch_runs impl_1 -to_step route_design -jobs 4
-wait_on_run impl_1
-if {![string match {*Complete*} [get_property STATUS [get_runs impl_1]]]} {error "Implementation failed: [get_property STATUS [get_runs impl_1]]"}
-open_run impl_1
-report_utilization -file [file join $out impl_utilization.rpt]
-report_timing_summary -report_unconstrained -file [file join $out impl_timing_summary.rpt]
-report_drc -file [file join $out impl_drc.rpt]
-ascon_report report_utilization [file join $out impl_hierarchical_utilization.rpt] -hierarchical
-ascon_report report_timing [file join $out impl_timing_paths.rpt] -max_paths 20
-foreach {cmd name} {report_power power report_clock_utilization clock_utilization report_control_sets control_sets report_io io report_cdc cdc report_methodology methodology check_timing check_timing} {ascon_report $cmd [file join $out impl_${name}.rpt]}
-write_checkpoint -force [file join $local post_route.dcp]
-# Bitstream generation is not a timing sign-off.
-write_bitstream -force [file join $bits ascon_basic_encrypt.bit]
-puts "BUILD FINISHED - review timing, DRC, CDC and any report errors before sign-off."
-puts "Reports: $out\nBitstream: $bits\nCheckpoints and source snapshot: $local"
+cd $local
+project_new wrapper -revision wrapper
+# Apply the QSF template as Tcl assignments.
+source [file join $local sources $qsf]
+if {[get_global_assignment -name DEVICE] ne $expected_part} {error "Incorrect FPGA device"}
+if {[get_global_assignment -name TOP_LEVEL_ENTITY] ne "wrapper"} {error "Incorrect top level"}
+foreach rel $rtl {set_global_assignment -name VHDL_FILE [file join sources $rel]}
+set_global_assignment -name SDC_FILE [file join sources $sdc]
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+export_assignments
+execute_flow -compile
+project_close
+# Run Power Analyzer separately; retain its console log.
+set bin [file dirname [info nameofexecutable]]
+proc quartus_exe {bin name} {
+    set p [file join $bin $name]
+    if {$::tcl_platform(platform) eq "windows"} {append p .exe}
+    return $p
+}
+set power_failed [catch {exec [quartus_exe $bin quartus_pow] wrapper -c wrapper 2>@1} power_log]
+set f [open [file join $out power_console.log] w]; puts $f $power_log; close $f
+# Extra TimeQuest reports, using the same fitted design.
+set f [open [file join $local extra_timing.tcl] w]
+puts $f {package require ::quartus::project
+package require ::quartus::sta
+project_open wrapper -revision wrapper
+create_timing_netlist
+read_sdc
+update_timing_netlist
+proc save_report {name args} {
+    if {[catch {{*}$args -file [file join output_files $name]} msg]} {
+        set f [open [file join output_files ${name}.error.txt] w]
+        puts $f $msg
+        close $f
+    }
+}
+save_report impl_timing_paths.rpt report_timing -setup -npaths 10 -detail full_path
+save_report impl_metastability.rpt report_metastability -nchains 10
+save_report impl_check_timing.rpt check_timing
+save_report impl_cdc_write.rpt report_timing -setup -from [get_registers {write_sync1}] -to [get_registers {write_sync2}] -npaths 1
+save_report impl_cdc_read.rpt report_timing -setup -from [get_registers {read_sync1}] -to [get_registers {read_sync2}] -npaths 1
+delete_timing_netlist
+project_close}
+close $f
+set timing_failed [catch {exec [quartus_exe $bin quartus_sta] -t extra_timing.tcl 2>@1} timing_log]
+set f [open [file join $out timing_console.log] w]; puts $f $timing_log; close $f
+foreach pattern {*.rpt *.summary *.smsg *.pin *.error.txt} {
+    foreach src [glob -nocomplain -directory [file join $local output_files] $pattern] {file copy $src $out}
+}
+set sof [file join $local output_files wrapper.sof]
+if {![file isfile $sof]} {error "Missing SOF: $sof"}
+file copy $sof [file join $bits ascon_basic_encrypt.sof]
+set missing {}
+foreach name {wrapper.map.rpt wrapper.fit.rpt wrapper.sta.rpt wrapper.asm.rpt wrapper.flow.rpt wrapper.pin wrapper.pow.rpt wrapper.pow.summary impl_timing_paths.rpt impl_metastability.rpt impl_check_timing.rpt impl_cdc_write.rpt impl_cdc_read.rpt} {
+    if {![file isfile [file join $out $name]]} {lappend missing $name}
+}
+set f [open [file join $out build_info.txt] a]
+puts $f "Local project and source snapshot: $local\nPower command failed: $power_failed\nExtra timing command failed: $timing_failed\nMissing reports: $missing"
+if {$power_failed || $timing_failed || [llength $missing]} {puts $f "Status: INCOMPLETE REPORTS"} else {puts $f "Status: BUILD COMPLETE - review reports before sign-off"}
+close $f
+puts "Reports: $out\nSOF: $bits\nLocal project: $local"
+if {$power_failed || $timing_failed || [llength $missing]} {error "Build produced SOF but report generation is incomplete; review logs and build_info.txt"}
+puts "BUILD COMPLETE - not timing, CDC or electrical sign-off."

@@ -10,7 +10,7 @@ The verification environment covers three main levels:
 - External wrapper verification.
 - Authentication and negative testing.
 
-All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1.
+All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1. These are inherited Basic RTL verification results from before the MAX 10 port; no new simulation run is claimed for the Altera branch.
 
 ## 2. Directory Structure
 
@@ -34,7 +34,7 @@ simulation/
 ## 3. Simulation Requirements
 
 - ModelSim with VHDL-2008 support.
-- All RTL source files included in the Basic branch.
+- All RTL source files included in the Basic implementation (reused in `altera-basic`).
 - ASCON Known Answer Test vector file.
 - Execution from the repository root directory.
 
@@ -243,7 +243,7 @@ Verification date: November 24, 2026.
 | Decryption wrapper integration | PASS — 8 tests |
 | Additional decryption wrapper tests | PASS — 6 tests |
 
-Overall functional simulation status: **5/5 simulation suites passed.**
+Historical Basic RTL functional simulation status: **5/5 simulation suites passed.** The same testbenches are retained for regression testing if the RTL changes.
 
 These results are based on the completed ModelSim runs reported by the project author.
 
@@ -264,4 +264,4 @@ Functional simulation does not replace:
 - Raspberry Pi integration testing.
 - Comprehensive security and side-channel analysis.
 
-The current simulation results establish functional verification of the Basic implementation within the scope of the executed testbenches.
+The historical simulation results establish functional verification of the Basic RTL within the executed testbench scope, not physical verification of the MAX 10 implementation.

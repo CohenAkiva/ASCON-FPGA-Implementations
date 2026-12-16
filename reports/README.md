@@ -1,180 +1,145 @@
-# Basic Implementation Reports
+# Basic Implementation Reports — Altera MAX 10
 
 ## Scope and Provenance
 
-This directory records the ASCON Basic encryption and authenticated-decryption implementations on the Basys3 board (Artix-7, `xc7a35tcpg236-1`). Both builds use Vivado 2024.1, VHDL-2008, and a 100 MHz target clock (10 ns).
+This directory records the initial ASCON Basic encryption implementation on the Terasic DE10-Lite (Altera MAX 10, `10M50DAF484C7G`). The build tool is Quartus Prime Lite 25.1std.0 Build 1129, with a 50 MHz (20 ns) target clock.
 
-- Branch: `basic`
-- RTL source commit recorded by both builds: `15328f4e1cbe695037201f577145071b68a59101`
-- Build date: 2026-11-24
-- Encryption: [20261124_163808](encryption/20261124_163808/)
-- Decryption: [20261124_165115](decryption/20261124_165115/)
+| Parameter | Value |
+|---|---|
+| Branch | `altera-basic` |
+| Trial build ID | [20261216_160616](encryption/20261216_160616/) |
+| Base Git commit recorded | `d49288115ff5f49844abe837b06cb3a687f7ba98` |
+| Local source snapshot | `C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261216_160616/sources/` |
+| Power command failed | 0 |
+| Extra timing command failed | 0 |
+| Missing required reports | None recorded |
+| Build status | BUILD COMPLETE — review reports before sign-off |
 
-The working trees were not clean during the builds; consult each `build_info.txt`. The scripts preserve local snapshots of the actual RTL and XDC inputs.
+The working tree at build start contained a modified `scripts/build_encrypt.tcl` and untracked `constraints/de10_lite_encrypt.qsf` and `constraints/de10_lite_encrypt.sdc`. The SHA identifies the base commit, not all actual build inputs. The automation preserves the actual input snapshot locally. Consult [build_info.txt](encryption/20261216_160616/build_info.txt).
 
-A subsequent GitHub commit comparison confirmed that the committed RTL, XDC, and simulation source files remained unchanged from the recorded baseline.
+The figures below distinguish the initial manual Quartus run and the automated trial. Where a numerical result from the archived automatic build has not yet been examined, it is not presented as a verified final value. Generate a clean committed-source reference before final cross-platform analysis.
 
 ## Resource Utilization
 
-| Metric | Encryption | Decryption | DEC vs ENC |
+| Metric | Encryption (initial manual build) | Decryption |
+|---|---:|---|
+| Post-fit logic elements | 3,360 / 49,760 (6.75%) | Pending |
+| Registers | 2,425 | Pending |
+| User I/O | 26 | Pending |
+| Memory bits | 0 | Pending |
+| Embedded multiplier 9-bit elements | 0 | Pending |
+| PLLs | 0 | Pending |
+| UFM / ADC blocks | 0 / 0 | Pending |
+
+The initial Analysis & Synthesis log reports 3,606 logic cells, also reported by the automated synthesis log. This is not a post-fit LE count. Use `wrapper.map.rpt` and `wrapper.fit.rpt` / `wrapper.fit.summary` from the same archived build to establish official resource numbers.
+
+### Hierarchical Utilization (initial synthesis)
+
+| Hierarchy | Combinational functions (inclusive) | Registers (inclusive) | Exclusive combinational functions |
 |---|---:|---:|---:|
-| Synthesized Slice LUTs | 1,924 | 2,101 | +9.20% |
-| Implemented Slice LUTs | 1,899 (9.13%) | 2,069 (9.95%) | +8.95% |
-| Slice registers | 2,425 (5.83%) | 2,444 (5.88%) | +0.78% |
-| Occupied slices | 667 | 684 | +2.55% |
-| SLICEL | 553 | 567 | +14 |
-| SLICEM | 114 | 117 | +3 |
-| Unique control sets | 67 | 82 | +15 |
-| DSPs | 0 | 0 | 0 |
-| BRAM tiles | 0 | 0 | 0 |
-| Bonded IOBs | 26 | 26 | 0 |
+| Entire wrapper | 2,699 | 2,425 | 713 |
+| ASCON_TOP_LEVEL | 1,986 | 1,691 | 1,198 |
+| ASCON_PERMUTATION | 788 | 648 | 12 |
+| ASCON_ROUND | 776 | 0 | 776 |
 
-Sources: `synth_utilization.rpt` and `impl_utilization.rpt`.
+The original hierarchy report shows totals with exclusive counts in parentheses. The cumulative rows overlap; do not add them. Confirm report column labels and final post-fit hierarchy before using the numbers in the publication.
 
-Use the post-route figures for cross-variant comparisons. Synthesis primitive counts are not equivalent to physical LUT utilization: compatible functions may share a LUT.
-
-The reported Slice LUT count decreases by 25 and 32 respectively between synthesis and implementation.
-
-The device has 20,800 LUTs and 41,600 registers. Occupied slice counts are taken directly from the implementation report; do not infer slice capacity from its percentage column without verifying the device resource definition.
-
-### Hierarchical Utilization (Post-Route)
-
-| Hierarchy | ENC LUTs | DEC LUTs | ENC FFs | DEC FFs |
-|---|---:|---:|---:|---:|
-| Entire wrapper | 1,899 | 2,069 | 2,425 | 2,444 |
-| ASCON core including permutation | 1,575 | 1,715 | 1,695 | 1,696 |
-| AEAD core excluding permutation | 645 | 703 | 1,042 | 1,043 |
-| Permutation | 930 | 1,013 | 653 | 653 |
-
-Source: `impl_hierarchical_utilization.rpt`.
-
-Hierarchical LUT counts can overlap because of shared resources. The shared permutation RTL may map differently in the two complete designs.
-
-The aggregate decryption overhead is 170 LUTs and 19 registers; this is not an isolated measurement of tag-comparison logic.
+The MAX 10 LE combines LUT4-based logic and register resources. Artix-7 Slice LUTs, registers and slices use different packing and resource definitions. Compare vendor-native post-fit utilization and architectural capability, not a one-to-one LE/LUT count. Hold the RTL variant and measurement scope consistent.
 
 ## Timing Analysis
 
-| Metric | Encryption | Decryption |
-|---|---:|---:|
-| Target clock | 100 MHz | 100 MHz |
-| WNS (ns) | 2.052 | 2.868 |
-| TNS (ns) | 0.000 | 0.000 |
-| WHS (ns) | 0.021 | 0.034 |
-| THS (ns) | 0.000 | 0.000 |
-| WPWS (ns) | 4.500 | 4.500 |
-| Setup / hold failing endpoints | 0 / 0 | 0 / 0 |
-| Estimated Fmax (MHz) | 125.82 | 140.21 |
+The automatic trial timing output reports the following internal slack values at the 20 ns clock period:
 
-Both builds meet the user-specified timing constraints.
+| Timing model | Setup slack (ns) | Hold slack (ns) | Minimum pulse width slack (ns) |
+|---|---:|---:|---:|
+| Slow 1200 mV, 85°C | +9.554 | +0.340 | +9.645 |
+| Slow 1200 mV, 0°C | +10.402 | +0.306 | +9.654 |
+| Fast 1200 mV, 0°C | +15.087 | +0.147 | +9.325 |
 
-Fmax is an approximate extrapolation, `1000 / (10 - WNS)` in MHz, not a validated operating frequency.
+Reported setup TNS is zero on the analyzed paths. Review the native `wrapper.sta.rpt` and `wrapper.sta.summary` for full corner-specific results and timing coverage.
 
-A new constrained implementation is required to establish operation at a higher clock rate. Clock frequency alone does not establish message throughput or latency.
+### Fmax
 
-### Critical Setup Paths
+The initial manual TimeQuest Slow 1200 mV 85°C Fmax Summary reported 95.73 MHz (restricted Fmax also 95.73 MHz) for CLK. This is consistent with the reported 50 MHz setup slack: approximately 1000 / (20 − 9.554) = 95.73 MHz. The native automatic-build Fmax entry still needs to be checked.
 
-| Metric | Encryption | Decryption |
-|---|---|---|
-| Source | `u_ascon/current_top_state_reg[1]/C` | `u_ascon/PERM_INST/STATE_OUT_reg[317]/C` |
-| Destination | `u_ascon/perm_state_in_reg[231]/D` | `u_ascon/DATA_OUT_reg[5]/CE` |
-| Logic levels | 1 LUT5 | 14 (11 CARRY4, 1 LUT4, 2 LUT6) |
-| Data path delay | 7.827 ns | 6.852 ns |
-| Logic delay | 0.580 ns | 2.965 ns |
-| Routing delay | 7.247 ns (92.59%) | 3.887 ns (56.73%) |
+This is a tool-derived estimate for eligible paths, not a validated operating frequency. A faster constrained implementation, complete timing review and hardware validation would be required to establish faster operation. Latency and throughput additionally require cycle counts and a defined measurement scope.
 
-Source: `impl_timing_summary.rpt`.
+### Critical Setup Path (initial manual analysis)
 
-Encryption is routing-dominated; decryption has a deeper logic path but a shorter total delay.
+| Metric | Value |
+|---|---|
+| Source | `u_ascon\|PERM_INST\|DONE` |
+| Destination | `u_ascon\|state_reg[98]` |
+| Logic levels | 3 |
+| Data path delay | 10.408 ns |
+| Interconnect delay | 8.549 ns (approximately 82% of data delay) |
+| Cell delay | 1.652 ns |
+| Clock-to-output component | 0.207 ns |
+| Reported setup slack | +9.554 ns |
 
-Future work may investigate high-fanout control nets and carry-chain logic. The precise function of the carry chain requires netlist tracing.
+The path is routing-dominated. Confirm endpoint names and delay breakdown in the archived `impl_timing_paths.rpt` and native STA reports before using this preliminary result as the automated reference measurement. The extra timing report uses the default netlist corner rather than explicitly enumerating all corners.
 
 ## Estimated Power
 
-| Metric | Encryption | Decryption |
-|---|---:|---:|
-| Total on-chip power | 112 mW | 119 mW |
-| Device static | 72 mW | 72 mW |
-| Dynamic | 40 mW | 48 mW |
-| Confidence | Low | Low |
+| Thermal power component | Encryption (initial manual Power Analyzer) |
+|---|---:|
+| Total | 143.94 mW |
+| Core static | 90.15 mW |
+| Core dynamic | 26.88 mW |
+| I/O | 26.91 mW |
+| Estimation confidence | Low — insufficient user toggle-rate data |
 
-Source: `impl_power.rpt`.
-
-Rounded components may not sum to the reported total.
-
-These are tool estimates, not board measurements. Use representative switching activity (e.g. SAIF) for improved estimates.
+The automated power command succeeded. Its actual numerical results must be read from the archived `wrapper.pow.rpt` / `wrapper.pow.summary`; the table is the earlier manual estimate. These are model-based thermal power estimates, not measured board power. Compare power only with documented operating conditions, clock frequency and switching activity.
 
 ## Design Checks and Limitations
 
-Both builds report zero DRC violations and 25 TIMING-18 methodology warnings (17 input and 8 output ports without delay constraints).
-
-The Raspberry Pi GPIO interface is asynchronous to the FPGA clock. Internal timing closure does not establish external interface timing or CDC safety.
-
-Review strobe synchronizers, bundled address/data stability, reset release, and external timing assumptions.
-
-The CDC reports are not exhaustive evidence of safety. Do not add arbitrary delays merely to suppress warnings.
+- Quartus completed encryption synthesis and fitting; compilation warnings require review.
+- Warning 10335: inherited Xilinx `ASYNC_REG` attributes are not recognized. The QSF specifies Quartus synchronizer-identification assignments.
+- Warning 169177: electrical interface review for 3.3-/3.0-/2.5-V I/O is required before physical connection. Do not interpret fitting as electrical approval.
+- Some I/O/time paths are not fully constrained; the initial SDC covers CLK and the two asynchronous strobe-to-first-register exceptions.
+- The initial targeted timing reports showed setup slack of +19.170 ns from write_sync1 to write_sync2 and +19.171 ns from read_sync1 to read_sync2.
+- The preliminary metastability report identified four chains, with shortest reported chain length one register and reported design MTBF of 1e+09 years. These are model/tool results, not a hardware reliability measurement; inspect individual chain identification, assumptions and the additional single-stage crossings. The intended read/write strobe chains remain two-stage in RTL.
+- Review bundled-data stability, reset assertion/deassertion, electrical conditions and timing coverage before wiring or testing. Internal timing closure alone is not complete interface sign-off.
 
 ## Report Inventory
 
-Each build directory contains the following 18 files:
+The current trial directory contains 21 files:
 
-### Build Metadata
+| Category | Files |
+|---|---|
+| Build provenance | `build_info.txt` |
+| Analysis & Synthesis | `wrapper.map.rpt`, `wrapper.map.summary` |
+| Fitter / I/O | `wrapper.fit.rpt`, `wrapper.fit.summary`, `wrapper.fit.smsg`, `wrapper.pin` |
+| Compilation flow / Assembler / EDA | `wrapper.flow.rpt`, `wrapper.asm.rpt`, `wrapper.eda.rpt` |
+| Timing Analyzer | `wrapper.sta.rpt`, `wrapper.sta.summary`, `timing_console.log` |
+| Extra timing / CDC | `impl_timing_paths.rpt`, `impl_check_timing.rpt`, `impl_metastability.rpt`, `impl_cdc_write.rpt`, `impl_cdc_read.rpt` |
+| Power Analyzer | `wrapper.pow.rpt`, `wrapper.pow.summary`, `power_console.log` |
 
-- `build_info.txt`
-
-### Synthesis Reports
-
-- `synth_utilization.rpt`
-- `synth_hierarchical_utilization.rpt`
-- `synth_timing_summary.rpt`
-- `synth_timing_paths.rpt`
-- `synth_control_sets.rpt`
-
-### Implementation Reports
-
-- `impl_utilization.rpt`
-- `impl_hierarchical_utilization.rpt`
-- `impl_timing_summary.rpt`
-- `impl_timing_paths.rpt`
-- `impl_control_sets.rpt`
-- `impl_clock_utilization.rpt`
-- `impl_io.rpt`
-- `impl_power.rpt`
-- `impl_drc.rpt`
-- `impl_methodology.rpt`
-- `impl_cdc.rpt`
-- `impl_check_timing.rpt`
+Keep the native Quartus reports unchanged. The extra reports aid comparison with the previous Vivado report set but are not exact equivalents of Vivado DRC, methodology or CDC reports.
 
 ## Reference Bitstreams
 
-Both reference bitstream files are present in the GitHub repository.
+| Direction | Build ID | File |
+|---|---|---|
+| Encryption (trial) | 20261216_160616 | [ascon_basic_encrypt.sof](../bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof) |
+| Decryption | — | Pending |
 
-| Direction | Build ID | File | Size |
-|---|---|---|---:|
-| Encryption | 20261124_163808 | `ascon_basic_encrypt.bit` | 2,192,115 bytes |
-| Decryption | 20261124_165115 | `ascon_basic_decrypt.bit` | 2,192,115 bytes |
-
-The bitstreams are stored separately in the [bitstreams directory](../bitstreams/README.md), alongside their corresponding build identifiers.
+See [bitstreams](../bitstreams/README.md). File size and hash should be recorded for the final reference. The current artifacts are local, not yet confirmed on GitHub.
 
 ## Verification Status
 
-| Verification Stage | Encryption | Decryption |
+| Verification stage | Encryption | Decryption |
 |---|---|---|
-| Synthesis | Completed | Completed |
-| Placement and routing | Completed | Completed |
-| Internal timing at 100 MHz | Passed | Passed |
-| DRC | Passed | Passed |
-| Implementation reports | Available | Available |
-| Bitstream file availability | Confirmed | Confirmed |
-| External interface timing review | Pending | Pending |
-| Physical FPGA programming | Pending | Pending |
-| Raspberry Pi functional testing | Pending | Pending |
+| Synthesis / fitting | Completed | Pending |
+| Internal timing at 50 MHz | Positive reported slack | Pending |
+| Report and programming file generation | Completed | Pending |
+| Clean committed-source reference build | Pending | Pending |
+| External interface timing, CDC and electrical review | Pending | Pending |
+| Physical FPGA programming (ASCON) | Pending | Pending |
+| Raspberry Pi KAT testing | Pending | Pending |
 | Physical power measurement | Pending | Pending |
 
-Both implementations provide a documented reference baseline for subsequent architectural and performance comparisons.
-
-Physical hardware verification remains pending. Successful synthesis, implementation, and bitstream availability do not independently establish hardware-level functional correctness.
-
-Preserve this baseline for later comparisons with Performance and Extended Decryption.
+Historical Xilinx results are maintained in the original Xilinx branches. New DE10-Lite hardware test logs should be stored under the matching operation in `reports/` and identify the exact programmed build. Do not mix them with the Basys3 results.
 
 ## Related Documentation
 
@@ -187,4 +152,4 @@ Preserve this baseline for later comparisons with Performance and Extended Decry
 
 ---
 
-**ASCON Basic — Reference Implementation Results**
+**ASCON Basic — MAX 10 Preliminary Implementation Results**

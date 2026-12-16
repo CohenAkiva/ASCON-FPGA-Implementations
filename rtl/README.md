@@ -195,7 +195,7 @@ The common modules must be compiled before the selected cryptographic core and i
 
 Both wrapper files declare an entity named `wrapper`.
 
-Encryption and decryption must therefore be compiled in separate simulation libraries or independent Vivado projects.
+Encryption and decryption must therefore be compiled in separate simulation libraries or independent FPGA projects.
 
 ## 10. Design Objectives
 
@@ -214,6 +214,6 @@ Its main objectives are:
 
 Functional simulations have been successfully completed using ModelSim 2020.1.
 
-Synthesis, implementation, timing analysis, resource utilization analysis, and physical hardware verification of the current Basic branch remain pending.
+The existing Basic RTL is reused on `altera-basic`. Quartus encryption synthesis, fitting and report generation have completed without changes to the shared RTL. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; the encryption QSF includes Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Altera decryption has not yet been compiled or tested on hardware.
 
 See the repository root README for the overall verification status.

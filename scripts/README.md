@@ -1,74 +1,107 @@
-# Vivado Build Automation — Basic
+# Quartus Build Automation — Basic (Altera MAX 10)
 
 ## Requirements
 
-- Vivado 2024.1 with Artix-7 device support.
-- Git for Windows or GitHub Desktop.
-- Repository checked out on the `basic` branch.
-- Two separate, empty RTL projects targeting `xc7a35tcpg236-1`.
+- Quartus Prime Lite 25.1std.0 Build 1129 with MAX 10 support.
+- Git available in the command-line environment.
+- Repository checked out on `altera-basic`.
+- Write access to the repository's reports and bitstreams directories and its sibling `Altera_Projects` directory.
 
-The reference builds use VHDL-2008, top entity `wrapper`, and the 100 MHz clock defined by the corresponding XDC. Keep Vivado projects outside the repository to avoid tracking generated project files.
+The encryption build targets `10M50DAF484C7G`, top entity `wrapper`, and a 50 MHz board clock. The script creates a separate fresh project; an existing Quartus GUI project is not required.
 
 ## Scripts and inputs
 
 | Script | Core | Wrapper | Constraints |
 |---|---|---|---|
-| `build_encrypt.tcl` | `rtl/encryption/ASCON_TOP_LEVEL.vhd` | `rtl/interfaces/wrapper_encrypt.vhd` | `constraints/basys3_encrypt.xdc` |
-| `build_decrypt.tcl` | `rtl/decryption/ASCON_DECRYPT_TOP_LEVEL.vhd` | `rtl/interfaces/wrapper_decrypt.vhd` | `constraints/basys3_decrypt.xdc` |
+| `build_encrypt.tcl` | `rtl/encryption/ASCON_TOP_LEVEL.vhd` | `rtl/interfaces/wrapper_encrypt.vhd` | `constraints/de10_lite_encrypt.qsf`, `constraints/de10_lite_encrypt.sdc` |
+| `build_decrypt.tcl` | Basic decryption core | Basic decryption wrapper | Legacy Vivado script; Altera adaptation pending |
 
-Both scripts load `rtl/common/ascon_pack.vhd`, `ASCON_ROUND.vhd` and `ASCON_PERMUTATION.vhd`. Do not compile both wrappers in one project because they share the same entity name.
+The encryption script loads the shared files `rtl/common/ascon_pack.vhd`, `ASCON_ROUND.vhd`, and `ASCON_PERMUTATION.vhd` before the core and wrapper. Both wrappers declare the same entity name, so encryption and decryption require separate projects. The QSF template does not contain absolute source paths or a project-specific SDC assignment; the build script supplies those assignments from its source snapshot.
 
 ## Running a build
 
-1. Switch to `basic` in GitHub Desktop. Prefer committing the intended source changes before building; otherwise inspect the recorded working-tree status.
-2. Create a fresh empty RTL project named `ASCON_Basic_Encryption` or `ASCON_Basic_Decryption`, with the part specified above. Select **Do not specify sources at this time**.
-3. Open the corresponding project in Vivado and run one of the following Tcl Console commands (adjust the repository path if necessary):
+In Windows Command Prompt:
 
-```tcl
-source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_encrypt.tcl"
+```cmd
+cd /d C:\FPGA_Projects\ASCON-FPGA-Implementations
+git branch --show-current
+git status --short
+quartus_sh --version
+git --version
+quartus_sh -t scripts/build_encrypt.tcl
 ```
 
-```tcl
-source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_decrypt.tcl"
+Prefer committing the intended build inputs before generating a reference build. The script checks the branch, source-file existence, target device and top entity. It records but does not reject a dirty working tree.
+
+### Quartus or Git not found
+
+If Quartus is installed in the project author's directory, add it to the current CMD session:
+
+```cmd
+set "PATH=C:\altera_lite\25.1std\quartus\bin64;%PATH%"
+quartus_sh --version
 ```
 
-The decryption script also checks the exact project name. The encryption script checks the branch, part and empty source sets, but does not enforce the project name.
+If GitHub Desktop is installed but Git is not found, locate its Git executable:
 
-### Git not found
-
-The decryption script automatically searches the standard GitHub Desktop installation directory if Git is not on PATH. The original encryption script requires Git on PATH. If necessary, execute this in the Vivado Tcl Console before running encryption:
-
-```tcl
-set candidates [glob -nocomplain -directory $::env(LOCALAPPDATA) GitHubDesktop/app-*/resources/app/git/cmd/git.exe]
-if {[llength $candidates] == 0} {error "GitHub Desktop Git not found"}
-set git_dir [file dirname [lindex [lsort -decreasing -dictionary $candidates] 0]]
-set ::env(PATH) "$git_dir;$::env(PATH)"
-exec git --version
+```cmd
+where /r "%LOCALAPPDATA%\GitHubDesktop" git.exe
 ```
 
-This modifies only the current Vivado process environment. Alternatively install Git for Windows and restart Vivado.
+For the author's installation, the matching directory was:
+
+```cmd
+set "PATH=%LOCALAPPDATA%\GitHubDesktop\app-4.0.0\resources\app\git\cmd;%PATH%"
+git --version
+```
+
+Adjust version and paths to the actual installation. These commands affect only the current CMD session.
 
 ## Automated flow
 
-The scripts validate the branch, part and input files; record the commit, working-tree status and tool version; copy exact RTL/XDC inputs to a local snapshot; run synthesis; export synthesis reports and checkpoint; run implementation through routing; export implementation reports and checkpoint; and write the bitstream.
+1. Validate the branch and required input files.
+2. Record the Git commit, working-tree status, Quartus version, device and target clock in `build_info.txt`.
+3. Create timestamped output directories and copy the exact RTL and constraint inputs into a local `sources/` snapshot.
+4. Create the Quartus project/revision `wrapper`, source the QSF template, add the VHDL and SDC, and export assignments.
+5. Execute full compilation (Analysis & Synthesis, Fitter, Assembler and Timing Analyzer).
+6. Execute Power Analyzer separately and save its console log.
+7. Run the generated `extra_timing.tcl` against the fitted design to report the ten worst setup paths, metastability, timing coverage, and the write/read synchronizer paths.
+8. Copy generated report, summary, suppressed-message, pin and error files and the SOF into the repository.
+9. Verify the expected files exist and record command success/failure.
+
+The standalone extra timing commands use the timing netlist's default corner; consult the native multicorner STA report for corner-specific sign-off. The script does not run functional simulation, program the board, generate a permanent flash image, make Git commits, push changes, or calculate file hashes.
 
 ## Output layout
 
 ```text
-reports/<direction>/<YYYYMMDD_HHMMSS>/
-bitstreams/<direction>/<YYYYMMDD_HHMMSS>/
-<Vivado project>/build_artifacts/<YYYYMMDD_HHMMSS>/
+ASCON-FPGA-Implementations/
+    reports/encryption/<YYYYMMDD_HHMMSS>/
+        build_info.txt
+        wrapper.map.rpt
+        wrapper.fit.rpt
+        wrapper.sta.rpt
+        ...
+    bitstreams/encryption/<YYYYMMDD_HHMMSS>/
+        ascon_basic_encrypt.sof
+
+Altera_Projects/automated_basic_encrypt/<YYYYMMDD_HHMMSS>/
+    wrapper.qpf
+    wrapper.qsf
+    extra_timing.tcl
     sources/
-    post_synth.dcp
-    post_route.dcp
+    output_files/
+    db/
+    incremental_db/
 ```
 
-`<direction>` is `encryption` or `decryption`. Keep reports and selected bitstreams in Git; retain checkpoints and project caches locally. The scripts do not automatically commit or push files.
+The reports, bitstream and local project directories share the same build ID (reports and bitstreams are within the ASCON repository; the Quartus working project is in its sibling directory). Retain selected reports and SOFs in Git and preserve local source snapshots and Quartus databases locally. No automatic Git commit is performed.
 
 ## Acceptance and troubleshooting
 
-Check `BUILD FINISHED`, the actual `.bit` file, and any `*.error.txt` files produced when optional report commands fail. Review post-route WNS/TNS, WHS/THS, pulse-width checks, DRC, methodology, CDC and constraint coverage. A generated bitstream alone is not timing or hardware sign-off.
+The first automated trial output was `20261216_160616`. Its metadata reports successful compilation, no failed power/extra-timing commands, and no missing compulsory reports.
 
-If a build stops after adding sources, do not blindly rerun it: the scripts intentionally reject nonempty projects. Preserve the failed logs and use a fresh empty project for a complete rerun, or resume the failed step deliberately. Never delete the reference reports to retry a build.
+Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 
-See [reference results](../reports/README.md) and [bitstream instructions](../bitstreams/README.md).
+If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite trial artifacts. An exact committed-source build must be generated and reviewed before the final reference release.
+
+See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).

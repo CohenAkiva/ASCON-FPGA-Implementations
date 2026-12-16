@@ -12,7 +12,7 @@ The software provides:
 - Negative authentication testing.
 - Hardware verification report generation.
 
-The software is designed for Raspberry Pi 5 connected to the Digilent Basys3 FPGA development board.
+The software was developed for Raspberry Pi 5 and the Basys3 Basic wrapper. The same logical interface is intended for the DE10-Lite port; no physical MAX 10 communication or software compatibility has yet been verified.
 
 The Basic implementation does not include dedicated FPGA clock-cycle counters.
 
@@ -31,17 +31,14 @@ software/
 ## 3. Hardware Requirements
 
 - Raspberry Pi 5.
-- Digilent Basys3 development board.
-- GPIO-to-PMOD connection wires.
-- Common ground connection.
-- Corresponding encryption or decryption FPGA bitstream.
-- Independent power supplies for both boards.
+- Terasic DE10-Lite development board.
+- Appropriate GPIO/JP1 interface and verified electrical compatibility.
+- Corresponding MAX 10 encryption SOF (decryption build pending).
+- Independent board power arrangements and a verified ground reference.
 
-The communication interface operates at 3.3 V logic levels.
+The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. The encryption QSF selects 3.3-V LVTTL for the interface. RESET is an external FPGA input in the current QSF (not the Basys3 center pushbutton); its external source and safe assertion/release procedure are pending.
 
-The FPGA uses its onboard 100 MHz clock. No external clock signal is required from the Raspberry Pi.
-
-The FPGA reset signal is controlled using the Basys3 center push button.
+**Do not connect or run hardware tests until physical pin numbering, voltage requirements (including AN 447), reset, and the GPIO direction/timing plan have been verified.**
 
 ## 4. Software Requirements
 
@@ -68,7 +65,7 @@ Raspberry Pi 5
       │
       │ GPIO
       ▼
-Basys3 PMOD Interface
+DE10-Lite JP1 interface (planned)
       │
       ▼
 ASCON Wrapper
@@ -90,60 +87,49 @@ The external communication interface consists of:
 | TO_WRITE | 1 bit | Raspberry Pi → FPGA |
 | TO_READ | 1 bit | Raspberry Pi → FPGA |
 
-Total communication signals: 24, excluding ground.
+Total protocol signals: 24, excluding ground and RESET. The current encryption design also has one external RESET input and the onboard CLK (26 FPGA user I/O pins in total).
 
-The encryption and decryption implementations use the same physical GPIO and PMOD pin assignments.
+The logical protocol is shared by both Basic wrappers. The Altera decryption pin constraints have not yet been created.
 
-## 6. GPIO and PMOD Pin Mapping
+## 6. GPIO Mapping — Pending Board Validation
 
-### PMOD JA — DATA_IN
+The following Raspberry Pi assignments are retained from the inherited Basic software documentation. They are a logical mapping for review, **not a validated DE10-Lite wiring diagram**. Verify against the actual Python scripts, board schematic, and the [QSF package pin assignments](../constraints/README.md) before wiring. Physical JP1 pin numbering is intentionally not certified here.
 
-| Signal | Basys3 PMOD | FPGA Pin | BCM GPIO | Raspberry Pi Physical Pin |
-|---|---|---|---:|---:|
-| DATA_IN[0] | JA1 | J1 | 5 | 29 |
-| DATA_IN[1] | JA2 | L2 | 6 | 31 |
-| DATA_IN[2] | JA3 | J2 | 13 | 33 |
-| DATA_IN[3] | JA4 | G2 | 19 | 35 |
-| DATA_IN[4] | JA7 | H1 | 26 | 37 |
-| DATA_IN[5] | JA8 | K2 | 12 | 32 |
-| DATA_IN[6] | JA9 | H2 | 16 | 36 |
-| DATA_IN[7] | JA10 | G3 | 20 | 38 |
+| Signal | BCM GPIO | Raspberry Pi physical pin |
+|---|---:|---:|
+| DATA_IN[0] | 5 | 29 |
+| DATA_IN[1] | 6 | 31 |
+| DATA_IN[2] | 13 | 33 |
+| DATA_IN[3] | 19 | 35 |
+| DATA_IN[4] | 26 | 37 |
+| DATA_IN[5] | 12 | 32 |
+| DATA_IN[6] | 16 | 36 |
+| DATA_IN[7] | 20 | 38 |
+| DATA_OUT[0] | 21 | 40 |
+| DATA_OUT[1] | 4 | 7 |
+| DATA_OUT[2] | 18 | 12 |
+| DATA_OUT[3] | 14 | 8 |
+| DATA_OUT[4] | 15 | 10 |
+| DATA_OUT[5] | 7 | 26 |
+| DATA_OUT[6] | 8 | 24 |
+| DATA_OUT[7] | 9 | 21 |
+| ADDRESS[0] | 17 | 11 |
+| ADDRESS[1] | 27 | 13 |
+| ADDRESS[2] | 22 | 15 |
+| ADDRESS[3] | 23 | 16 |
+| ADDRESS[4] | 24 | 18 |
+| ADDRESS[5] | 25 | 22 |
+| TO_READ | 11 | 23 |
+| TO_WRITE | 10 | 19 |
+| RESET | Pending | Pending |
 
-### PMOD JB — DATA_OUT
+### Electrical and Wiring Review
 
-| Signal | Basys3 PMOD | FPGA Pin | BCM GPIO | Raspberry Pi Physical Pin |
-|---|---|---|---:|---:|
-| DATA_OUT[0] | JB1 | A14 | 21 | 40 |
-| DATA_OUT[1] | JB2 | A16 | 4 | 7 |
-| DATA_OUT[2] | JB3 | B15 | 18 | 12 |
-| DATA_OUT[3] | JB4 | B16 | 14 | 8 |
-| DATA_OUT[4] | JB7 | A15 | 15 | 10 |
-| DATA_OUT[5] | JB8 | A17 | 7 | 26 |
-| DATA_OUT[6] | JB9 | C15 | 8 | 24 |
-| DATA_OUT[7] | JB10 | C16 | 9 | 21 |
-
-### PMOD JC — Address and Control
-
-| Signal | Basys3 PMOD | FPGA Pin | BCM GPIO | Raspberry Pi Physical Pin |
-|---|---|---|---:|---:|
-| TO_READ | JC1 | K17 | 11 | 23 |
-| TO_WRITE | JC2 | M18 | 10 | 19 |
-| ADDRESS[0] | JC3 | N17 | 17 | 11 |
-| ADDRESS[1] | JC4 | P18 | 27 | 13 |
-| ADDRESS[2] | JC7 | L17 | 22 | 15 |
-| ADDRESS[3] | JC8 | M19 | 23 | 16 |
-| ADDRESS[4] | JC9 | P17 | 24 | 18 |
-| ADDRESS[5] | JC10 | R18 | 25 | 22 |
-
-### Electrical and Wiring Precautions
-
-- Disconnect power before changing the wiring.
-- Connect a common ground between both boards.
-- Do not connect the 3.3 V power rails together.
-- Never apply 5 V to the GPIO or PMOD signals.
-- Verify connector orientation and pin numbering before applying power.
-- Ensure that SPI, UART, or other alternate GPIO functions do not conflict with the selected pins.
-- Program the FPGA with the correct bitstream before running the corresponding Python script.
+- Verify the DE10-Lite pinout, bank voltages, connector orientation and 3.3-V signaling requirements.
+- Resolve Quartus warning 169177 and review Altera AN 447 before connecting either board.
+- Determine a safe reset source and sequence; the inherited scripts do not establish one for the DE10-Lite.
+- Check pin-multiplexing conflicts with SPI/UART and ensure GPIO directions, settling times and strobe widths are appropriate for the target clock.
+- Keep power disconnected during wiring changes, never tie independent supply rails together or apply 5 V to GPIO, and verify the ground reference and electrical interface before power-up.
 
 ## 7. Register Address Map
 
@@ -245,7 +231,7 @@ It supports:
 - Repeated encryption transactions.
 - Individual or multiple KAT cases.
 
-Run all commands from the repository root.
+The following commands are retained for the future hardware verification sequence. Run them from the repository root **only after interface review, FPGA programming, reset validation and initial GPIO testing**. Expected results are targets, not completed DE10-Lite tests.
 
 ### Single KAT Vector
 
@@ -275,7 +261,7 @@ ALL 1089 KAT CASES PASSED
 
 **Script:** `decryption/test_ascon_decrypt_pi.py`
 
-This script performs an initial hardware verification using a predefined KAT vector.
+This inherited script performs an initial hardware verification using a predefined KAT vector. Its Altera use is pending the decryption build and interface verification.
 
 It checks:
 
@@ -297,7 +283,7 @@ python3 software/decryption/test_ascon_decrypt_pi.py
 python3 software/decryption/test_ascon_decrypt_pi.py --negative
 ```
 
-Reset the FPGA before starting each independent test.
+Once the DE10-Lite reset arrangement is validated, reset the FPGA before starting each independent test.
 
 ### GPIO Timing Adjustment
 
@@ -384,19 +370,15 @@ The test scripts and reports are intended for verification using public KAT data
 
 | Verification Activity | Status |
 |---|---|
-| Python syntax verification | Completed |
-| Static register-map compatibility review | Completed |
-| GPIO pin mapping review | Completed |
-| Encryption and decryption XDC comparison | Completed |
-| Raspberry Pi 5 software execution | Pending |
+| Basic Python scripts and register protocol | Inherited from Basys3 |
+| DE10-Lite GPIO and electrical compatibility review | Pending |
+| RESET source and release | Pending |
+| Raspberry Pi 5 software execution on MAX 10 | Pending |
 | Physical GPIO communication verification | Pending |
 | Encryption hardware KAT verification | Pending |
-| Decryption hardware KAT verification | Pending |
-| Negative authentication hardware verification | Pending |
+| Decryption hardware KAT and negative authentication tests | Pending |
 
-The Python scripts have been adapted to the Basic hardware architecture.
-
-Physical verification of the current Basic branch must be completed before the software is considered hardware-validated.
+The earlier Basys3 hardware results are preserved on the original project branches; they are not evidence of testing this Altera configuration. Store the new hardware test logs separately under the corresponding direction in `reports/` after running the tests.
 
 ## 14. Related Documentation
 
@@ -404,4 +386,3 @@ Physical verification of the current Basic branch must be completed before the s
 - [RTL Architecture](../rtl/README.md)
 - [Simulation and Functional Verification](../simulation/README.md)
 - [FPGA Constraints](../constraints/)
-

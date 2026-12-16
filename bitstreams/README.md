@@ -1,81 +1,57 @@
-# Basic FPGA Bitstreams
+# Basic FPGA Bitstreams — Altera MAX 10
 
 ## Target and Reference Builds
 
-These bitstreams target the Digilent Basys3 board, Artix-7 `xc7a35tcpg236-1`, using Vivado 2024.1 and a 100 MHz board clock. Encryption and authenticated decryption are separate FPGA configurations.
+This branch targets the Terasic DE10-Lite, MAX 10 `10M50DAF484C7G`, in Quartus Prime Lite 25.1std.0 Build 1129, with a 50 MHz clock. Encryption and decryption require separate FPGA configurations.
 
-| Direction | Reference Bitstream Path | Status |
+| Direction | Artifact path | Status |
 |---|---|---|
-| Encryption | `encryption/20261124_163808/ascon_basic_encrypt.bit` | Confirmed in repository; hardware test pending |
-| Decryption | `decryption/20261124_165115/ascon_basic_decrypt.bit` | Confirmed in repository; hardware test pending |
+| Encryption | `encryption/20261216_160616/ascon_basic_encrypt.sof` | Generated locally; trial build; hardware verification pending |
+| Decryption | — | Quartus build pending |
 
 ### Bitstream File Verification
 
-| Parameter | Encryption | Decryption |
-|---|---|---|
-| Build ID | 20261124_163808 | 20261124_165115 |
-| File size | 2,192,115 bytes | 2,192,115 bytes |
-| GitHub availability | Confirmed | Confirmed |
-| Physical programming test | Pending | Pending |
-| Hardware functional verification | Pending | Pending |
+| Parameter | Encryption |
+|---|---|
+| Build ID | 20261216_160616 |
+| Format | SRAM Object File (SOF) |
+| Recorded base source commit | `d49288115ff5f49844abe837b06cb3a687f7ba98` |
+| Local file availability | Confirmed by recorded build and directory listing |
+| Exact file size and SHA-256 | Not yet recorded here |
+| GitHub availability | Not yet verified |
+| Physical ASCON programming and verification | Pending |
 
-Both bitstream files have been verified to exist in the GitHub repository and are non-empty.
+The build used modified/untracked input files; the commit alone does not identify its exact inputs. See the corresponding [build reports](../reports/encryption/20261216_160616/) and local source snapshot described in `build_info.txt`.
 
-The corresponding reports are in [reports](../reports/README.md).
+## Programming the DE10-Lite (planned)
 
-Both builds record the following RTL source commit:
+After reviewing the image and constraints, use Quartus Programmer with the board's USB-Blaster JTAG interface to select the target MAX 10 device and matching encryption SOF. Confirm the programming result before any functional tests.
 
-`15328f4e1cbe695037201f577145071b68a59101`
+A JTAG-loaded SOF configures volatile logic; it does not program the persistent configuration flash. After power cycling, the board may load its previously stored configuration rather than this SOF. Persistent flash programming is a different workflow and is outside this milestone. Do not infer flash programming from successful SOF generation or JTAG loading.
 
-Use `build_info.txt` and local source snapshots to establish exact build provenance.
-
-## Programming the Basys3
-
-1. Verify that the selected bitstream matches the board, branch, and intended operation.
-2. Connect the Basys3 via its programming USB connection and power it on.
-3. In Vivado, open Hardware Manager, select Open Target > Auto Connect, then select the FPGA device and Program Device.
-4. Choose the corresponding `.bit` file and program the FPGA.
-5. Confirm programming success, reset the design using the center pushbutton, and run the matching Raspberry Pi test script.
-
-JTAG programming configures volatile FPGA memory; configuration is lost when power is removed. This workflow does not program configuration flash.
+The earlier XOR demonstration is not evidence of ASCON programming or verification.
 
 ## GPIO and Functional Verification
 
-Use the pin assignments documented in [constraints](../constraints/README.md) and [software](../software/README.md).
+The current pin assignments are documented in [constraints](../constraints/README.md); the inherited logical GPIO assignments and test scripts are in [software](../software/README.md).
 
-Power down before changing wiring, connect a common ground, use 3.3 V-compatible GPIO signals, and do not tie the two boards' power rails together.
+Do not connect the Raspberry Pi or execute its hardware test commands until the board-level electrical requirements, JP1 pinout, GPIO directions, reset source and safe timing sequence are validated. After the interface has been reviewed and initial communication verified, the encryption smoke test can be followed by the ten-case and full KAT tests described in the software documentation.
 
-Ensure Raspberry Pi peripheral functions do not conflict with the selected GPIO pins.
+No Altera decryption SOF exists yet. Do not use an encryption SOF to test decryption.
 
-Run from the repository root on the Raspberry Pi:
-
-```bash
-python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt --count 529
-
-python3 software/decryption/test_ascon_decrypt_pi.py
-
-python3 software/decryption/test_ascon_decrypt_pi.py --negative
-```
-
-Program the encryption bitstream for the first command and the decryption bitstream for the latter two.
-
-The Basic decryption wrapper supports ciphertext lengths of 0–16 bytes. Do not use it for longer ciphertext messages.
-
-After smoke tests, run the larger KAT suites described in the software README.
-
-Record actual results, including rejection of invalid tags and absence of readable unauthenticated plaintext.
+Store hardware results separately from build artifacts, recording the exact artifact and build ID used.
 
 ## Versioning and Release Policy
 
-Preserve each reference bitstream alongside its matching report directory and build identifier.
+Preserve each selected SOF alongside its matching timestamped report directory. Do not overwrite existing builds. Keep Quartus generated working databases outside Git, while retaining selected output reports, logs and SOF files.
 
-Do not overwrite a reference artifact when rebuilding.
-
-Verify that Git tracks the intended `.bit` and `.rpt` files. Check `.gitignore` if needed.
-
-Do not commit Vivado caches or temporary files.
-
-For additional artifact integrity verification, record a SHA-256 hash of each binary using PowerShell:
+The initial trial is not a clean-source reference release. After committing the reviewed source configuration, rerun the automated build and record the artifact's exact file size and SHA-256, e.g. in PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 "bitstreams
+Get-FileHash -Algorithm SHA256 "bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof"
+(Get-Item "bitstreams/encryption/20261216_160616/ascon_basic_encrypt.sof").Length
+```
+
+Substitute the intended build ID for a later build. The commands are instructions, not previously recorded results.
+
+See [build automation](../scripts/README.md) and [implementation reports](../reports/README.md).

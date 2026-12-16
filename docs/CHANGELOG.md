@@ -1,3 +1,43 @@
+## DE10-Lite Basic encryption port — 2026-12-16 (trial milestone)
+
+**Branch:** `altera-basic`
+
+**Platform:** Terasic DE10-Lite — Altera MAX 10, `10M50DAF484C7G`
+
+**Status:** Automated encryption trial build completed. No new release tag or hardware validation is claimed.
+
+### Added / Changed
+
+- Encryption-specific QSF and SDC for the 50 MHz board clock, package-pin assignments, I/O settings and initial strobe synchronization constraints.
+- Quartus Tcl build automation replacing the encryption Vivado script on this branch.
+- Timestamped encryption reports, power and timing console logs, and SOF artifact (`20261216_160616`).
+- Documentation for Quartus, TimeQuest, MAX 10 resources and planned Raspberry Pi interface.
+- Active Xilinx constraints and archived Xilinx binary/report files removed from the Altera working tree; the original Xilinx branches preserve the comparison history.
+
+### Preserved
+
+- Basic common RTL, encryption/decryption cores and wrappers.
+- Functional testbenches, KAT dataset and Python GPIO test scripts.
+- Historical Basys3 development records below.
+
+### Pending
+
+- Review trial reports and electrical warning 169177; verify physical GPIO mapping, bundled-data timing and reset.
+- Commit reviewed build inputs and regenerate a clean-source reference build.
+- Program and verify encryption on DE10-Lite, including the full supported KAT dataset.
+- Adapt decryption build and constraints and execute positive and negative hardware verification.
+- Record representative power activity and cross-platform performance comparisons.
+
+The trial metadata records base commit `d49288115ff5f49844abe837b06cb3a687f7ba98` with modified/untracked build inputs. A local snapshot preserves the actual input files. This is not an exact clean-commit reference build.
+
+See [current Altera reports](../reports/README.md) and [build instructions](../scripts/README.md).
+
+---
+
+# Historical Basys3 development records
+
+The following entries preserve the original project history. Their build and release status, relative links and verification statements describe those earlier branches at the time of writing, not the current Altera port.
+
 ## basys3-extended-decryption-v1.0 — 2026-12-01
 
 **Branch:** `extended-decryption`
@@ -149,7 +189,7 @@ Detailed documentation:
 - [Build Automation](../scripts/README.md)
 - [Implementation Reports](../reports/README.md)
 - [Bitstream Documentation](../bitstreams/README.md)
-- [Implementation Comparison](implementation_comparison.md)
+- `implementation_comparison.md` (historical Extended Decryption branch document)
 
 ---
 

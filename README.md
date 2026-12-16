@@ -1,4 +1,4 @@
-# ASCON FPGA Implementations — Basic
+# ASCON FPGA Implementations — Basic (Altera MAX 10)
 
 ## 1. Project Overview
 
@@ -6,7 +6,7 @@ This project presents a hardware implementation of the ASCON-AEAD128 authenticat
 
 The main objective is to design, implement, verify, and evaluate ASCON on different FPGA platforms, examining hardware resource utilization, timing performance, power consumption, and architectural trade-offs.
 
-The Basic branch provides the reference implementation for subsequent development and comparison.
+The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is a successful automated encryption trial build in Quartus; hardware verification and the Altera decryption build remain pending. The Xilinx reference branches remain the historical comparison baseline.
 
 ## 2. Project Objectives
 
@@ -29,7 +29,7 @@ The Basic version includes:
 - GPIO-based communication with Raspberry Pi 5.
 - Functional and negative testbenches.
 - Python hardware verification scripts.
-- Automated Vivado build and reporting scripts.
+- Automated Quartus encryption build and reporting script (decryption adaptation pending).
 
 This version does not include dedicated hardware performance counters.
 
@@ -43,16 +43,16 @@ Extended authenticated decryption is developed separately in the `extended-decry
 
 | Parameter | Configuration |
 |---|---|
-| FPGA board | Digilent Basys3 |
-| FPGA family | Xilinx Artix-7 |
-| FPGA device | xc7a35tcpg236-1 |
-| Hardware description language | VHDL-2008 |
-| Synthesis and implementation | Vivado 2024.1 |
+| FPGA board | Terasic DE10-Lite |
+| FPGA family | Altera MAX 10 |
+| FPGA device | 10M50DAF484C7G |
+| Hardware description language | VHDL (existing VHDL-2008 simulation flow) |
+| Synthesis and implementation | Quartus Prime Lite 25.1std.0 Build 1129 |
 | Simulation | ModelSim |
-| Target clock frequency | 100 MHz |
-| Clock period | 10 ns |
+| Target clock frequency | 50 MHz |
+| Clock period | 20 ns |
 | External controller | Raspberry Pi 5 |
-| Communication interface | GPIO through PMOD |
+| Communication interface | GPIO through JP1 (planned; wiring pending) |
 | Host programming language | Python 3 |
 
 ## 5. System Architecture
@@ -60,7 +60,7 @@ Extended authenticated decryption is developed separately in the `extended-decry
 ```text
 Raspberry Pi 5
       |
-      | GPIO / PMOD
+      | GPIO / JP1 (planned)
       |
 FPGA Wrapper
       |
@@ -108,23 +108,23 @@ ASCON-FPGA-Implementations/
 |
 |-- constraints/
 |   |-- README.md
-|   |-- basys3_encrypt.xdc
-|   +-- basys3_decrypt.xdc
+|   |-- de10_lite_encrypt.qsf
+|   +-- de10_lite_encrypt.sdc
 |
 |-- scripts/
 |   |-- README.md
 |   |-- build_encrypt.tcl
-|   +-- build_decrypt.tcl
+|   +-- build_decrypt.tcl (legacy Vivado; not for MAX 10)
 |
 |-- reports/
 |   |-- README.md
-|   |-- encryption/
-|   +-- decryption/
+|   +-- encryption/
+|       +-- 20261216_160616/
 |
 |-- bitstreams/
 |   |-- README.md
-|   |-- encryption/
-|   +-- decryption/
+|   +-- encryption/
+|       +-- 20261216_160616/
 |
 |-- verification/
 |   +-- KAT/
@@ -134,7 +134,7 @@ ASCON-FPGA-Implementations/
 
 ## 7. Functional Verification
 
-The Basic implementation has been verified using five simulation suites.
+The inherited Basic RTL passed five ModelSim simulation suites on November 24, 2026. These are historical functional results, not new Quartus or DE10-Lite test runs. The port retains the Basic RTL and testbenches.
 
 | Simulation | Status |
 |---|---|
@@ -163,102 +163,53 @@ See [Simulation Documentation](simulation/README.md) for testbench descriptions 
 
 ## 8. FPGA Implementation Results
 
-Both implementations were synthesized and routed using Vivado 2024.1 on the Basys3 target device.
-
-Reference build date: November 24, 2026.
+The initial encryption implementation was compiled in Quartus on December 15–16, 2026. The automated trial build is `20261216_160616`. It generated reports and a volatile programming file (SOF). Altera decryption results are not yet available.
 
 ### Resource Utilization
 
-The following values are taken from the post-implementation utilization reports.
+| Resource | Encryption — initial manual build | Decryption |
+|---|---:|---|
+| Logic elements (LEs) | 3,360 / 49,760 (6.75%) | Pending |
+| Registers | 2,425 | Pending |
+| User I/O pins | 26 | Pending |
+| Embedded memory bits | 0 | Pending |
+| Embedded multipliers, PLLs | 0 | Pending |
 
-| Resource | Encryption | Decryption |
-|---|---:|---:|
-| Slice LUTs | 1,899 | 2,069 |
-| LUT utilization | 9.13% | 9.95% |
-| Slice registers | 2,425 | 2,444 |
-| Register utilization | 5.83% | 5.88% |
-| Occupied slices | 667 | 684 |
-| SLICEL | 553 | 567 |
-| SLICEM | 114 | 117 |
-| Unique control sets | 67 | 82 |
-| DSP blocks | 0 | 0 |
-| BRAM tiles | 0 | 0 |
-| Bonded IOBs | 26 | 26 |
-
-The complete decryption implementation requires approximately 8.95% more LUTs and 0.78% more registers than the encryption implementation.
+The automated synthesis log reports 3,606 logic cells before fitting. Read the archived final Fitter report before adopting the manual post-fit counts as official automated results. A MAX 10 LE is not equivalent to an Artix-7 Slice LUT.
 
 ### Timing Performance
 
 | Metric | Encryption | Decryption |
-|---|---:|---:|
-| Target frequency | 100 MHz | 100 MHz |
-| WNS | 2.052 ns | 2.868 ns |
-| TNS | 0.000 ns | 0.000 ns |
-| WHS | 0.021 ns | 0.034 ns |
-| THS | 0.000 ns | 0.000 ns |
-| Setup failing endpoints | 0 | 0 |
-| Hold failing endpoints | 0 | 0 |
-| Estimated maximum frequency | 125.82 MHz | 140.21 MHz |
+|---|---:|---|
+| Constrained clock | 50 MHz (20 ns) | Pending |
+| Worst reported setup slack (slow 85°C) | +9.554 ns | Pending |
+| Reported setup TNS | 0.000 ns | Pending |
+| Worst reported hold slack (fast 0°C) | +0.147 ns | Pending |
+| Fmax (manual TimeQuest Fmax Summary, slow 85°C) | 95.73 MHz | Pending |
 
-Both implementations meet the specified internal timing constraints at 100 MHz.
-
-The maximum frequency values are approximate extrapolations from the post-route setup slack. They are not independently validated operating frequencies.
+The automated timing output confirms positive internal slack at the 50 MHz target across the reported models. Fmax is a timing-model estimate for applicable paths, not a measured or guaranteed operating frequency. External timing, CDC and electrical checks remain open.
 
 ### Estimated Power Consumption
 
-| Metric | Encryption | Decryption |
-|---|---:|---:|
-| Total on-chip power | 112 mW | 119 mW |
-| Static power | 72 mW | 72 mW |
-| Dynamic power | 40 mW | 48 mW |
-| Estimation confidence | Low | Low |
+The manual Power Analyzer run estimated 143.94 mW total thermal dissipation (90.15 mW core static, 26.88 mW core dynamic, 26.91 mW I/O), with low confidence because switching activity was insufficient. The automated power command completed, but its numerical results must be read from the corresponding archived summary.
 
-Power values are Vivado estimates rather than physical measurements. Representative switching activity and hardware measurements are required for more accurate evaluation.
+### Design Checks and Limitations
 
-### Design Rule and Methodology Checks
+Successful compilation does not establish electrical compatibility, complete CDC coverage, or hardware functional correctness. The asynchronous GPIO interface, reset, and I/O electrical requirements require review before connection.
 
-| Metric | Encryption | Decryption |
-|---|---:|---:|
-| DRC violations | 0 | 0 |
-| Methodology warnings | 25 | 25 |
-
-The methodology warnings concern missing external input and output delay constraints.
-
-The asynchronous Raspberry Pi interface requires additional timing and CDC review. Internal timing closure does not independently establish external communication reliability.
-
-For detailed resource analysis, critical paths, power estimates, and build provenance, see [Implementation Reports](reports/README.md).
+See [Implementation Reports](reports/README.md) for the build provenance, timing models, report inventory, and preliminary measurements.
 
 ## 9. Automated FPGA Build
 
-Two Tcl scripts are provided:
+Run the Quartus encryption build from the repository root, with Quartus and Git available on PATH:
 
-- `scripts/build_encrypt.tcl`
-- `scripts/build_decrypt.tcl`
-
-The automated build process includes:
-
-1. Git branch and FPGA device validation.
-2. RTL and constraint file loading.
-3. Build metadata recording.
-4. Synthesis.
-5. Placement and routing.
-6. Resource, timing, power, DRC, and CDC report generation.
-7. Local checkpoint generation.
-8. Bitstream generation.
-
-Create a separate empty Vivado RTL project for each implementation.
-
-From the Vivado Tcl Console, execute the corresponding script:
-
-```tcl
-source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_encrypt.tcl"
+```cmd
+quartus_sh -t scripts/build_encrypt.tcl
 ```
 
-```tcl
-source "C:/FPGA_Projects/ASCON-FPGA-Implementations/scripts/build_decrypt.tcl"
-```
+The script creates a fresh Quartus project outside the repository, records the branch and source commit, snapshots the actual RTL/QSF/SDC files, compiles the design, runs Power Analyzer and extra Timing Analyzer reports, and copies reports and the SOF into timestamped directories.
 
-Adjust the repository path when necessary.
+No pre-created Quartus GUI project is required. The existing `scripts/build_decrypt.tcl` is a legacy Vivado script and must not be used for this Altera branch until adapted.
 
 See [Build Automation Documentation](scripts/README.md) for complete instructions.
 
@@ -268,7 +219,7 @@ Python scripts are provided for GPIO communication, encryption verification, aut
 
 The software uses the `gpiozero` library with the LGPIO pin factory for Raspberry Pi 5 compatibility.
 
-Physical verification of the current Basic builds remains pending.
+Physical ASCON verification on the DE10-Lite remains pending. The earlier Basys3 hardware results do not constitute MAX 10 verification. Check the electrical interface, reset arrangement and physical connector mapping before connecting the boards.
 
 See:
 
@@ -281,36 +232,37 @@ See:
 | Branch | Purpose |
 |---|---|
 | `main` | General project documentation and overview |
-| `basic` | Reference encryption and authenticated decryption implementation |
+| `basic` | Xilinx Basys3 reference encryption and authenticated decryption implementation |
+| `altera-basic` | DE10-Lite port of the Basic implementation (in progress) |
 | `performance` | Implementation with hardware performance monitoring |
 | `extended-decryption` | Two-pass authenticated decryption for multi-block ciphertext |
 
-The Basic branch serves as the reference for evaluating the resource and timing overhead of subsequent implementations.
+The Basic architecture serves as the reference for evaluating the resource and timing overhead of subsequent implementations.
 
 ## 12. Current Verification Status
 
 | Development stage | Status |
 |---|---|
-| RTL implementation | Completed |
-| Functional simulation | Passed |
-| Negative authentication testing | Passed |
-| Python script preparation | Completed |
-| Encryption synthesis | Completed |
-| Encryption implementation | Completed |
-| Encryption bitstream generation | Confirmed |
-| Decryption synthesis | Completed |
-| Decryption implementation | Completed |
-| Decryption bitstream generation | Confirmed |
-| Internal timing at 100 MHz | Passed |
-| Implementation report analysis | Completed |
-| External interface timing and CDC review | Pending |
-| Raspberry Pi hardware verification | Pending |
+| Basic RTL and functional simulation | Inherited; five historical suites passed |
+| Negative authentication testing | Inherited simulation results |
+| Python test scripts | Inherited; DE10-Lite adaptation/validation pending |
+| Altera encryption analysis, synthesis and fitting | Completed |
+| Altera encryption SOF generation | Confirmed locally |
+| Internal constrained timing at 50 MHz | Passed for reported paths |
+| Automated report generation | Completed; review pending |
+| Clean committed-source reference build | Pending (trial used a modified working tree) |
+| External timing, CDC and electrical review | Pending |
+| Altera encryption programming and hardware KAT verification | Pending |
+| Altera decryption constraints, build and hardware verification | Pending |
 | Physical power measurements | Pending |
 
 ## 13. Future Development
 
 Planned development includes:
 
+- Review trial results, commit build inputs, and generate a traceable reference build.
+- Validate the DE10-Lite interface and execute encryption hardware KATs.
+- Port and verify Basic decryption.
 - Hardware-based latency and cycle-count measurement.
 - Throughput and efficiency analysis.
 - Extended authenticated decryption using a two-pass architecture.
@@ -329,7 +281,7 @@ Planned development includes:
 | [Simulation](simulation/README.md) | Functional verification and testbenches |
 | [Software](software/README.md) | Raspberry Pi communication and Python tests |
 | [Constraints](constraints/README.md) | FPGA pin mapping and timing constraints |
-| [Scripts](scripts/README.md) | Automated Vivado build process |
+| [Scripts](scripts/README.md) | Automated Quartus build process |
 | [Reports](reports/README.md) | Detailed implementation results |
 | [Bitstreams](bitstreams/README.md) | FPGA programming and verification instructions |
 
@@ -341,4 +293,4 @@ https://doi.org/10.6028/NIST.SP.800-232
 
 ---
 
-**Basic Reference Implementation — Final-Year Engineering Project**
+**Altera Basic Port — Final-Year Engineering Project**
