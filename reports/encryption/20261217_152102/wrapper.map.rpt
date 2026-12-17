@@ -1,0 +1,495 @@
+Analysis & Synthesis report for wrapper
+Thu Dec 17 15:21:25 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |wrapper|state
+  9. State Machine - |wrapper|ASCON_TOP_LEVEL:u_ascon|current_top_state
+ 10. State Machine - |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|state
+ 11. Registers Removed During Synthesis
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Post-Synthesis Netlist Statistics for Top Partition
+ 16. Elapsed Time Per Partition
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Dec 17 15:21:25 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; wrapper                                         ;
+; Top-level Entity Name              ; wrapper                                         ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 3,596                                           ;
+;     Total combinational functions  ; 2,708                                           ;
+;     Dedicated logic registers      ; 2,425                                           ;
+; Total registers                    ; 2425                                            ;
+; Total pins                         ; 26                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C7G     ;                    ;
+; Top-level entity name                                            ; wrapper            ; wrapper            ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                         ;
++--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path           ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                                                        ; Library ;
++--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
+; sources/rtl/common/ascon_pack.vhd          ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ascon_pack.vhd          ;         ;
+; sources/rtl/common/ASCON_ROUND.vhd         ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_ROUND.vhd         ;         ;
+; sources/rtl/common/ASCON_PERMUTATION.vhd   ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_PERMUTATION.vhd   ;         ;
+; sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd ;         ;
+; sources/rtl/interfaces/wrapper_encrypt.vhd ; yes             ; User VHDL File  ; C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd ;         ;
++--------------------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 3,596     ;
+;                                             ;           ;
+; Total combinational functions               ; 2708      ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 1123      ;
+;     -- 3 input functions                    ; 950       ;
+;     -- <=2 input functions                  ; 635       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 2708      ;
+;     -- arithmetic mode                      ; 0         ;
+;                                             ;           ;
+; Total registers                             ; 2425      ;
+;     -- Dedicated logic registers            ; 2425      ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 26        ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; CLK~input ;
+; Maximum fan-out                             ; 2425      ;
+; Total fan-out                               ; 18882     ;
+; Average fan-out                             ; 3.64      ;
++---------------------------------------------+-----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                               ;
++-------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------+-------------------+--------------+
+; Compilation Hierarchy Node          ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                 ; Entity Name       ; Library Name ;
++-------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------+-------------------+--------------+
+; |wrapper                            ; 2708 (719)          ; 2425 (734)                ; 0           ; 0          ; 0            ; 0       ; 0         ; 26   ; 0            ; 0          ; |wrapper                                                                            ; wrapper           ; work         ;
+;    |ASCON_TOP_LEVEL:u_ascon|        ; 1989 (1201)         ; 1691 (1043)               ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |wrapper|ASCON_TOP_LEVEL:u_ascon                                                    ; ASCON_TOP_LEVEL   ; work         ;
+;       |ASCON_PERMUTATION:PERM_INST| ; 788 (12)            ; 648 (648)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST                        ; ASCON_PERMUTATION ; work         ;
+;          |ASCON_ROUND:ROUND_INST|   ; 776 (776)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|ASCON_ROUND:ROUND_INST ; ASCON_ROUND       ; work         ;
++-------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------------------+-------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |wrapper|state                                                                                                                                        ;
++-----------------------+-----------------------+----------------------+-------------------+----------------------+---------------------+------------------+------------+
+; Name                  ; state.WAIT_BLOCK_HIGH ; state.WAIT_BLOCK_LOW ; state.START_BLOCK ; state.WAIT_INIT_HIGH ; state.WAIT_INIT_LOW ; state.START_INIT ; state.IDLE ;
++-----------------------+-----------------------+----------------------+-------------------+----------------------+---------------------+------------------+------------+
+; state.IDLE            ; 0                     ; 0                    ; 0                 ; 0                    ; 0                   ; 0                ; 0          ;
+; state.START_INIT      ; 0                     ; 0                    ; 0                 ; 0                    ; 0                   ; 1                ; 1          ;
+; state.WAIT_INIT_LOW   ; 0                     ; 0                    ; 0                 ; 0                    ; 1                   ; 0                ; 1          ;
+; state.WAIT_INIT_HIGH  ; 0                     ; 0                    ; 0                 ; 1                    ; 0                   ; 0                ; 1          ;
+; state.START_BLOCK     ; 0                     ; 0                    ; 1                 ; 0                    ; 0                   ; 0                ; 1          ;
+; state.WAIT_BLOCK_LOW  ; 0                     ; 1                    ; 0                 ; 0                    ; 0                   ; 0                ; 1          ;
+; state.WAIT_BLOCK_HIGH ; 1                     ; 0                    ; 0                 ; 0                    ; 0                   ; 0                ; 1          ;
++-----------------------+-----------------------+----------------------+-------------------+----------------------+---------------------+------------------+------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |wrapper|ASCON_TOP_LEVEL:u_ascon|current_top_state                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ;
++-------------------------------------------+--------------------------+-----------------------------------+------------------------------------+--------------------------------------+--------------------------------+---------------------------------+-------------------------------------+------------------------------------------+-------------------------------------------+--------------------------------+---------------------------------+----------------------------------+-----------------------------------+------------------------+
+; Name                                      ; current_top_state.FINISH ; current_top_state.WAIT_FINAL_PERM ; current_top_state.START_FINAL_PERM ; current_top_state.APPLY_PT_EMPTY_PAD ; current_top_state.WAIT_PT_PERM ; current_top_state.WAIT_PT_INPUT ; current_top_state.DOMAIN_SEPARATION ; current_top_state.WAIT_AD_EMPTY_PAD_PERM ; current_top_state.START_AD_EMPTY_PAD_PERM ; current_top_state.WAIT_AD_PERM ; current_top_state.WAIT_AD_INPUT ; current_top_state.WAIT_INIT_PERM ; current_top_state.START_INIT_PERM ; current_top_state.IDLE ;
++-------------------------------------------+--------------------------+-----------------------------------+------------------------------------+--------------------------------------+--------------------------------+---------------------------------+-------------------------------------+------------------------------------------+-------------------------------------------+--------------------------------+---------------------------------+----------------------------------+-----------------------------------+------------------------+
+; current_top_state.IDLE                    ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 0                      ;
+; current_top_state.START_INIT_PERM         ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 1                                 ; 1                      ;
+; current_top_state.WAIT_INIT_PERM          ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 1                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_AD_INPUT           ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 1                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_AD_PERM            ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 1                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.START_AD_EMPTY_PAD_PERM ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 1                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_AD_EMPTY_PAD_PERM  ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 1                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.DOMAIN_SEPARATION       ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 1                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_PT_INPUT           ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 1                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_PT_PERM            ; 0                        ; 0                                 ; 0                                  ; 0                                    ; 1                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.APPLY_PT_EMPTY_PAD      ; 0                        ; 0                                 ; 0                                  ; 1                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.START_FINAL_PERM        ; 0                        ; 0                                 ; 1                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.WAIT_FINAL_PERM         ; 0                        ; 1                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
+; current_top_state.FINISH                  ; 1                        ; 0                                 ; 0                                  ; 0                                    ; 0                              ; 0                               ; 0                                   ; 0                                        ; 0                                         ; 0                              ; 0                               ; 0                                ; 0                                 ; 1                      ;
++-------------------------------------------+--------------------------+-----------------------------------+------------------------------------+--------------------------------------+--------------------------------+---------------------------------+-------------------------------------+------------------------------------------+-------------------------------------------+--------------------------------+---------------------------------+----------------------------------+-----------------------------------+------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------+
+; State Machine - |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|state ;
++---------------------+--------------+---------------------+-------------------------+
+; Name                ; state.FINISH ; state.PROCESS_ROUND ; state.IDLE              ;
++---------------------+--------------+---------------------+-------------------------+
+; state.IDLE          ; 0            ; 0                   ; 0                       ;
+; state.PROCESS_ROUND ; 0            ; 1                   ; 1                       ;
+; state.FINISH        ; 1            ; 0                   ; 1                       ;
++---------------------+--------------+---------------------+-------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                          ;
++--------------------------------------------------+------------------------------------------+
+; Register name                                    ; Reason for Removal                       ;
++--------------------------------------------------+------------------------------------------+
+; ASCON_TOP_LEVEL:u_ascon|current_top_state.FINISH ; Merged with ASCON_TOP_LEVEL:u_ascon|DONE ;
+; Total Number of Removed Registers = 1            ;                                          ;
++--------------------------------------------------+------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2425  ;
+; Number of registers using Synchronous Clear  ; 57    ;
+; Number of registers using Synchronous Load   ; 655   ;
+; Number of registers using Asynchronous Clear ; 1691  ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2328  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; ASCON_TOP_LEVEL:u_ascon|READY          ; 33      ;
+; Total number of inverted registers = 1 ;         ;
++----------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |wrapper|block_bytes[4]                                                         ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |wrapper|block_is_ad                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[123]                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[113]                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[111]                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[96]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[90]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[82]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[76]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[67]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[57]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[49]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[42]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[34]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[30]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[16]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[10]                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_nonce[7]                                                           ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[124]                                                           ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[114]                                                           ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[107]                                                           ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[98]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[92]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[84]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[75]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[65]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[57]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[53]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[40]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[34]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[28]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[18]                                                            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[8]                                                             ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |wrapper|reg_key[0]                                                             ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |wrapper|is_last_latched                                                        ;
+; 3:1                ; 133 bits  ; 266 LEs       ; 133 LEs              ; 133 LEs                ; Yes        ; |wrapper|reg_data_out[54]                                                       ;
+; 3:1                ; 128 bits  ; 256 LEs       ; 128 LEs              ; 128 LEs                ; Yes        ; |wrapper|reg_tag[121]                                                           ;
+; 4:1                ; 320 bits  ; 640 LEs       ; 320 LEs              ; 320 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|current_state[223] ;
+; 5:1                ; 128 bits  ; 384 LEs       ; 128 LEs              ; 256 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|TAG[6]                                         ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|round_counter[3]   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[125]                                                       ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[117]                                                       ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[108]                                                       ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[98]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[94]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[81]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[73]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[68]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[58]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[53]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[47]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[36]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[28]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[18]                                                        ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[9]                                                         ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|reg_data_in[5]                                                         ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[7]                                    ;
+; 6:1                ; 64 bits   ; 256 LEs       ; 0 LEs                ; 256 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|perm_state_in[310]                             ;
+; 6:1                ; 127 bits  ; 508 LEs       ; 254 LEs              ; 254 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|perm_state_in[5]                               ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[126]                                  ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[115]                                  ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[111]                                  ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[96]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[88]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[81]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[73]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[69]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[58]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[49]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[45]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[35]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[31]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[17]                                   ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|DATA_OUT[9]                                    ;
+; 7:1                ; 128 bits  ; 512 LEs       ; 128 LEs              ; 384 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|perm_state_in[252]                             ;
+; 5:1                ; 64 bits   ; 192 LEs       ; 64 LEs               ; 128 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|state_reg[156]                                 ;
+; 7:1                ; 127 bits  ; 508 LEs       ; 254 LEs              ; 254 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|state_reg[233]                                 ;
+; 7:1                ; 63 bits   ; 252 LEs       ; 126 LEs              ; 126 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|state_reg[4]                                   ;
+; 7:1                ; 64 bits   ; 256 LEs       ; 128 LEs              ; 128 LEs                ; Yes        ; |wrapper|ASCON_TOP_LEVEL:u_ascon|state_reg[115]                                 ;
+; 35:1               ; 3 bits    ; 69 LEs        ; 66 LEs               ; 3 LEs                  ; Yes        ; |wrapper|reg_output_byte[7]                                                     ;
+; 37:1               ; 4 bits    ; 96 LEs        ; 92 LEs               ; 4 LEs                  ; Yes        ; |wrapper|reg_output_byte[0]                                                     ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |wrapper|state                                                                  ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |wrapper|state                                                                  ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |wrapper|state                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 26                          ;
+; cycloneiii_ff         ; 2425                        ;
+;     CLR               ; 28                          ;
+;     CLR SLD           ; 1                           ;
+;     ENA               ; 663                         ;
+;     ENA CLR           ; 1008                        ;
+;     ENA CLR SLD       ; 654                         ;
+;     ENA SCLR          ; 3                           ;
+;     SCLR              ; 54                          ;
+;     plain             ; 14                          ;
+; cycloneiii_lcell_comb ; 2708                        ;
+;     normal            ; 2708                        ;
+;         2 data inputs ; 635                         ;
+;         3 data inputs ; 950                         ;
+;         4 data inputs ; 1123                        ;
+;                       ;                             ;
+; Max LUT depth         ; 9.00                        ;
+; Average LUT depth     ; 2.17                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Thu Dec 17 15:21:05 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off wrapper -c wrapper
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 2 design units, including 0 entities, in source file sources/rtl/common/ascon_pack.vhd
+    Info (12022): Found design unit 1: ascon_pack File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ascon_pack.vhd Line: 5
+    Info (12022): Found design unit 2: ascon_pack-body File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ascon_pack.vhd Line: 26
+Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/common/ascon_round.vhd
+    Info (12022): Found design unit 1: ASCON_ROUND-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_ROUND.vhd Line: 13
+    Info (12023): Found entity 1: ASCON_ROUND File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_ROUND.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/common/ascon_permutation.vhd
+    Info (12022): Found design unit 1: ASCON_PERMUTATION-MY_ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 19
+    Info (12023): Found entity 1: ASCON_PERMUTATION File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/encryption/ascon_top_level.vhd
+    Info (12022): Found design unit 1: ASCON_TOP_LEVEL-Behavioral File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 28
+    Info (12023): Found entity 1: ASCON_TOP_LEVEL File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 6
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(27) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 27
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(28) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 28
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(29) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 29
+Warning (10335): Unrecognized synthesis attribute "ASYNC_REG" at sources/rtl/interfaces/wrapper_encrypt.vhd(30) File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 30
+Info (12021): Found 2 design units, including 1 entities, in source file sources/rtl/interfaces/wrapper_encrypt.vhd
+    Info (12022): Found design unit 1: wrapper-wrapper_ARC File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 18
+    Info (12023): Found entity 1: wrapper File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 5
+Info (12127): Elaborating entity "wrapper" for the top level hierarchy
+Info (12128): Elaborating entity "ASCON_TOP_LEVEL" for hierarchy "ASCON_TOP_LEVEL:u_ascon" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/interfaces/wrapper_encrypt.vhd Line: 60
+Info (12128): Elaborating entity "ASCON_PERMUTATION" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 83
+Info (12128): Elaborating entity "ASCON_ROUND" for hierarchy "ASCON_TOP_LEVEL:u_ascon|ASCON_PERMUTATION:PERM_INST|ASCON_ROUND:ROUND_INST" File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/common/ASCON_PERMUTATION.vhd Line: 37
+Info (13000): Registers with preset signals will power-up high File: C:/FPGA_Projects/Altera_Projects/automated_basic_encrypt/20261217_152102/sources/rtl/encryption/ASCON_TOP_LEVEL.vhd Line: 23
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 3641 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 18 input pins
+    Info (21059): Implemented 8 output pins
+    Info (21061): Implemented 3615 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4905 megabytes
+    Info: Processing ended: Thu Dec 17 15:21:25 2026
+    Info: Elapsed time: 00:00:20
+    Info: Total CPU time (on all processors): 00:00:35
+
+

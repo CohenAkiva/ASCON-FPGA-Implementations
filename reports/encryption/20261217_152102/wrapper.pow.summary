@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Thu Dec 17 15:22:15 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : wrapper
+Top-level Entity Name : wrapper
+Family : MAX 10
+Device : 10M50DAF484C7G
+Power Models : Final
+Total Thermal Power Dissipation : 151.52 mW
+Core Dynamic Thermal Power Dissipation : 27.28 mW
+Core Static Thermal Power Dissipation : 90.18 mW
+I/O Thermal Power Dissipation : 34.05 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
