@@ -1,0 +1,13 @@
+Branch: altera-basic
+Source commit: d3b7c7bad617e6a7768806800691c99e0514b0a6
+Quartus: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Device: 10M50DAF484C7G
+Target clock: 50 MHz
+Working tree changes at build start:
+
+Status: STARTED
+Local project and source snapshot: C:/FPGA_Projects/Altera_Projects/automated_basic_decrypt/20261217_152459
+Power command failed: 0
+Extra timing command failed: 0
+Missing reports: 
+Status: BUILD COMPLETE - review reports before sign-off

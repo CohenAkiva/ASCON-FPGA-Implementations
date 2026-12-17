@@ -1,3 +1,25 @@
+## DE10-Lite KEY0 reset adaptation and rebuilt references — 2026-12-17
+
+**Branch:** `altera-basic`
+
+**Status:** Both clean-source KEY0 reference builds complete; updated simulation regressions and physical verification pending.
+
+- Changed both wrapper ports to active-low `RESET_N` and added the internal inversion `RESET <= not RESET_N;`, preserving the original active-high reset logic.
+- Both QSF files assign RESET_N to onboard KEY0, package pin B8, using 3.3 V Schmitt Trigger. No additional reset synchronizer was implemented; the original reset release approach and its limitations are retained.
+- Adapted the three wrapper testbenches to invert their original reset stimulus, and the three Python scripts to identify the DE10-Lite/KEY0 (including 50 MHz in the decryption test and report). BCM pins, transaction protocol, SDC and TCL are unchanged.
+- Common ASCON package, round, permutation and AEAD core RTL remain unchanged.
+- Encryption reference: `20261217_152102`, source `8dda83dae8b0473432127f2627d28d6c9606a6ce`, 3,369 LEs, 2,425 registers, 109.33 MHz Fmax, 151.52 mW estimated thermal power.
+- Decryption reference: `20261217_152459`, source `d3b7c7bad617e6a7768806800691c99e0514b0a6`, 3,644 LEs, 2,444 registers, 79.88 MHz Fmax, 152.12 mW estimated thermal power.
+- Both compilations completed with zero errors; the internal reported timing at 50 MHz is positive. Power confidence is low. GPIO electrical warning 169177, incomplete interface timing constraints, reset release and CDC review remain open.
+- Both clean builds generated all required reports and SOFs; hashes are documented in [bitstreams](../bitstreams/README.md).
+- The December 16 reference artifacts are superseded by these KEY0 builds; preserve the prior references in Git history rather than duplicate them in the active artifact tree.
+
+See [reports](../reports/README.md), [constraints](../constraints/README.md), and [simulation](../simulation/README.md).
+
+---
+
+All entries below describe historical milestones, including the pre-KEY0 reference builds.
+
 ## DE10-Lite Basic decryption reference build — 2026-12-16
 
 **Branch:** `altera-basic`

@@ -12,7 +12,7 @@ The software provides:
 - Negative authentication testing.
 - Hardware verification report generation.
 
-The software was developed for Raspberry Pi 5 and the Basys3 Basic wrapper. The same logical interface is intended for the DE10-Lite port; no physical MAX 10 communication or software compatibility has yet been verified.
+The software was developed for Raspberry Pi 5 and the Basys3 Basic wrapper. The three scripts have been adapted to the DE10-Lite KEY0 manual reset instructions and board/clock identification in the user prompts and report. BCM assignments, GPIO direction, communication timing delays, and the register protocol remain unchanged. No physical MAX 10 communication or software compatibility has yet been verified.
 
 The Basic implementation does not include dedicated FPGA clock-cycle counters.
 
@@ -36,7 +36,7 @@ software/
 - Corresponding MAX 10 encryption or decryption SOF (both generated).
 - Independent board power arrangements and a verified ground reference.
 
-The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. The encryption QSF selects 3.3-V LVTTL for the interface. RESET is an external FPGA input in the current QSF (not the Basys3 center pushbutton); its external source and safe assertion/release procedure are pending.
+The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. Both QSF files select 3.3-V LVTTL for the GPIO interface. The onboard KEY0 pushbutton supplies the active-low RESET_N input, which the wrappers invert internally. No Raspberry Pi reset wire is required. The scripts instruct the user to press and release KEY0 before starting a test; functional reset operation and asynchronous release review remain pending.
 
 **Do not connect or run hardware tests until physical pin numbering, voltage requirements (including AN 447), reset, and the GPIO direction/timing plan have been verified.**
 
@@ -87,7 +87,7 @@ The external communication interface consists of:
 | TO_WRITE | 1 bit | Raspberry Pi → FPGA |
 | TO_READ | 1 bit | Raspberry Pi → FPGA |
 
-Total protocol signals: 24, excluding ground and RESET. The current encryption design also has one external RESET input and the onboard CLK (26 FPGA user I/O pins in total).
+Total protocol signals: 24, excluding ground. The two compiled designs additionally use the onboard KEY0 RESET_N and CLK inputs (26 FPGA user I/O pins in total).
 
 The logical protocol is shared by both Basic wrappers. The Altera encryption and decryption constraints use identical package-pin assignments; physical compatibility and wiring still require validation.
 
@@ -121,13 +121,13 @@ The following Raspberry Pi assignments are retained from the inherited Basic sof
 | ADDRESS[5] | 25 | 22 |
 | TO_READ | 11 | 23 |
 | TO_WRITE | 10 | 19 |
-| RESET | Pending | Pending |
+| RESET_N (KEY0, onboard) | Not connected | Not connected |
 
 ### Electrical and Wiring Review
 
 - Verify the DE10-Lite pinout, bank voltages, connector orientation and 3.3-V signaling requirements.
 - Resolve Quartus warning 169177 and review Altera AN 447 before connecting either board.
-- Determine a safe reset source and sequence; the inherited scripts do not establish one for the DE10-Lite.
+- Validate manual KEY0 reset and release before operating the interface; the reset signal is independent of the Raspberry Pi GPIO.
 - Check pin-multiplexing conflicts with SPI/UART and ensure GPIO directions, settling times and strobe widths are appropriate for the target clock.
 - Keep power disconnected during wiring changes, never tie independent supply rails together or apply 5 V to GPIO, and verify the ground reference and electrical interface before power-up.
 
@@ -261,7 +261,7 @@ ALL 1089 KAT CASES PASSED
 
 **Script:** `decryption/test_ascon_decrypt_pi.py`
 
-This inherited script performs an initial hardware verification using a predefined KAT vector. The decryption reference SOF has been generated. Its Altera use remains pending interface verification and correct programming of the decryption SOF.
+This adapted script performs an initial hardware verification using a predefined KAT vector. The decryption reference SOF has been generated. Its Altera use remains pending interface verification and correct programming of the decryption SOF.
 
 It checks:
 
@@ -283,7 +283,7 @@ python3 software/decryption/test_ascon_decrypt_pi.py
 python3 software/decryption/test_ascon_decrypt_pi.py --negative
 ```
 
-Once the DE10-Lite reset arrangement is validated, reset the FPGA before starting each independent test.
+Once the DE10-Lite reset arrangement is validated, press and release KEY0 before starting each independent test, as requested by the scripts. Do not start a test while KEY0 is held.
 
 ### GPIO Timing Adjustment
 
@@ -370,9 +370,9 @@ The test scripts and reports are intended for verification using public KAT data
 
 | Verification Activity | Status |
 |---|---|
-| Basic Python scripts and register protocol | Inherited from Basys3 |
+| Basic Python scripts and register protocol | DE10-Lite prompts/report adapted; register protocol and BCM map retained |
 | DE10-Lite GPIO and electrical compatibility review | Pending |
-| RESET source and release | Pending |
+| RESET source and release | KEY0/B8 assigned and compiled; physical operation and release review pending |
 | Raspberry Pi 5 software execution on MAX 10 | Pending |
 | Physical GPIO communication verification | Pending |
 | Encryption hardware KAT verification | Pending |

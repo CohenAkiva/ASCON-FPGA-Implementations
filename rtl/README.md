@@ -159,6 +159,18 @@ Plaintext is retained internally and released only after successful authenticati
 
 Multi-block associated data is supported.
 
+### DE10-Lite reset adaptation
+
+Both wrappers expose `RESET_N` (active-low) for KEY0 at package pin B8 and retain an internal active-high signal:
+
+```vhdl
+signal RESET : std_logic;
+-- In the architecture body:
+RESET <= not RESET_N;
+```
+
+The existing reset conditions and reset port mappings to the cryptographic cores remain unchanged. No changes were made to the round, permutation or AEAD core logic, and no extra reset synchronizer was added. This adaptation preserves the original reset logic and GPIO protocol, but changes the external reset polarity; the adapted wrapper testbenches invert the earlier reset stimulus. The Basys3 branch retains its original active-high reset input.
+
 ## 8. Core and Wrapper Capabilities
 
 | Feature | Encryption | Decryption |
@@ -212,8 +224,8 @@ Its main objectives are:
 
 ## 11. Verification Status
 
-Functional simulations have been successfully completed using ModelSim 2020.1.
+The historical Basic functional simulations were successfully completed using ModelSim 2020.1 before the KEY0 adaptation. The updated wrapper testbenches have not been rerun.
 
-The existing Basic RTL is reused on `altera-basic`. Quartus encryption and decryption synthesis, fitting and report generation have completed without changes to the shared RTL. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; both QSF files include Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Neither Altera implementation has been validated on hardware.
+The existing Basic cryptographic RTL is reused on `altera-basic`. Quartus encryption and decryption synthesis, fitting and report generation completed after the minimal wrapper reset polarity change; the shared RTL and AEAD algorithm are unchanged. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; both QSF files include Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Neither Altera implementation has been validated on hardware.
 
 See the repository root README for the overall verification status.

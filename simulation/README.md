@@ -10,7 +10,7 @@ The verification environment covers three main levels:
 - External wrapper verification.
 - Authentication and negative testing.
 
-All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1. These are inherited Basic RTL verification results from before the MAX 10 port; no new simulation run is claimed for the Altera branch.
+All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1. These are inherited Basic RTL verification results from before the MAX 10 port; no new simulation run is claimed for the Altera branch. The three wrapper-level testbenches were updated on December 17 for the new active-low RESET_N port, preserving their original stimulus with `reset_n <= not reset;`. The two core-level testbenches and ModelSim scripts are unchanged. The updated wrapper-level regressions remain to be rerun.
 
 ## 2. Directory Structure
 
@@ -243,7 +243,7 @@ Verification date: November 24, 2026.
 | Decryption wrapper integration | PASS — 8 tests |
 | Additional decryption wrapper tests | PASS — 6 tests |
 
-Historical Basic RTL functional simulation status: **5/5 simulation suites passed.** The same testbenches are retained for regression testing if the RTL changes.
+Historical Basic RTL functional simulation status: **5/5 simulation suites passed.** The three adapted wrapper testbenches retain the original test cases for regression testing; no post-adaptation simulation result is claimed.
 
 These results are based on the completed ModelSim runs reported by the project author.
 
@@ -265,3 +265,4 @@ Functional simulation does not replace:
 - Comprehensive security and side-channel analysis.
 
 The historical simulation results establish functional verification of the Basic RTL within the executed testbench scope, not physical verification of the MAX 10 implementation.
+

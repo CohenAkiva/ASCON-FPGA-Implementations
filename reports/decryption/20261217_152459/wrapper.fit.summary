@@ -1,0 +1,18 @@
+Fitter Status : Successful - Thu Dec 17 15:25:54 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : wrapper
+Top-level Entity Name : wrapper
+Family : MAX 10
+Device : 10M50DAF484C7G
+Timing Models : Final
+Total logic elements : 3,644 / 49,760 ( 7 % )
+    Total combinational functions : 2,978 / 49,760 ( 6 % )
+    Dedicated logic registers : 2,444 / 49,760 ( 5 % )
+Total registers : 2444
+Total pins : 26 / 360 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 0 / 1,677,312 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 2 ( 0 % )

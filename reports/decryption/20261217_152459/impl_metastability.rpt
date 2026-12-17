@@ -1,0 +1,174 @@
+----------------
+; MTBF Summary ;
+----------------
+Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 4
+Shortest Synchronizer Chain: 1 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
+Worst Case Available Settling Time: 15.252 ns
+
+Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+  - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 3.7
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Synchronizer Summary                                                                                            ;
++-------------+----------------------+-------------------------+------------------------+-------------------------+
+; Source Node ; Synchronization Node ; Worst-Case MTBF (Years) ; Typical MTBF (Years)   ; Included in Design MTBF ;
++-------------+----------------------+-------------------------+------------------------+-------------------------+
+; RESET_N     ; write_sync2          ; Greater than 1 Billion  ; Greater than 1 Billion ; Yes                     ;
+; RESET_N     ; read_sync2           ; Greater than 1 Billion  ; Greater than 1 Billion ; Yes                     ;
+; RESET_N     ; write_sync1          ; Greater than 1 Billion  ; Greater than 1 Billion ; Yes                     ;
+; TO_READ     ; read_sync1           ; Greater than 1 Billion  ; Greater than 1 Billion ; Yes                     ;
++-------------+----------------------+-------------------------+------------------------+-------------------------+
+
+Synchronizer Chain #1: Worst-Case MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; RESET_N                ;
+; Synchronization Node    ; write_sync2            ;
+; Worst-Case MTBF (years) ; Greater than 1 Billion ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Worst-Case MTBF (years)                                                   ; Greater than 1 Billion ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 1                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 15.252                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  RESET_N                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  write_sync2                                                              ;                        ;              ;                  ; 15.252       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #2: Worst-Case MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; RESET_N                ;
+; Synchronization Node    ; read_sync2             ;
+; Worst-Case MTBF (years) ; Greater than 1 Billion ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Worst-Case MTBF (years)                                                   ; Greater than 1 Billion ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 1                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 18.430                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  RESET_N                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  read_sync2                                                               ;                        ;              ;                  ; 18.430       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #3: Worst-Case MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; RESET_N                ;
+; Synchronization Node    ; write_sync1            ;
+; Worst-Case MTBF (years) ; Greater than 1 Billion ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Worst-Case MTBF (years)                                                   ; Greater than 1 Billion ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 1                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 18.486                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  RESET_N                                                                  ;                        ;              ;                  ;              ;
+;  TO_WRITE                                                                 ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  write_sync1                                                              ;                        ;              ;                  ; 18.486       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+
+Synchronizer Chain #4: Worst-Case MTBF is Greater than 1 Billion Years
+===============================================================================
++--------------------------------------------------+
+; Chain Summary                                    ;
++-------------------------+------------------------+
+; Property                ; Value                  ;
++-------------------------+------------------------+
+; Source Node             ; TO_READ                ;
+; Synchronization Node    ; read_sync1             ;
+; Worst-Case MTBF (years) ; Greater than 1 Billion ;
+; Typical MTBF (years)    ; Greater than 1 Billion ;
+; Included in Design MTBF ; Yes                    ;
++-------------------------+------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Statistics                                                                                                                                          ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Property                                                                  ; Value                  ; Clock Period ; Active Edge Rate ; Output Slack ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+; Method of Synchronizer Identification                                     ; User Specified         ;              ;                  ;              ;
+; Worst-Case MTBF (years)                                                   ; Greater than 1 Billion ;              ;                  ;              ;
+; Typical MTBF (years)                                                      ; Greater than 1 Billion ;              ;                  ;              ;
+; Number of Synchronization Registers in Chain                              ; 1                      ;              ;                  ;              ;
+; Available Settling Time (ns)                                              ; 19.173                 ;              ;                  ;              ;
+; Data Toggle Rate Used in MTBF Calculation (millions of transitions / sec) ; 6.25                   ;              ;                  ;              ;
+; Source Clock                                                              ;                        ;              ;                  ;              ;
+;  Unknown                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Clock                                                     ;                        ;              ;                  ;              ;
+;  CLK                                                                      ;                        ; 20.000       ; 50.0 MHz         ;              ;
+; Asynchronous Source                                                       ;                        ;              ;                  ;              ;
+;  TO_READ                                                                  ;                        ;              ;                  ;              ;
+;  RESET_N                                                                  ;                        ;              ;                  ;              ;
+; Synchronization Registers                                                 ;                        ;              ;                  ;              ;
+;  read_sync1                                                               ;                        ;              ;                  ; 19.173       ;
++---------------------------------------------------------------------------+------------------------+--------------+------------------+--------------+
+
+

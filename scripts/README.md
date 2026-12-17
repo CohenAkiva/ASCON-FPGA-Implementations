@@ -7,7 +7,7 @@
 - Repository checked out on `altera-basic`.
 - Write access to the repository's reports and bitstreams directories and its sibling `Altera_Projects` directory.
 
-Both builds target `10M50DAF484C7G`, top entity `wrapper`, and a 50 MHz board clock. Each script creates a separate fresh project; an existing Quartus GUI project is not required.
+Both builds target `10M50DAF484C7G`, top entity `wrapper`, a 50 MHz board clock, and onboard KEY0 reset via the active-low `RESET_N` input. Each script creates a separate fresh project; an existing Quartus GUI project is not required.
 
 ## Scripts and inputs
 
@@ -30,6 +30,8 @@ quartus_sh --version
 git --version
 quartus_sh -t scripts/build_encrypt.tcl
 
+REM Commit or archive the intended encryption outputs first if a clean-source
+REM decryption reference is required; verify git status --short is empty.
 REM For the independent decryption build:
 quartus_sh -t scripts/build_decrypt.tcl
 ```
@@ -109,10 +111,10 @@ The reports, bitstream and local project directories share the same build ID (re
 
 | Direction | Reference build | Source commit |
 |---|---|---|
-| Encryption | 20261216_164705 | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
-| Decryption | 20261216_180843 | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+| Encryption | 20261217_152102 | `8dda83dae8b0473432127f2627d28d6c9606a6ce` |
+| Decryption | 20261217_152459 | `d3b7c7bad617e6a7768806800691c99e0514b0a6` |
 
-Both metadata files confirm successful compilation, no failed power/extra-timing commands, no missing required reports, and a clean working tree at build start. Earlier trial builds are excluded from the active artifact directories.
+Both metadata files confirm successful compilation, no failed power/extra-timing commands, no missing required reports, and a clean working tree at build start. The December 16 references are superseded by the KEY0 builds and retained in Git history. Earlier trial builds remain excluded from the active artifact directories. The new decryption source commit follows the encryption artifact archive commit; no additional RTL change was intended between the two compilations.
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 

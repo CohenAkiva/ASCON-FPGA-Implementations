@@ -1,0 +1,96 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 1 setup paths (0 violated).  Worst case slack is 18.486 
+
+Tcl Command:
+    report_timing -setup -file output_files/impl_cdc_write.rpt -from [get_registers {write_sync1}] -to [get_registers {write_sync2}] -npaths 1
+
+Options:
+    -from [get_registers {write_sync1}] 
+    -to [get_registers {write_sync2}] 
+    -setup 
+    -npaths 1 
+    -file {output_files/impl_cdc_write.rpt} 
+
+Delay Model:
+    Slow 1200mV 85C Model
+
++----------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                         ;
++--------+-------------+-------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node   ; To Node     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------+-------------+--------------+-------------+--------------+------------+------------+
+; 18.486 ; write_sync1 ; write_sync2 ; CLK          ; CLK         ; 20.000       ; -0.071     ; 1.436      ;
++--------+-------------+-------------+--------------+-------------+--------------+------------+------------+
+
+Path #1: Setup slack is 18.486 
+===============================================================================
++----------------------------------+
+; Path Summary                     ;
++--------------------+-------------+
+; Property           ; Value       ;
++--------------------+-------------+
+; From Node          ; write_sync1 ;
+; To Node            ; write_sync2 ;
+; Launch Clock       ; CLK         ;
+; Latch Clock        ; CLK         ;
+; Data Arrival Time  ; 5.061       ;
+; Data Required Time ; 23.547      ;
+; Slack              ; 18.486      ;
++--------------------+-------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Property                  ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship        ; 20.000 ;       ;             ;            ;       ;       ;
+; Clock Skew                ; -0.071 ;       ;             ;            ;       ;       ;
+; Data Delay                ; 1.436  ;       ;             ;            ;       ;       ;
+; Number of Logic Levels    ;        ; 1     ;             ;            ;       ;       ;
+; Physical Delays           ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path             ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    Clock Network (Lumped) ;        ; 1     ; 3.625       ; 100        ; 3.625 ; 3.625 ;
+;   Data                    ;        ;       ;             ;            ;       ;       ;
+;    IC                     ;        ; 2     ; 0.974       ; 68         ; 0.000 ; 0.974 ;
+;    Cell                   ;        ; 3     ; 0.255       ; 18         ; 0.000 ; 0.166 ;
+;    uTco                   ;        ; 1     ; 0.207       ; 14         ; 0.207 ; 0.207 ;
+;  Required Path            ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    Clock Network (Lumped) ;        ; 1     ; 3.496       ; 100        ; 3.496 ; 3.496 ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                   ;
++---------+---------+----+------+--------+--------------------+-----------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location           ; Element               ;
++---------+---------+----+------+--------+--------------------+-----------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                    ; launch edge time      ;
+; 3.625   ; 3.625   ;    ;      ;        ;                    ; clock path            ;
+;   3.625 ;   3.625 ; R  ;      ;        ;                    ; clock network delay   ;
+; 5.061   ; 1.436   ;    ;      ;        ;                    ; data path             ;
+;   3.832 ;   0.207 ;    ; uTco ; 1      ; FF_X42_Y23_N1      ; write_sync1           ;
+;   3.832 ;   0.000 ; RR ; CELL ; 1      ; FF_X42_Y23_N1      ; write_sync1|q         ;
+;   4.806 ;   0.974 ; RR ; IC   ; 1      ; LCCOMB_X35_Y23_N24 ; write_sync2~0|datad   ;
+;   4.972 ;   0.166 ; RR ; CELL ; 1      ; LCCOMB_X35_Y23_N24 ; write_sync2~0|combout ;
+;   4.972 ;   0.000 ; RR ; IC   ; 1      ; FF_X35_Y23_N25     ; write_sync2|d         ;
+;   5.061 ;   0.089 ; RR ; CELL ; 1      ; FF_X35_Y23_N25     ; write_sync2           ;
++---------+---------+----+------+--------+--------------------+-----------------------+
+
++------------------------------------------------------------------------------------+
+; Data Required Path                                                                 ;
++----------+---------+----+------+--------+----------------+-------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location       ; Element                 ;
++----------+---------+----+------+--------+----------------+-------------------------+
+; 20.000   ; 20.000  ;    ;      ;        ;                ; latch edge time         ;
+; 23.554   ; 3.554   ;    ;      ;        ;                ; clock path              ;
+;   23.496 ;   3.496 ; R  ;      ;        ;                ; clock network delay     ;
+;   23.554 ;   0.058 ;    ;      ;        ;                ; clock pessimism removed ;
+; 23.534   ; -0.020  ;    ;      ;        ;                ; clock uncertainty       ;
+; 23.547   ; 0.013   ;    ; uTsu ; 1      ; FF_X35_Y23_N25 ; write_sync2             ;
++----------+---------+----+------+--------+----------------+-------------------------+
+
+

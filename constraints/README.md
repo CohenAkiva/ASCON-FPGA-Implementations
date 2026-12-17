@@ -35,7 +35,8 @@ Each build script sources the matching QSF template and adds its SDC and VHDL so
 | FPGA part | 10M50DAF484C7G |
 | Target clock frequency | 50 MHz |
 | Clock period | 20 ns |
-| I/O standard assigned | 3.3-V LVTTL |
+| GPIO and CLK I/O standard | 3.3-V LVTTL |
+| KEY0 reset I/O standard | 3.3 V SCHMITT TRIGGER |
 | DATA_OUT drive strength assigned | 8 mA |
 | External host | Raspberry Pi 5 |
 | External interface | GPIO / JP1 (planned) |
@@ -67,10 +68,13 @@ The design uses its FPGA clock domain. The Raspberry Pi does not supply a clock.
 ## 5. Reset Configuration
 
 ```tcl
-set_location_assignment PIN_AA8 -to RESET
+set_location_assignment PIN_B8 -to RESET_N
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 ```
 
-RESET is an active-high input in the inherited Basic wrapper. Unlike the original Basys3 configuration, the current QSF assigns an external pin rather than the Basys3 center pushbutton. The physical source, reset sequence and safe deassertion must be established before hardware verification. No Raspberry Pi reset GPIO has yet been assigned in this port.
+The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Both wrappers expose `RESET_N` and use `RESET <= not RESET_N;` internally. With KEY0 pressed, the internal RESET is asserted; with KEY0 released it is inactive. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. Both new Fitter/compilation logs confirm Schmitt Trigger at B8.
+
+Only the input polarity was adapted. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Physical reset operation and recovery/removal/CDC review are still pending; this is not reset sign-off.
 
 ## 6. External Interface
 
@@ -82,11 +86,11 @@ RESET is an active-high input in the inherited Basic wrapper. Unlike the origina
 | TO_READ | 1 | Raspberry Pi → FPGA |
 | TO_WRITE | 1 | Raspberry Pi → FPGA |
 
-The protocol uses 24 signals, excluding reset and ground. With the RESET and CLK inputs, the compiled wrapper has 26 user I/O signals.
+The protocol uses 24 signals, excluding reset and ground. With the onboard KEY0 RESET_N and CLK inputs, the compiled wrapper has 26 user I/O signals.
 
 ## 7. FPGA Pin Assignments
 
-The following package-pin assignments are transcribed from the encryption QSF and reused by the decryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the reset source require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
+The following package-pin assignments are transcribed from the encryption QSF and reused by the decryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the actual reset operation require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
 
 ### DATA_IN
 
@@ -131,12 +135,12 @@ The following package-pin assignments are transcribed from the encryption QSF an
 |---|---|---|
 | TO_WRITE | AA9 | 3.3-V LVTTL |
 | TO_READ | Y8 | 3.3-V LVTTL |
-| RESET | AA8 | 3.3-V LVTTL |
+| RESET_N (KEY0) | B8 | 3.3 V SCHMITT TRIGGER |
 | CLK | P11 | 3.3-V LVTTL |
 
 ## 8. Electrical Configuration
 
-Both QSF files specify 3.3-V LVTTL for all interface ports, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
+Both QSF files specify 3.3-V LVTTL for the GPIO interface and clock, 3.3 V Schmitt Trigger for KEY0, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
 
 Quartus reported warning 169177 concerning MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
 
@@ -196,7 +200,8 @@ Accept internal timing only if the relevant constrained paths meet setup, hold a
 | Internal 50 MHz timing | Positive slack on reported paths |
 | Fitter and SOF generation | Completed |
 | CDC and timing coverage review | Preliminary; final review pending |
-| JP1 physical mapping, electrical compatibility and reset | Pending |
+| Manual KEY0 reset pin/kind | Compiled successfully in both directions |
+| JP1 physical mapping, electrical compatibility and reset release/functional review | Pending |
 | Physical encryption and decryption verification | Pending |
 | Decryption QSF/SDC and implementation | Completed |
 

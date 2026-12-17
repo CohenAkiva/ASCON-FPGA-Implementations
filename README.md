@@ -6,7 +6,7 @@ This project presents a hardware implementation of the ASCON-AEAD128 authenticat
 
 The main objective is to design, implement, verify, and evaluate ASCON on different FPGA platforms, examining hardware resource utilization, timing performance, power consumption, and architectural trade-offs.
 
-The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is successful automated encryption and decryption reference builds in Quartus, each generated from a clean committed source tree. Physical hardware verification remains pending. The Xilinx reference branches remain the historical comparison baseline.
+The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is successful automated encryption and decryption reference builds in Quartus after adapting both wrapper reset inputs to the onboard KEY0 button, each generated from a clean committed source tree. Physical hardware verification remains pending. The Xilinx reference branches remain the historical comparison baseline.
 
 ## 2. Project Objectives
 
@@ -53,6 +53,7 @@ Extended authenticated decryption is developed separately in the `extended-decry
 | Clock period | 20 ns |
 | External controller | Raspberry Pi 5 |
 | Communication interface | GPIO through JP1 (planned; wiring pending) |
+| Manual reset | KEY0, active-low external `RESET_N`; active-high internal `RESET` |
 | Host programming language | Python 3 |
 
 ## 5. System Architecture
@@ -78,7 +79,7 @@ ASCON_ROUND
 
 The encryption and decryption implementations share the same round transformation, permutation engine, and common VHDL package.
 
-Each implementation uses a dedicated AEAD core and wrapper.
+Each implementation uses a dedicated AEAD core and wrapper. Both Altera wrappers expose an active-low `RESET_N` input on KEY0 (B8), internally inverted to preserve the original active-high reset. The cryptographic cores and register communication protocol are unchanged.
 
 Encryption and decryption must be built separately because both wrappers use the entity name `wrapper`.
 
@@ -121,16 +122,16 @@ ASCON-FPGA-Implementations/
 |-- reports/
 |   |-- README.md
 |   |-- encryption/
-|   |   +-- 20261216_164705/
+|   |   +-- 20261217_152102/
 |   +-- decryption/
-|       +-- 20261216_180843/
+|       +-- 20261217_152459/
 |
 |-- bitstreams/
 |   |-- README.md
 |   |-- encryption/
-|   |   +-- 20261216_164705/
+|   |   +-- 20261217_152102/
 |   +-- decryption/
-|       +-- 20261216_180843/
+|       +-- 20261217_152459/
 |
 |-- verification/
 |   +-- KAT/
@@ -140,7 +141,7 @@ ASCON-FPGA-Implementations/
 
 ## 7. Functional Verification
 
-The inherited Basic RTL passed five ModelSim simulation suites on November 24, 2026. These are historical functional results, not new Quartus or DE10-Lite test runs. The port retains the Basic RTL and testbenches.
+The inherited Basic RTL passed five ModelSim simulation suites on November 24, 2026. These are historical functional results, not new Quartus or DE10-Lite test runs. The port retains the Basic cryptographic core RTL. The three wrapper testbenches now drive `RESET_N` using the inverse of their original active-high reset stimulus. These adapted testbenches have not yet been rerun.
 
 | Simulation | Status |
 |---|---|
@@ -169,37 +170,37 @@ See [Simulation Documentation](simulation/README.md) for testbench descriptions 
 
 ## 8. FPGA Implementation Results
 
-Both Basic configurations were compiled on December 16, 2026, using Quartus Prime Lite 25.1std.0. The active reference builds are:
+Both Basic configurations were recompiled on December 17, 2026 after the KEY0 reset adaptation, using Quartus Prime Lite 25.1std.0. The active reference builds are:
 
 | Direction | Build ID | Source commit |
 |---|---|---|
-| Encryption | 20261216_164705 | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` |
-| Decryption | 20261216_180843 | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+| Encryption | 20261217_152102 | `8dda83dae8b0473432127f2627d28d6c9606a6ce` |
+| Decryption | 20261217_152459 | `d3b7c7bad617e6a7768806800691c99e0514b0a6` |
 
-The respective working trees were clean at build start. Earlier trial builds are not duplicated in the active artifact directories. The encryption and decryption builds use the same shared Basic RTL, the same 50 MHz constraint and the same external port/pin mapping.
+The respective working trees were clean at build start. The superseded December 16 pre-KEY0 reference builds are preserved in Git history, not duplicated in the active artifact directories. Encryption and decryption use the same common Basic RTL, 50 MHz constraint and external port/pin mapping; the decryption source commit follows the commit archiving the new encryption output.
 
 ### Resource Utilization
 
 | Resource | Encryption | Decryption |
 |---|---:|---:|
-| Logic elements (LEs) | 3,360 / 49,760 (6.75%) | 3,642 / 49,760 (7.32%) |
-| Combinational functions | 2,700 | 2,977 |
+| Logic elements (LEs) | 3,369 / 49,760 (6.77%) | 3,644 / 49,760 (7.32%) |
+| Combinational functions | 2,709 | 2,978 |
 | Registers | 2,425 | 2,444 |
 | User I/O pins | 26 | 26 |
 | Embedded memory bits | 0 | 0 |
 | Embedded multipliers / PLLs | 0 / 0 | 0 / 0 |
 
-The decryption wrapper and core together require 282 more fitted LEs (+8.39%) and 19 more registers (+0.78%). Do not equate MAX 10 LEs with Artix-7 Slice LUTs when comparing devices.
+The decryption wrapper and core together require 275 more fitted LEs (+8.16%) and 19 more registers (+0.78%). Do not equate MAX 10 LEs with Artix-7 Slice LUTs when comparing devices.
 
 ### Timing Performance
 
 | Metric | Encryption | Decryption |
 |---|---:|---:|
 | Constrained clock | 50 MHz (20 ns) | 50 MHz (20 ns) |
-| Worst reported setup slack | +9.554 ns | +7.220 ns |
-| Worst reported hold slack | +0.147 ns | +0.147 ns |
+| Worst reported setup slack | +10.853 ns | +7.481 ns |
+| Worst reported hold slack | +0.147 ns | +0.149 ns |
 | Reported setup TNS | 0.000 ns | 0.000 ns |
-| Native TimeQuest Fmax (slow 85°C) | 95.73 MHz | 78.25 MHz |
+| Native TimeQuest Fmax (slow 85°C) | 109.33 MHz | 79.88 MHz |
 
 Both builds meet the reported internal constrained timing at the 50 MHz target. Fmax is a model-based result for eligible clock paths, not a measured or guaranteed operating frequency. External timing, CDC and electrical review remain open.
 
@@ -207,17 +208,17 @@ Both builds meet the reported internal constrained timing at the 50 MHz target. 
 
 | Metric | Encryption | Decryption |
 |---|---:|---:|
-| Total thermal power | 143.94 mW | 145.95 mW |
-| Core static | 90.15 mW | 90.16 mW |
-| Core dynamic | 26.88 mW | 28.89 mW |
-| I/O | 26.91 mW | 26.91 mW |
+| Total thermal power | 151.52 mW | 152.12 mW |
+| Core static | 90.18 mW | 90.19 mW |
+| Core dynamic | 27.28 mW | 27.88 mW |
+| I/O | 34.05 mW | 34.05 mW |
 | Estimation confidence | Low | Low |
 
 These are Power Analyzer estimates, not measured board power. Insufficient user-provided switching activity limits confidence in both results.
 
 ### Design Checks and Limitations
 
-Compilation and report generation succeeded for both directions. Review unresolved I/O electrical requirements, bundled-data timing, CDC and reset behavior before connecting the hardware. No ASCON test on the DE10-Lite or Raspberry Pi interface is claimed to have passed yet.
+Compilation and report generation succeeded for both directions. Review unresolved I/O electrical requirements, bundled-data timing, CDC and reset behavior before connecting the hardware. Both fitted designs report `RESET_N` at B8 using the Schmitt Trigger standard. Only reset polarity was adapted; reset release remains asynchronous to CLK, and recovery/removal coverage and functional reset operation remain open. No ASCON test on the DE10-Lite or Raspberry Pi interface is claimed to have passed yet.
 
 See [Implementation Reports](reports/README.md) for provenance, full corner-specific timing, artifact hashes, and reproducibility notes.
 
@@ -238,7 +239,7 @@ See [Build Automation Documentation](scripts/README.md) for complete instruction
 
 ## 10. Raspberry Pi Hardware Verification
 
-Python scripts are provided for GPIO communication, encryption verification, authenticated decryption verification, and KAT-based hardware testing.
+Python scripts are provided for GPIO communication, encryption verification, authenticated decryption verification, and KAT-based hardware testing. All three scripts now prompt the user to press and release KEY0; the decryption clock message and report identify the DE10-Lite at 50 MHz. The Python GPIO assignments and transaction logic are unchanged.
 
 The software uses the `gpiozero` library with the LGPIO pin factory for Raspberry Pi 5 compatibility.
 
@@ -266,14 +267,15 @@ The Basic architecture serves as the reference for evaluating the resource and t
 
 | Development stage | Status |
 |---|---|
-| Basic RTL and functional simulation | Inherited; five historical suites passed |
+| Basic RTL and functional simulation | Five historical suites passed; adapted wrapper testbench regressions pending |
 | Negative authentication testing | Inherited simulation results |
-| Python test scripts | Inherited; DE10-Lite adaptation/validation pending |
+| KEY0 reset adaptation | Compiled in both directions; physical reset behavior and release validation pending |
+| Python test scripts | DE10-Lite prompts/report adapted; hardware validation pending |
 | Altera encryption and decryption analysis, synthesis and fitting | Completed |
 | Altera encryption and decryption SOF generation | Confirmed locally |
 | Internal constrained timing at 50 MHz | Passed for reported paths |
 | Automated report generation | Completed; review pending |
-| Clean committed-source reference builds | Completed — ENC `20261216_164705`, DEC `20261216_180843` |
+| Clean committed-source reference builds | Completed — ENC `20261217_152102`, DEC `20261217_152459` |
 | External timing, CDC and electrical review | Pending |
 | Altera encryption programming and hardware KAT verification | Pending |
 | Altera decryption programming and positive/negative hardware KAT verification | Pending |

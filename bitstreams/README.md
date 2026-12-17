@@ -2,19 +2,19 @@
 
 ## Target and Reference Builds
 
-The selected encryption and decryption SOFs target the Terasic DE10-Lite MAX 10 `10M50DAF484C7G`, with Quartus Prime Lite 25.1std.0 Build 1129 and a 50 MHz board clock. They are separate FPGA configurations.
+The selected encryption and decryption SOFs target the Terasic DE10-Lite MAX 10 `10M50DAF484C7G`, with Quartus Prime Lite 25.1std.0 Build 1129 and a 50 MHz board clock. They are separate FPGA configurations with the onboard KEY0 active-low reset input.
 
 | Direction | Reference bitstream path | Status |
 |---|---|---|
-| Encryption | [ascon_basic_encrypt.sof](encryption/20261216_164705/ascon_basic_encrypt.sof) | Clean-source reference; hardware validation pending |
-| Decryption | [ascon_basic_decrypt.sof](decryption/20261216_180843/ascon_basic_decrypt.sof) | Clean-source reference; hardware validation pending |
+| Encryption | [ascon_basic_encrypt.sof](encryption/20261217_152102/ascon_basic_encrypt.sof) | Clean-source reference; hardware validation pending |
+| Decryption | [ascon_basic_decrypt.sof](decryption/20261217_152459/ascon_basic_decrypt.sof) | Clean-source reference; hardware validation pending |
 
 ### Bitstream File Verification
 
 | Parameter | Encryption | Decryption |
 |---|---|---|
-| Build ID | 20261216_164705 | 20261216_180843 |
-| Source commit | `3626e78e135cc16ce6e56c972ebd2f03eec4bffb` | `5eeefbefdbbd06517bcfeaffe1309488439f8cfb` |
+| Build ID | 20261217_152102 | 20261217_152459 |
+| Source commit | `8dda83dae8b0473432127f2627d28d6c9606a6ce` | `d3b7c7bad617e6a7768806800691c99e0514b0a6` |
 | Source working tree at build start | Clean | Clean |
 | File format | SOF | SOF |
 | Physical programming test | Pending | Pending |
@@ -25,20 +25,20 @@ Both full-file SHA-256 hashes were obtained locally using CertUtil:
 **Encryption**
 
 ```text
-85df17a0a382301c49ae0053b4854cbbdad2e1b1d3bbd6bc65bb39934257dda7
+956178e2315c73aadc8606dca9301b44ba6d0b2330d2960876f9834494d0f8d8
 ```
 
 **Decryption**
 
 ```text
-a915838de10f708ca2f83d731e0038d30f12893aa8c2b984dc31b7243bbe03f5
+d0e33b111ed8f39635c6b02a18013f7f53cc443f728168cda766a1074cb11397
 ```
 
-Build metadata, source snapshot locations and reports are linked in [reports](../reports/README.md). The earlier trial builds are excluded from the active artifact tree. Their full SOF hashes differ from their respective references; internal payload equality has not been verified.
+Build metadata, source snapshot locations and reports are linked in [reports](../reports/README.md). The December 16 pre-KEY0 builds and earlier trial builds are superseded and excluded from the active artifact tree. The prior reference SOFs are retained in Git history. Do not use a pre-KEY0 SOF with the updated manual reset procedure.
 
 ## Programming the DE10-Lite (planned)
 
-After performing the electrical and interface reviews, use Quartus Programmer with the board's USB-Blaster JTAG interface. Select the matching MAX 10 device and the SOF for the direction under test. Confirm programming success and reset/communication behavior before executing the corresponding hardware test suite.
+After performing the electrical and interface reviews, use Quartus Programmer with the board's USB-Blaster JTAG interface. Select the matching MAX 10 device and the SOF for the direction under test. Confirm programming success and validate reset/communication behavior before executing the corresponding hardware test suite. The reference designs use KEY0 (press and release); no Raspberry Pi reset wire is required.
 
 A JTAG-loaded SOF configures volatile logic; it does not program the persistent configuration flash. After power cycling, the board may load its previously stored configuration rather than this SOF. Permanent flash programming is a separate workflow. The earlier XOR demonstration does not establish ASCON programming or verification.
 
@@ -50,13 +50,13 @@ Program the encryption SOF for encryption tests and the decryption SOF for decry
 
 ## Versioning and Release Policy
 
-Keep a single active clean-source reference SOF and matching report directory per direction. Preserve superseded trial artifacts in Git history or a local archive. Record exact hashes of the programmed images together with hardware verification results.
+Keep a single active clean-source reference SOF and matching report directory per direction. Preserve superseded reference and trial artifacts in Git history or a local archive. Record exact hashes of the programmed images together with hardware verification results.
 
 To verify hashes in Windows Command Prompt:
 
 ```cmd
-certutil -hashfile bitstreams/encryption/20261216_164705/ascon_basic_encrypt.sof SHA256
-certutil -hashfile bitstreams/decryption/20261216_180843/ascon_basic_decrypt.sof SHA256
+certutil -hashfile bitstreams/encryption/20261217_152102/ascon_basic_encrypt.sof SHA256
+certutil -hashfile bitstreams/decryption/20261217_152459/ascon_basic_decrypt.sof SHA256
 ```
 
 If RTL, pin assignments or timing constraints change, regenerate the relevant reference image and reports and repeat validation on that image. The current reference milestone is a completed FPGA build, not a hardware-validated release.
