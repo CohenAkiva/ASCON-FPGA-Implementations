@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardware KAT report for the decryption-only Basys3 wrapper.
+"""Hardware KAT report for the decryption-only DE10-Lite wrapper.
 Requires test_ascon_decrypt_pi.py (with active_state=True fix) in same directory.
 Supports KAT records with PT length <= 16 bytes; AD can span blocks.
 """
@@ -118,10 +118,10 @@ def main():
     if not selected:
         parser.error('No eligible KAT records')
     print(f'Selected {len(selected)} KAT cases; only PT <=16 bytes is supported by this wrapper.')
-    print('Check common GND and FPGA bitstream. Press Basys3 RESET, then Enter.')
+    print('Check common GND and FPGA bitstream. Press and release DE10-Lite KEY0, then Enter.')
     input()
     log = [f'ASCON DECRYPTION HARDWARE KAT REPORT | {datetime.datetime.now().isoformat(timespec="seconds")}',
-           'Tested via Raspberry Pi GPIO and Basys3 wrapper_decrypt.',
+           'Tested via Raspberry Pi GPIO and DE10-Lite MAX 10 wrapper_decrypt (50 MHz).',
            'Scope: <=16 bytes ciphertext per transaction; longer AD supported.',
            'Basic implementation: no hardware cycle counters.', '']
     passed = failed = 0

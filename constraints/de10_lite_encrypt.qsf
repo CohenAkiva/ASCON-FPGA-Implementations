@@ -101,17 +101,19 @@ set_location_assignment PIN_W11 -to ADDRESS[3]
 set_location_assignment PIN_AB10 -to ADDRESS[4]
 set_location_assignment PIN_AA10 -to ADDRESS[5]
 
-# Control signals - JP1 pins 25-27
+# Control signals - JP1 pins 25-26
 set_location_assignment PIN_AA9 -to TO_WRITE
 set_location_assignment PIN_Y8 -to TO_READ
-set_location_assignment PIN_AA8 -to RESET
+
+# KEY0 - Active-low reset
+set_location_assignment PIN_B8 -to RESET_N
 
 # ==================================================
 # I/O Standards
 # ==================================================
 
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLK
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RESET
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to TO_WRITE
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to TO_READ
 
