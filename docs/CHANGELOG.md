@@ -4,7 +4,7 @@
 
 **Status:** Both Basic KEY0 reference configurations passed full hardware KAT regressions on DE10-Lite with Raspberry Pi 5 at 50 MHz.
 
-- Operator confirmed final encryption SOF `20261217_152102` and decryption SOF `20261217_152459` were used.
+- Operator confirmed final encryption SOF `20261217_152102` and decryption SOF `20261217_152459` were used. Subsequent local SHA-256 checks matched both archived references; decryption Programmer screenshot showed 100% Successful and matching Checksum/Usercode `0050A265`. No historical encryption screenshot was available.
 - Encryption: 1,089/1,089 full regression, 11 additional smoke executions.
 - Decryption: 561 valid-TAG and 561 corrupted-TAG full-regression executions, 22 additional smoke executions.
 - Total: 2,211 full-regression executions (2,244 including repeated smoke tests), zero failures in all seven original reports.

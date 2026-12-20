@@ -17,7 +17,8 @@ The selected encryption and decryption SOFs target the Terasic DE10-Lite MAX 10 
 | Source commit | `8dda83dae8b0473432127f2627d28d6c9606a6ce` | `d3b7c7bad617e6a7768806800691c99e0514b0a6` |
 | Source working tree at build start | Clean | Clean |
 | File format | SOF | SOF |
-| Physical programming test | Completed (operator-confirmed) | Completed (operator-confirmed) |
+| Assembler Checksum / JTAG Usercode | `0x004C290B` | `0x0050A265` |
+| Physical programming test | Completed (operator-confirmed; no historical screenshot) | Completed (operator-confirmed; screenshot shows matching Checksum/Usercode and 100% Successful) |
 | Hardware functional verification | 1,089/1,089 full regression | 1,122/1,122 full regression |
 
 Both full-file SHA-256 hashes were obtained locally using CertUtil:
@@ -36,7 +37,7 @@ d0e33b111ed8f39635c6b02a18013f7f53cc443f728168cda766a1074cb11397
 
 Build metadata, source snapshot locations and reports are linked in [reports](../reports/README.md). The December 16 pre-KEY0 builds and earlier trial builds are superseded and excluded from the active artifact tree. The prior reference SOFs are retained in Git history. Do not use a pre-KEY0 SOF with the updated manual reset procedure.
 
-The operator confirmed using both of these December 17 SOFs for the completed hardware tests. See [hardware results and provenance](../reports/README.md#hardware-verification). The archived SHA-256 values identify the reference files; the run logs do not independently capture the image hash.
+The operator confirmed using both of these December 17 SOFs for the completed hardware tests. See [hardware results and provenance](../reports/README.md#hardware-verification). The archived SHA-256 values identify the reference files; the run logs do not independently capture the image hash. Both local file SHA-256 values were rechecked and matched, and the supplied decryption Programmer screenshot corroborates the selected final decryption build. See the hardware provenance section for limitations.
 
 ## Programming the DE10-Lite
 
