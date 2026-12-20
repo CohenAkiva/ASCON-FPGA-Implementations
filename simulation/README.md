@@ -10,7 +10,7 @@ The verification environment covers three main levels:
 - External wrapper verification.
 - Authentication and negative testing.
 
-All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1. These are inherited Basic RTL verification results from before the MAX 10 port; no new simulation run is claimed for the Altera branch. The three wrapper-level testbenches were updated on December 17 for the new active-low RESET_N port, preserving their original stimulus with `reset_n <= not reset;`. The two core-level testbenches and ModelSim scripts are unchanged. The updated wrapper-level regressions remain to be rerun.
+All five simulation suites were successfully executed on November 24, 2026, using ModelSim Intel FPGA Edition 2020.1. These are inherited Basic RTL verification results from before the MAX 10 port; no new simulation run is claimed for the Altera branch. The three wrapper-level testbenches were updated on December 17 for the new active-low RESET_N port, preserving their original stimulus with `reset_n <= not reset;`. The two core-level testbenches and ModelSim scripts are unchanged. The updated wrapper-level regressions remain to be rerun. Both final MAX 10 configurations subsequently passed the independent physical GPIO hardware KAT regressions; those results are documented in [hardware verification](../reports/README.md#hardware-verification) and are not claimed as new ModelSim results.
 
 ## 2. Directory Structure
 

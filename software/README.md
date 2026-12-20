@@ -12,7 +12,7 @@ The software provides:
 - Negative authentication testing.
 - Hardware verification report generation.
 
-The software was developed for Raspberry Pi 5 and the Basys3 Basic wrapper. The three scripts have been adapted to the DE10-Lite KEY0 manual reset instructions and board/clock identification in the user prompts and report. BCM assignments, GPIO direction, communication timing delays, and the register protocol remain unchanged. No physical MAX 10 communication or software compatibility has yet been verified.
+The software was developed for Raspberry Pi 5 and the Basys3 Basic wrapper. The three scripts have been adapted to the DE10-Lite KEY0 manual reset instructions and board/clock identification in the user prompts and report. BCM assignments, GPIO direction, communication timing delays, and the register protocol remain unchanged. Physical MAX 10 communication and the three Python utilities were exercised successfully in the archived DE10-Lite hardware regressions.
 
 The Basic implementation does not include dedicated FPGA clock-cycle counters.
 
@@ -36,7 +36,7 @@ software/
 - Corresponding MAX 10 encryption or decryption SOF (both generated).
 - Independent board power arrangements and a verified ground reference.
 
-The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. Both QSF files select 3.3-V LVTTL for the GPIO interface. The onboard KEY0 pushbutton supplies the active-low RESET_N input, which the wrappers invert internally. No Raspberry Pi reset wire is required. The scripts instruct the user to press and release KEY0 before starting a test; functional reset operation and asynchronous release review remain pending.
+The FPGA uses its onboard 50 MHz clock; no clock is supplied by the Raspberry Pi. Both QSF files select 3.3-V LVTTL for the GPIO interface. The onboard KEY0 pushbutton supplies the active-low RESET_N input, which the wrappers invert internally. No Raspberry Pi reset wire is required. The scripts instruct the user to press and release KEY0 before starting a test; manual functional reset operation was exercised successfully; asynchronous release analysis remains pending.
 
 **Do not connect or run hardware tests until physical pin numbering, voltage requirements (including AN 447), reset, and the GPIO direction/timing plan have been verified.**
 
@@ -65,7 +65,7 @@ Raspberry Pi 5
       │
       │ GPIO
       ▼
-DE10-Lite JP1 interface (planned)
+DE10-Lite JP1 interface (functionally tested)
       │
       ▼
 ASCON Wrapper
@@ -91,9 +91,9 @@ Total protocol signals: 24, excluding ground. The two compiled designs additiona
 
 The logical protocol is shared by both Basic wrappers. The Altera encryption and decryption constraints use identical package-pin assignments; physical compatibility and wiring still require validation.
 
-## 6. GPIO Mapping — Pending Board Validation
+## 6. GPIO Mapping — Tested Logical Interface
 
-The following Raspberry Pi assignments are retained from the inherited Basic software documentation. They are a logical mapping for review, **not a validated DE10-Lite wiring diagram**. Verify against the actual Python scripts, board schematic, and the [QSF package pin assignments](../constraints/README.md) before wiring. Physical JP1 pin numbering is intentionally not certified here.
+The following Raspberry Pi assignments are retained from the inherited Basic software documentation. This retained logical mapping was used successfully in the reported hardware tests; it is **not a certified physical wiring diagram or electrical sign-off**. Verify against the actual Python scripts, board schematic, and the [QSF package pin assignments](../constraints/README.md) before wiring. Physical JP1 pin numbering is intentionally not certified here.
 
 | Signal | BCM GPIO | Raspberry Pi physical pin |
 |---|---:|---:|
@@ -231,7 +231,7 @@ It supports:
 - Repeated encryption transactions.
 - Individual or multiple KAT cases.
 
-The following commands are retained for the future hardware verification sequence. Run them from the repository root **only after interface review, FPGA programming, reset validation and initial GPIO testing**. Expected results are targets, not completed DE10-Lite tests.
+The following commands describe the hardware verification sequence from the repository root, after correct FPGA programming and interface checks. The archived tests used the corresponding utilities and case selections; the original logs do not record every command-line argument.
 
 ### Single KAT Vector
 
@@ -251,7 +251,7 @@ python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_12
 python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt --limit 1089
 ```
 
-Expected successful completion:
+Recorded full-regression completion:
 
 ```text
 ALL 1089 KAT CASES PASSED
@@ -261,7 +261,7 @@ ALL 1089 KAT CASES PASSED
 
 **Script:** `decryption/test_ascon_decrypt_pi.py`
 
-This adapted script performs an initial hardware verification using a predefined KAT vector. The decryption reference SOF has been generated. Its Altera use remains pending interface verification and correct programming of the decryption SOF.
+This adapted script performs an initial hardware verification using a predefined KAT vector. The final DE10-Lite decryption SOF was used for successful valid-TAG and invalid-TAG smoke tests (operator-confirmed).
 
 It checks:
 
@@ -338,7 +338,7 @@ The complete dataset contains 561 eligible vectors with plaintext lengths from 0
 
 When negative testing is enabled, each selected vector is tested with both a valid and a corrupted authentication tag.
 
-The expected total is 1122 successful test executions if all selected cases pass.
+The archived full regression achieved 1,122 PASS, 0 FAIL (561 eligible vectors × 2 TAG modes).
 
 ### Custom Report Filename
 
@@ -371,14 +371,14 @@ The test scripts and reports are intended for verification using public KAT data
 | Verification Activity | Status |
 |---|---|
 | Basic Python scripts and register protocol | DE10-Lite prompts/report adapted; register protocol and BCM map retained |
-| DE10-Lite GPIO and electrical compatibility review | Pending |
-| RESET source and release | KEY0/B8 assigned and compiled; physical operation and release review pending |
-| Raspberry Pi 5 software execution on MAX 10 | Pending |
-| Physical GPIO communication verification | Pending |
-| Encryption hardware KAT verification | Pending |
-| Decryption hardware KAT and negative authentication tests | Pending |
+| DE10-Lite GPIO and electrical compatibility review | Functionally operational; complete electrical review pending |
+| RESET source and release | KEY0/B8 assigned, compiled and manual operation exercised; release analysis pending |
+| Raspberry Pi 5 software execution on MAX 10 | Passed for all three utilities |
+| Physical GPIO communication verification | Passed in the tested configuration |
+| Encryption hardware KAT verification | 1,089/1,089 full regression |
+| Decryption hardware KAT and negative authentication tests | 1,122/1,122 full regression |
 
-The earlier Basys3 hardware results are preserved on the original project branches; they are not evidence of testing this Altera configuration. Store the new hardware test logs separately under the corresponding direction in `reports/` after running the tests.
+The earlier Basys3 hardware results are preserved on the original project branches; they are not evidence of testing this Altera configuration. The seven new reports are archived under `reports/encryption/hardware/` and `reports/decryption/hardware/`. See [complete hardware results](../reports/README.md#hardware-verification) for the 2,211 full-regression result, repeated smoke-test counts, archive checksums and timestamp caveat.
 
 ## 14. Related Documentation
 

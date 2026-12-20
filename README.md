@@ -6,7 +6,7 @@ This project presents a hardware implementation of the ASCON-AEAD128 authenticat
 
 The main objective is to design, implement, verify, and evaluate ASCON on different FPGA platforms, examining hardware resource utilization, timing performance, power consumption, and architectural trade-offs.
 
-The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is successful automated encryption and decryption reference builds in Quartus after adapting both wrapper reset inputs to the onboard KEY0 button, each generated from a clean committed source tree. Physical hardware verification remains pending. The Xilinx reference branches remain the historical comparison baseline.
+The `altera-basic` branch ports the Basic reference RTL from the Xilinx Basys3 `basic` branch to the Terasic DE10-Lite. The current milestone is successful automated encryption and decryption reference builds in Quartus after adapting both wrapper reset inputs to the onboard KEY0 button, each generated from a clean committed source tree. Physical GPIO and functional hardware KAT verification are complete for the two selected KEY0 reference SOFs (2,211 full-regression executions, zero failures). The Xilinx reference branches remain the historical comparison baseline.
 
 ## 2. Project Objectives
 
@@ -52,7 +52,7 @@ Extended authenticated decryption is developed separately in the `extended-decry
 | Target clock frequency | 50 MHz |
 | Clock period | 20 ns |
 | External controller | Raspberry Pi 5 |
-| Communication interface | GPIO through JP1 (planned; wiring pending) |
+| Communication interface | GPIO through JP1 (functionally tested with Raspberry Pi 5) |
 | Manual reset | KEY0, active-low external `RESET_N`; active-high internal `RESET` |
 | Host programming language | Python 3 |
 
@@ -61,7 +61,7 @@ Extended authenticated decryption is developed separately in the `extended-decry
 ```text
 Raspberry Pi 5
       |
-      | GPIO / JP1 (planned)
+      | GPIO / JP1 (functionally tested)
       |
 FPGA Wrapper
       |
@@ -122,9 +122,11 @@ ASCON-FPGA-Implementations/
 |-- reports/
 |   |-- README.md
 |   |-- encryption/
-|   |   +-- 20261217_152102/
+|   |   |-- 20261217_152102/
+|   |   +-- hardware/
 |   +-- decryption/
-|       +-- 20261217_152459/
+|       |-- 20261217_152459/
+|       +-- hardware/
 |
 |-- bitstreams/
 |   |-- README.md
@@ -218,7 +220,7 @@ These are Power Analyzer estimates, not measured board power. Insufficient user-
 
 ### Design Checks and Limitations
 
-Compilation and report generation succeeded for both directions. Review unresolved I/O electrical requirements, bundled-data timing, CDC and reset behavior before connecting the hardware. Both fitted designs report `RESET_N` at B8 using the Schmitt Trigger standard. Only reset polarity was adapted; reset release remains asynchronous to CLK, and recovery/removal coverage and functional reset operation remain open. No ASCON test on the DE10-Lite or Raspberry Pi interface is claimed to have passed yet.
+Compilation and report generation succeeded for both directions. The tested GPIO interface operated successfully; unresolved I/O electrical requirements, bundled-data timing, CDC and reset-release analysis remain engineering review items. Both fitted designs report `RESET_N` at B8 using the Schmitt Trigger standard. Only reset polarity was adapted; reset release remains asynchronous to CLK, and recovery/removal coverage remains open. Manual KEY0 reset and repeated transactions operated successfully in the reported hardware tests; this functional result does not certify asynchronous reset release.
 
 See [Implementation Reports](reports/README.md) for provenance, full corner-specific timing, artifact hashes, and reproducibility notes.
 
@@ -243,7 +245,16 @@ Python scripts are provided for GPIO communication, encryption verification, aut
 
 The software uses the `gpiozero` library with the LGPIO pin factory for Raspberry Pi 5 compatibility.
 
-Physical ASCON verification on the DE10-Lite remains pending. The earlier Basys3 hardware results do not constitute MAX 10 verification. Check the electrical interface, reset arrangement and physical connector mapping before connecting the boards.
+The Raspberry Pi 5 hardware verification is complete for the user-confirmed December 17 reference SOFs (ENC `20261217_152102`, DEC `20261217_152459`). Results archived December 20, 2026:
+
+| Full regression | PASS | FAIL |
+|---|---:|---:|
+| [Encryption (all 1,089 KAT vectors)](reports/encryption/hardware/basic_encryption_full_1089.txt) | 1,089 | 0 |
+| Decryption, valid TAG (561 supported vectors) | 561 | 0 |
+| Decryption, corrupted TAG (same 561 vectors) | 561 | 0 |
+| **Total** | **2,211** | **0** |
+
+[Full decryption report](reports/decryption/hardware/basic_decryption_full_1122.txt). The seven original reports contain 2,244 passing executions including 33 repeated smoke-test executions. Full-regression counts exclude those repeated tests. All recorded KAT indices and lengths were checked against the repository's reference dataset; detailed decryption inputs, tags, output records and status flags were also checked. These results are functional verification at 50 MHz, not proof of formal security, electrical/CDC sign-off, measured Fmax or power. See the [hardware result provenance](reports/README.md#hardware-verification) for the host timestamp discrepancy and archive details.
 
 See:
 
@@ -257,7 +268,7 @@ See:
 |---|---|
 | `main` | General project documentation and overview |
 | `basic` | Xilinx Basys3 reference encryption and authenticated decryption implementation |
-| `altera-basic` | DE10-Lite port of the Basic implementation (in progress) |
+| `altera-basic` | DE10-Lite port of Basic; full hardware KAT regressions passed |
 | `performance` | Implementation with hardware performance monitoring |
 | `extended-decryption` | Two-pass authenticated decryption for multi-block ciphertext |
 
@@ -268,32 +279,30 @@ The Basic architecture serves as the reference for evaluating the resource and t
 | Development stage | Status |
 |---|---|
 | Basic RTL and functional simulation | Five historical suites passed; adapted wrapper testbench regressions pending |
-| Negative authentication testing | Inherited simulation results |
-| KEY0 reset adaptation | Compiled in both directions; physical reset behavior and release validation pending |
-| Python test scripts | DE10-Lite prompts/report adapted; hardware validation pending |
+| Negative authentication testing | 561 corrupted-tag hardware cases passed in full regression; inherited simulation results retained |
+| KEY0 reset adaptation | Compiled and manual KEY0 operation exercised; reset-release analysis pending |
+| Python test scripts | Executed successfully on Raspberry Pi 5 with DE10-Lite |
 | Altera encryption and decryption analysis, synthesis and fitting | Completed |
-| Altera encryption and decryption SOF generation | Confirmed locally |
+| Altera encryption and decryption SOF generation | Completed; both final images archived and used for tests (operator-confirmed) |
 | Internal constrained timing at 50 MHz | Passed for reported paths |
-| Automated report generation | Completed; review pending |
+| Automated report generation | Completed; reference report inventory and summary metrics reviewed |
 | Clean committed-source reference builds | Completed — ENC `20261217_152102`, DEC `20261217_152459` |
 | External timing, CDC and electrical review | Pending |
-| Altera encryption programming and hardware KAT verification | Pending |
-| Altera decryption programming and positive/negative hardware KAT verification | Pending |
+| Altera encryption programming and hardware KAT verification | Passed — 1,089/1,089 full regression |
+| Altera decryption programming and positive/negative hardware KAT verification | Passed — 1,122/1,122 full regression |
 | Physical power measurements | Pending |
 
 ## 13. Future Development
 
 Planned development includes:
 
-- Validate the DE10-Lite interface and execute encryption hardware KATs.
-- Verify Basic decryption and rejection of invalid authentication tags in hardware.
+- Rerun the adapted wrapper simulation regressions and complete external electrical, timing, CDC and reset-release analysis.
 - Hardware-based latency and cycle-count measurement.
 - Throughput and efficiency analysis.
 - Extended authenticated decryption using a two-pass architecture.
 - High-fanout control signal optimization.
 - Critical path optimization.
 - Improved power estimation using switching activity.
-- Physical hardware verification.
 - Implementation on additional FPGA platforms.
 - Cross-platform resource and performance comparison.
 

@@ -39,7 +39,7 @@ Each build script sources the matching QSF template and adds its SDC and VHDL so
 | KEY0 reset I/O standard | 3.3 V SCHMITT TRIGGER |
 | DATA_OUT drive strength assigned | 8 mA |
 | External host | Raspberry Pi 5 |
-| External interface | GPIO / JP1 (planned) |
+| External interface | GPIO / JP1 (functionally tested) |
 
 ## 4. Clock Constraints
 
@@ -74,7 +74,7 @@ set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 
 The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Both wrappers expose `RESET_N` and use `RESET <= not RESET_N;` internally. With KEY0 pressed, the internal RESET is asserted; with KEY0 released it is inactive. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. Both new Fitter/compilation logs confirm Schmitt Trigger at B8.
 
-Only the input polarity was adapted. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Physical reset operation and recovery/removal/CDC review are still pending; this is not reset sign-off.
+Only the input polarity was adapted. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully during hardware testing; recovery/removal and CDC analysis remain pending. This is not reset sign-off.
 
 ## 6. External Interface
 
@@ -200,10 +200,12 @@ Accept internal timing only if the relevant constrained paths meet setup, hold a
 | Internal 50 MHz timing | Positive slack on reported paths |
 | Fitter and SOF generation | Completed |
 | CDC and timing coverage review | Preliminary; final review pending |
-| Manual KEY0 reset pin/kind | Compiled successfully in both directions |
-| JP1 physical mapping, electrical compatibility and reset release/functional review | Pending |
-| Physical encryption and decryption verification | Pending |
+| Manual KEY0 reset pin/kind | Compiled and manual operation exercised in both directions |
+| JP1 GPIO connection and functional reset | Operational in the reported hardware tests; complete electrical/interface and reset-release analysis pending |
+| Physical encryption and decryption verification | Passed — 2,211 full-regression executions, 0 failures |
 | Decryption QSF/SDC and implementation | Completed |
+
+See [hardware verification results](../reports/README.md#hardware-verification) for the tested build identities and log provenance. Functional pass results do not replace independent electrical or CDC review.
 
 ## 14. Related Documentation
 

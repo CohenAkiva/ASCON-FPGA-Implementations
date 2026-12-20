@@ -90,7 +90,7 @@ Source: both reference `wrapper.pow.summary` files. The decryption estimate is 0
 - Warning 169177 identifies MAX 10 I/O electrical requirements. This is not resolved by a successful Fitter run. Both current compilation logs report RESET_N using 3.3 V Schmitt Trigger at B8.
 - The SDC defines CLK and sets false-path exceptions for the two asynchronous strobe-to-first-stage paths. External GPIO timing is not fully constrained.
 - The intended read/write strobe chains each have two stages in the RTL. TimeQuest reports four synchronizer chains, with a shortest identified chain of one register, and a modeled MTBF of 1e+09 years in the preliminary analyses. Individual chain identity and assumptions must be reviewed; this is not a hardware reliability guarantee.
-- Both configurations require external interface and electrical validation, including reset, bundled address/data stability and timing, before Raspberry Pi testing. No reset synchronizer was added; the logs report no recovery/removal paths, not proof that reset release is safe.
+- Both configurations passed functional Raspberry Pi hardware verification; external interface and electrical analysis, bundled address/data stability and timing, and reset-release review remain open. No reset synchronizer was added; the logs report no recovery/removal paths, not proof that reset release is safe.
 
 ## Report Inventory
 
@@ -116,7 +116,7 @@ Keep the native Quartus reports unchanged. The extra reports aid comparison with
 | Encryption | 20261217_152102 | [ascon_basic_encrypt.sof](../bitstreams/encryption/20261217_152102/ascon_basic_encrypt.sof) |
 | Decryption | 20261217_152459 | [ascon_basic_decrypt.sof](../bitstreams/decryption/20261217_152459/ascon_basic_decrypt.sof) |
 
-The locally computed SHA-256 values are recorded in [bitstreams](../bitstreams/README.md). Publication of the new reference artifacts is to be verified after commit and push.
+The locally computed SHA-256 values are recorded in [bitstreams](../bitstreams/README.md). Both selected reference artifacts and their report sets were verified present on the GitHub branch.
 
 ## Superseded Builds and Reset Change Comparison
 
@@ -136,6 +136,42 @@ Changes in fitted resources, timing and power reflect the whole compilation, inc
 
 Both new clean-source build metadata files record independent source snapshots. The source commits differ because the new encryption artifacts were committed before compiling decryption; the reset adaptation and build source files were already committed in the encryption source commit. Full-file hashes identify configurations, not equivalence of their internal payloads.
 
+## Hardware Verification
+
+**Archive date:** 2026-12-20. **Platform:** Raspberry Pi 5 connected over GPIO/JP1 to Terasic DE10-Lite (MAX 10), onboard 50 MHz clock, manual KEY0 reset. The operator confirmed that the programmed images were the final ENC `20261217_152102` and DEC `20261217_152459` reference SOFs listed above. Their archived hashes appear in [bitstreams](../bitstreams/README.md). The hardware logs do not themselves embed the SOF hashes, exact command lines, or build commit, so image identity is based on the operator's confirmation rather than an independently captured programmer log.
+
+| Direction / test | Report | PASS | FAIL |
+|---|---|---:|---:|
+| Encryption — Count 529 | [log](encryption/hardware/basic_encryption_count529.txt) | 1 | 0 |
+| Encryption — first 10 vectors | [log](encryption/hardware/basic_encryption_10_cases.txt) | 10 | 0 |
+| Encryption — all 1,089 vectors | [log](encryption/hardware/basic_encryption_full_1089.txt) | 1,089 | 0 |
+| Decryption — valid TAG | [log](decryption/hardware/basic_decryption_positive.txt) | 1 | 0 |
+| Decryption — corrupted TAG | [log](decryption/hardware/basic_decryption_negative.txt) | 1 | 0 |
+| Decryption — first 10 vectors, both modes | [log](decryption/hardware/basic_decryption_10_cases.txt) | 20 | 0 |
+| Decryption — all 561 supported vectors, both modes | [log](decryption/hardware/basic_decryption_full_1122.txt) | 1,122 | 0 |
+| **Full regressions only** | | **2,211** | **0** |
+| **All recorded executions including repeated smoke tests** | | **2,244** | **0** |
+
+The encryption full regression covers all 1,089 records (AD and plaintext lengths 0–32 bytes in the dataset). The Basic decryption wrapper restricts ciphertext to 0–16 bytes per transaction, yielding 561 eligible records with AD lengths 0–32 bytes. Each eligible vector was tested with its valid TAG and a corrupted TAG (first byte XOR 0x80). Valid cases returned status 0x17 (AUTH=1, VALID=1, DONE=1, ERROR=0), exact plaintext and length. Rejected cases returned 0x05 (AUTH=0, VALID=0, DONE=1, ERROR=0), zero length and hidden plaintext. The test utility additionally checks the hidden result register; the report records the displayed empty result, flags and PASS outcome. These results demonstrate tested functional behavior, not formal security or side-channel resistance.
+
+**Independent archive review:** All expected KAT Count/AD/PT-length records and PASS outcomes were matched against [the repository dataset](../verification/KAT/LWC_AEAD_KAT_128_128.txt) (Git blob `59c21f0a13209f95567a06e3f9066a38ce223a16`, SHA-256 `bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33`). The encryption console logs contain validation outcomes rather than raw ciphertext/TAG values; those values were checked by the Python runner. The detailed decryption reports were cross-checked against reference KEY, NONCE, AD, ciphertext, valid/corrupted TAG, displayed plaintext, status, length and expected results for every record. All seven supplied files were archived byte-for-byte.
+
+**Timestamp caveat:** The two detailed decryption reports contain host-generated timestamps `2026-10-06T06:13:08` and `2026-10-06T06:14:33`, which precede the final December 17 builds. These host clock readings cannot establish the actual test date. The operator confirmed the final SOFs; the logs were supplied and reviewed in the December 20 session. Original timestamps are preserved unmodified.
+
+### Hardware report SHA-256 checksums
+
+| Original report | SHA-256 |
+|---|---|
+| [basic_decryption_10_cases.txt](decryption/hardware/basic_decryption_10_cases.txt) | `209e48468c61a031def06ffe2b7fbe391dce979bb0a9cc5973b013ad136ce4fb` |
+| [basic_decryption_full_1122.txt](decryption/hardware/basic_decryption_full_1122.txt) | `ee1a69f0e5856c81475cbba609fc113bc52a15490811596728a250eb17d563e6` |
+| [basic_decryption_negative.txt](decryption/hardware/basic_decryption_negative.txt) | `175fa301529a671e436799ba49152109d31d143a3de4375b75b4de707703e886` |
+| [basic_decryption_positive.txt](decryption/hardware/basic_decryption_positive.txt) | `5fe898d468d59c537c66a495455565694d418e6b3b807c88cec374228a70ec50` |
+| [basic_encryption_10_cases.txt](encryption/hardware/basic_encryption_10_cases.txt) | `fc4a030d2634f48c72d78c50a08976b906117b86ed7a58963eaa97ca53d89bb7` |
+| [basic_encryption_count529.txt](encryption/hardware/basic_encryption_count529.txt) | `ff9980a6551d4f2559f8bbc0a8f389f8178c393565ddd23ca53e3e4963b00899` |
+| [basic_encryption_full_1089.txt](encryption/hardware/basic_encryption_full_1089.txt) | `e5594300e5c1992015be1a2c34af0aead9c81013eb7ec66d725b22caa2b9a958` |
+
+The Basic RTL has no dedicated performance counters; these are functional test outcomes, not measured cycle counts, latency, throughput, Fmax or power. Updated wrapper RTL simulation regressions, full external GPIO electrical/timing/CDC and reset-release review, and physical power measurement remain separate pending tasks.
+
 ## Verification Status
 
 | Stage | Encryption | Decryption |
@@ -144,15 +180,15 @@ Both new clean-source build metadata files record independent source snapshots. 
 | Reported internal timing at 50 MHz | Passed | Passed |
 | Reports and SOF generation | Completed | Completed |
 | Clean committed-source reference build | Completed | Completed |
-| KEY0 reset adaptation | Compiled; hardware and release validation pending | Compiled; hardware and release validation pending |
+| KEY0 reset adaptation | Compiled; manual operation exercised; release analysis pending | Compiled; manual operation exercised; release analysis pending |
 | Updated wrapper simulation regressions | Pending | Pending |
 | External interface timing, CDC and electrical review | Pending | Pending |
-| Physical ASCON FPGA programming | Pending | Pending |
-| Raspberry Pi hardware KAT verification | Pending | Pending |
-| Negative authentication verification on hardware | N/A | Pending |
+| Physical ASCON FPGA programming | Completed (operator-confirmed) | Completed (operator-confirmed) |
+| Raspberry Pi hardware KAT verification | Passed 1,089/1,089 | Passed 1,122/1,122 (both TAG modes) |
+| Negative authentication verification on hardware | N/A | Passed 561/561 in full regression |
 | Physical power measurement | Pending | Pending |
 
-Historical Xilinx artifacts and hardware logs are maintained in the original Xilinx branches. New DE10-Lite hardware logs should identify the exact programmed reference build.
+Historical Xilinx artifacts and hardware logs are maintained in the original Xilinx branches. The new DE10-Lite logs are archived above with reference build provenance and stated limitations.
 
 ## Related Documentation
 
@@ -165,4 +201,4 @@ Historical Xilinx artifacts and hardware logs are maintained in the original Xil
 
 ---
 
-**ASCON Basic — MAX 10 reference build results (hardware verification pending)**
+**ASCON Basic — MAX 10 reference build and functional hardware verification results**

@@ -226,6 +226,6 @@ Its main objectives are:
 
 The historical Basic functional simulations were successfully completed using ModelSim 2020.1 before the KEY0 adaptation. The updated wrapper testbenches have not been rerun.
 
-The existing Basic cryptographic RTL is reused on `altera-basic`. Quartus encryption and decryption synthesis, fitting and report generation completed after the minimal wrapper reset polarity change; the shared RTL and AEAD algorithm are unchanged. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; both QSF files include Quartus synchronizer-identification assignments. Physical interface and CDC review remain pending. Neither Altera implementation has been validated on hardware.
+The existing Basic cryptographic RTL is reused on `altera-basic`. Quartus encryption and decryption synthesis, fitting and report generation completed after the minimal wrapper reset polarity change; the shared RTL and AEAD algorithm are unchanged. The Xilinx-specific `ASYNC_REG` attributes are not recognized by Quartus; both QSF files include Quartus synchronizer-identification assignments. Both Altera Basic wrappers passed functional hardware KAT regressions (1,089 encryption and 1,122 decryption executions). See [hardware verification](../reports/README.md#hardware-verification). Formal external interface electrical/timing, CDC and reset-release review remain pending.
 
 See the repository root README for the overall verification status.

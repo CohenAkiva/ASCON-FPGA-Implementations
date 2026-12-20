@@ -1,3 +1,24 @@
+## Altera Basic functional hardware verification — archive 2026-12-20
+
+**Branch:** `altera-basic`
+
+**Status:** Both Basic KEY0 reference configurations passed full hardware KAT regressions on DE10-Lite with Raspberry Pi 5 at 50 MHz.
+
+- Operator confirmed final encryption SOF `20261217_152102` and decryption SOF `20261217_152459` were used.
+- Encryption: 1,089/1,089 full regression, 11 additional smoke executions.
+- Decryption: 561 valid-TAG and 561 corrupted-TAG full-regression executions, 22 additional smoke executions.
+- Total: 2,211 full-regression executions (2,244 including repeated smoke tests), zero failures in all seven original reports.
+- Archived all seven unmodified logs under the respective `reports/*/hardware/` directories; verified KAT coverage, detailed decryption records, summaries and byte-for-byte archive identities.
+- The host-generated October 6 timestamps in the detailed decryption logs precede the December 17 builds; original log timestamps were preserved and the discrepancy recorded. Build association is operator-confirmed, not embedded in the logs.
+- No RTL, Python, QSF/SDC, build script, reference SOF or native Quartus report changes were required. Only archived hardware evidence and documentation were added/updated.
+- Updated wrapper simulation regressions, full external interface electrical/timing/CDC and reset-release analysis, and physical power measurement remain pending. Functional test success is not complete engineering or security sign-off.
+
+See [hardware results](../reports/README.md#hardware-verification) for test counts, logs, hashes and provenance.
+
+---
+
+The following entries describe historical milestones and their status at the time.
+
 ## DE10-Lite KEY0 reset adaptation and rebuilt references — 2026-12-17
 
 **Branch:** `altera-basic`

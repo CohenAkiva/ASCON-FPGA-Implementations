@@ -118,6 +118,6 @@ Both metadata files confirm successful compilation, no failed power/extra-timing
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 
-If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history or separate local archives rather than duplicating them in the active tree. Further electrical, CDC and physical verification remains necessary before a hardware-validated release.
+If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history or separate local archives rather than duplicating them in the active tree. Both archived reference SOFs have since passed functional hardware KAT regressions. See [hardware verification](../reports/README.md#hardware-verification). Complete electrical, CDC, external timing and reset-release review remains necessary for broader engineering sign-off.
 
 See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).
