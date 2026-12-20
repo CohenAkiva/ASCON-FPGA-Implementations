@@ -7,6 +7,7 @@ entity tb_wrapper_v2_perf is end entity;
 architecture sim of tb_wrapper_v2_perf is
   signal clk : std_logic := '0';
   signal reset : std_logic := '1';
+  signal reset_n : std_logic;
   signal to_read, to_write : std_logic := '0';
   signal address : std_logic_vector(5 downto 0) := (others=>'0');
   signal data_in, data_out : std_logic_vector(7 downto 0) := (others=>'0');
@@ -30,8 +31,9 @@ architecture sim of tb_wrapper_v2_perf is
   end;
 begin
   clk <= not clk after 5 ns;
+  reset_n <= not reset;
   dut: entity work.wrapper port map(
-    CLK=>clk, RESET=>reset, TO_READ=>to_read, TO_WRITE=>to_write,
+    CLK=>clk, RESET_N => reset_n, TO_READ=>to_read, TO_WRITE=>to_write,
     ADDRESS=>address, DATA_IN=>data_in, DATA_OUT=>data_out);
 
   stimulus: process

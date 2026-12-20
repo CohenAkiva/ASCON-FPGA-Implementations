@@ -1,5 +1,7 @@
 # ASCON FPGA — Simulation and Performance Verification
 
+> **Altera RESET adaptation:** All six wrapper-level testbench files drive the active-low `RESET_N` input by inverting their existing active-high `reset` stimulus. Tests that instantiate ASCON cores or `ASCON_PERFORMANCE_MONITOR` directly keep their active-high reset ports. All original functional simulation clocks and stimuli (10 ns period) are unchanged for this reset-only regression; the DE10-Lite hardware clock is 50 MHz (20 ns). The adapted tests have not yet been rerun. The inherited Basys3 simulation measurements below are reference results, not Altera measurements.
+
 ## Overview
 
 This directory contains VHDL-2008 testbenches and ModelSim Tcl `.do` scripts for the Performance implementation of Ascon-AEAD128 authenticated encryption and decryption (NIST SP 800-232).

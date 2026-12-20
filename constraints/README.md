@@ -13,6 +13,6 @@ This branch targets the Terasic DE10-Lite board (MAX 10, `10M50DAF484C7G`). Its 
 - 3.3-V LVTTL GPIO, with Schmitt-trigger standard for KEY0 as in the Basic templates.
 - Two-stage strobe synchronization assignments and initial timing exceptions inherited from Altera Basic.
 
-**Status:** staged, not yet applied to a compiled Performance design. The existing Performance wrappers still use the active-high `RESET` port; the Altera adaptation must introduce `RESET_N` while preserving the internal reset semantics. Re-run fitting, timing and CDC checks and review I/O requirements (including AN 447) for the actual Performance netlists before loading hardware. These templates alone do not establish timing closure or full electrical sign-off.
+**Status:** staged, not yet applied to a compiled Performance design. Both Performance wrappers now expose `RESET_N` and invert it to the unchanged active-high internal `RESET` used by the datapath, state machines, and performance monitor. Source review is complete; functional simulation and Quartus compilation of this change remain pending. Re-run fitting, timing and CDC checks and review I/O requirements (including AN 447) for the actual Performance netlists before loading hardware. These templates alone do not establish timing closure or full electrical sign-off.
 
 The original Xilinx constraints remain on [performance](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/constraints).
