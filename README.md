@@ -1,6 +1,25 @@
 # ASCON FPGA Implementations — Performance
 
-> **Altera Performance port — RESET, Quartus build scripts and Python adapted; compilation pending.** This branch is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). DE10-Lite/MAX 10 board constraints for the 50 MHz onboard clock and active-low KEY0 are staged. The two wrappers and six wrapper testbenches now implement the KEY0 active-low interface while preserving internal active-high reset semantics. The functional simulation clock stimuli (10 ns period) are unchanged; the target hardware clock is 50 MHz. The operator reported successful reruns of the three selected adapted wrapper simulations on 2026-12-20 (1,089 full encryption KATs, 24 encryption performance KATs, and 8 decryption integration tests). See [the current simulation status](simulation/README.md#altera-performance-reset-regression-2026-12-20). Independent transcripts have not been archived; Quartus compilation remains pending. The two Quartus build scripts now reuse the Altera Basic flow with the Performance monitor included and variant-specific archive names. Tcl source review is complete; Quartus compilation has not been run. The three Python utilities now use the DE10-Lite KEY0 instructions and calculate FPGA performance at 50 MHz with the original GPIO mapping and register protocol. Python syntax and offline performance calculation checks passed; Python hardware execution is pending. The Basys3 reports and bitstreams remain on the original branch; there are no Altera Performance build or hardware results yet. The inherited architecture and platform-specific sections below are reference material pending the documentation update. Do not use this branch for programming until the adaptations, compilation, and report review are complete.
+> **Altera Performance port — automated encryption and decryption builds completed; hardware KATs pending (2026-12-20).** This branch targets Terasic DE10-Lite / MAX 10 `10M50DAF484C7G`, 50 MHz, active-low KEY0 reset, Raspberry Pi 5 GPIO. It is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). Both wrappers, board constraints, wrapper testbenches, Quartus scripts and Python utilities have been adapted. The operator reported passing the three selected adapted wrapper simulations (1,089 full encryption KATs, 24 encryption performance KATs, 8 decryption integration tests); independent transcripts have not been archived. See [simulation](simulation/README.md), [constraints](constraints/README.md), [Quartus build instructions](scripts/README.md) and [hardware test instructions](software/README.md).
+
+## Current MAX 10 reference builds
+
+| Metric | Encryption | Decryption |
+|---|---:|---:|
+| Build ID | `20261220_162028` | `20261220_162618` |
+| Logic elements (post-fit) | 3,525 | 3,796 |
+| Combinational functions | 2,864 | 3,137 |
+| Registers | 2,521 | 2,540 |
+| Fmax, slow 85°C (MHz) | 100.59 | 73.14 |
+| Setup slack, slow 85°C (ns) | 10.059 | 6.328 |
+| Hold slack, slow 85°C (ns) | 0.340 | 0.341 |
+| Estimated total thermal power (mW) | 153.01 | 154.12 |
+
+Both automated builds completed from clean working trees with Quartus Prime Lite 25.1std.0. All reported CLK setup/hold and minimum pulse width slacks are nonnegative across the three reported corners at 50 MHz. Fmax is an internal timing estimate, not a measured frequency; power estimates have low confidence. See [full report index and limitations](reports/README.md) and [reference SOFs and checksums](bitstreams/README.md). Hardware validation must use the reference SOF for the corresponding operation. Manual Quartus builds may be used as learning exercises in a separate project, without duplicating the reference archive.
+
+---
+
+**Historical Basys3 material below:** the following inherited documentation describes the original Xilinx Performance implementation, including 100 MHz timing, Vivado commands, BIT files and historical measurements. It is retained for architectural comparison only. Use the current MAX 10 instructions and results linked above rather than applying these historical board-specific instructions to DE10-Lite.
 
 ## Project Overview
 
@@ -415,8 +434,8 @@ Power values are Vivado estimates rather than physical FPGA or board power measu
 
 ### Implementation Reports
 
-- [Encryption build reports](reports/encryption/20261129_144449/)
-- [Decryption build reports](reports/decryption/20261129_145935/)
+- [Encryption build reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/20261129_144449/)
+- [Decryption build reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/20261129_145935/)
 - [Detailed implementation analysis](reports/README.md)
 
 Each build produces 17 Vivado reports and one build metadata file, for a total of 36 archived report and metadata files.
@@ -588,8 +607,8 @@ The following bitstreams were generated by the November 29, 2026 builds.
 
 | Operation | Bitstream | Reported size |
 |---|---|---:|
-| Encryption | [ascon_performance_encrypt.bit](bitstreams/encryption/20261129_144449/ascon_performance_encrypt.bit) | 2,192,115 bytes |
-| Decryption | [ascon_performance_decrypt.bit](bitstreams/decryption/20261129_145935/ascon_performance_decrypt.bit) | 2,192,115 bytes |
+| Encryption | [ascon_performance_encrypt.bit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/performance/bitstreams/encryption/20261129_144449/ascon_performance_encrypt.bit) | 2,192,115 bytes |
+| Decryption | [ascon_performance_decrypt.bit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/performance/bitstreams/decryption/20261129_145935/ascon_performance_decrypt.bit) | 2,192,115 bytes |
 
 The bitstreams target the Digilent Basys3 FPGA board and must be programmed separately.
 

@@ -109,7 +109,7 @@ The reports, bitstream and local project directories share the same build ID (re
 
 ## Acceptance and troubleshooting
 
-**Status: build scripts adapted, not yet run in Quartus.** Both scripts use the proven Altera Basic flow, with the Performance source list, branch guard and archive names. Compiler and fitter settings are otherwise retained from the Basic templates. The previous Basys3 Performance results remain in the original [performance branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports). Build IDs, source commits and reference metrics for MAX 10 will be recorded after real compilation and report review.
+**Status: both automated reference builds completed successfully (2026-12-20).** Encryption: `20261220_162028`; decryption: `20261220_162618`. Both started with clean working trees and completed report and SOF generation. See the linked results for source commits, values and verification limits. Manual Quartus exercises should use independent projects outside the repository and must not overwrite the reference files.
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 

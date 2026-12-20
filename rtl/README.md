@@ -6,7 +6,7 @@ This directory contains the synthesizable VHDL for the project's ASCON-AEAD128 e
 
 The Performance variant extends the Basic reference architecture with synchronous cycle-counting instrumentation for evaluating command processing latency and cryptographic core activity.
 
-The implementations target the Digilent Basys3 FPGA development board and support external control through a Raspberry Pi 5 GPIO interface.
+This branch targets the Terasic DE10-Lite MAX 10 board at 50 MHz with a Raspberry Pi 5 GPIO interface and active-low KEY0 (`RESET_N`, inverted to internal active-high reset). Both automatic builds completed; see [reference reports](../reports/README.md). Architectural material inherited from Basys3 below is retained for comparison; use the DE10-Lite constraints for the actual board.
 
 Encryption and authenticated decryption are implemented as independent FPGA configurations.
 
@@ -44,7 +44,7 @@ The RTL consists of eight VHDL source files organized into shared components, al
 ```text
               Raspberry Pi 5
                     |
-                GPIO / PMOD
+                GPIO / JP1
                     |
            wrapper_encrypt.vhd
                     |
@@ -64,7 +64,7 @@ The RTL consists of eight VHDL source files organized into shared components, al
 ```text
               Raspberry Pi 5
                     |
-                GPIO / PMOD
+                GPIO / JP1
                     |
            wrapper_decrypt.vhd
                     |

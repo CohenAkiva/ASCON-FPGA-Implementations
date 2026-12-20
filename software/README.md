@@ -20,6 +20,8 @@ The software extends the Basic reference implementation by supporting FPGA perfo
 - Compare valid-tag and invalid-tag processing cycles.
 - Preserve structured results for reproducible engineering analysis.
 
+**Current build status (2026-12-20):** both MAX 10 Performance reference SOFs have been generated and archived; hardware tests on these specific images are pending. Use [the reference SOFs](../bitstreams/README.md).
+
 **Verification scope:** These programs are hardware test utilities, not RTL simulation testbenches. Successful ModelSim simulations do not establish successful physical hardware execution of these Python utilities.
 
 ## Directory Structure
