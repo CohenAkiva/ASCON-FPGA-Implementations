@@ -36,7 +36,7 @@ Both automated builds completed from clean working trees with Quartus Prime Lite
 | Aggregate released/output payload throughput (Mbit/s) | 107.15 | 59.38 | 0.00 |
 | Summed measured host transaction time (ms) | 2,193,544.863 | 1,179,542.344 | 1,179,484.126 |
 
-All twelve original TXT/CSV reports are indexed in [reports/README.md](reports/README.md), with exact build provenance, offline evidence checks, nominal clock calculations and the noted Raspberry Pi timestamp discrepancy. For hardware reproduction use the current [software guide](software/README.md) and [configuration images](bitstreams/README.md).
+All twelve original TXT/CSV reports are indexed in [reports/README.md](reports/README.md), with exact build provenance, offline evidence checks and nominal clock calculations. For hardware reproduction use the current [software guide](software/README.md) and [configuration images](bitstreams/README.md).
 
 ---
 

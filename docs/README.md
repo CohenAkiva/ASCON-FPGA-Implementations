@@ -29,4 +29,4 @@ For a reproducible baseline, record the exact Git commit or tag, source file ver
 
 ## Baseline status
 
-The automatic reference builds and supported hardware regressions are archived and reviewed. The [report index](../reports/README.md) documents results, provenance, timestamp discrepancy, and limitations. Any release tag must explicitly refer to this reviewed baseline; no new tag is asserted here.
+The automatic reference builds and supported hardware regressions are archived and reviewed. The [report index](../reports/README.md) documents results, provenance and limitations. Any release tag must explicitly refer to this reviewed baseline; no new tag is asserted here.

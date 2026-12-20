@@ -846,7 +846,7 @@ python3 test_ascon_decrypt_report.py LWC_AEAD_KAT_128_128.txt --max-cases 10 --n
 python3 test_ascon_decrypt_report.py LWC_AEAD_KAT_128_128.txt --max-cases 561 --negative --output performance_decryption_full_1122.txt --csv performance_decryption_full_1122.csv --revision d29a5cc4cbb3dffac6270d0130de161015f7f189
 ```
 
-See [all archived logs and measured/calculated results](../reports/README.md). The raw decryption headers carry an inconsistent host wall-clock date (October 6 versus the December 20 build/operator-reported run); do not use those timestamps for chronology without reconciliation.
+See [all archived logs and measured/calculated results](../reports/README.md).
 
 ## Current Verification Status
 
