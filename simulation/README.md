@@ -1,6 +1,18 @@
 # ASCON FPGA — Simulation and Performance Verification
 
-> **Altera RESET adaptation:** All six wrapper-level testbench files drive the active-low `RESET_N` input by inverting their existing active-high `reset` stimulus. Tests that instantiate ASCON cores or `ASCON_PERFORMANCE_MONITOR` directly keep their active-high reset ports. All original functional simulation clocks and stimuli (10 ns period) are unchanged for this reset-only regression; the DE10-Lite hardware clock is 50 MHz (20 ns). The adapted tests have not yet been rerun. The inherited Basys3 simulation measurements below are reference results, not Altera measurements.
+> **Altera RESET adaptation:** All six wrapper-level testbench files drive the active-low `RESET_N` input by inverting their existing active-high `reset` stimulus. Tests that instantiate ASCON cores or `ASCON_PERFORMANCE_MONITOR` directly keep their active-high reset ports. All original functional simulation clocks and stimuli (10 ns period) are unchanged for this reset-only regression; the DE10-Lite hardware clock is 50 MHz (20 ns). Three selected adapted wrapper suites have been rerun successfully, as reported by the operator; the other five historical workflows have not been rerun for this port. The inherited Basys3 simulation measurements below are reference results, not Altera measurements.
+
+## Altera Performance RESET regression (2026-12-20)
+
+The operator reported passing the following selected ModelSim regressions after the KEY0 polarity change, using the adapted `altera-performance` branch. The 10 ns simulation period was retained; the target board clock remains 50 MHz.
+
+| Workflow | Cases | Result (operator-reported) |
+|---|---:|---|
+| `simulation/encryption/run_v2_full.do` | 1,089 | Passed |
+| `simulation/encryption/run_v2_perf.do` | 24 | Passed |
+| `simulation/decryption/run_wrapper_decrypt.do` | 8 | Passed |
+
+These results were reported in the project work session; raw ModelSim transcripts were not supplied for independent review. The 24 selected performance vectors overlap the full encryption KAT set. The existing eight-workflow Basys3 results below are retained as historical verification, not claimed as fresh MAX 10 simulations. Quartus compilation, timing/report review and physical hardware verification remain separate stages.
 
 ## Overview
 
