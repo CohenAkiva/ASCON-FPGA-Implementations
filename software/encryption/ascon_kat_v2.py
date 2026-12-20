@@ -2,8 +2,8 @@
 #!/usr/bin/env python3
 """ASCON Performance - Encryption KAT and performance runner.
 
-Target: Raspberry Pi 5 + Digilent Basys3
-FPGA clock: 100 MHz
+Target: Raspberry Pi 5 + Terasic DE10-Lite (MAX 10)
+FPGA clock: 50 MHz
 """
 
 import argparse
@@ -23,7 +23,7 @@ DATA_OUT_PINS = [21, 4, 18, 14, 15, 7, 8, 9]
 TO_WRITE_PIN = 10
 TO_READ_PIN = 11
 
-CLOCK_HZ = 100_000_000
+CLOCK_HZ = 50_000_000
 
 # Register addresses
 REG_COMMAND = 48
@@ -351,7 +351,7 @@ def main():
 
     print("ASCON Performance - Encryption")
     print("Check wiring and Performance bitstream.")
-    print("Press and release Basys3 RESET.")
+    print("Press and release DE10-Lite KEY0.")
 
     input("Press ENTER to start...")
 

@@ -2,8 +2,8 @@
 #!/usr/bin/env python3
 """ASCON Performance - Authenticated decryption hardware test.
 
-Target: Raspberry Pi 5 + Digilent Basys3
-FPGA clock: 100 MHz
+Target: Raspberry Pi 5 + Terasic DE10-Lite (MAX 10)
+FPGA clock: 50 MHz
 
 Supports:
     - Positive authentication tests
@@ -31,7 +31,7 @@ DATA_OUT_PINS = [21, 4, 18, 14, 15, 7, 8, 9]
 READ_PIN = 11
 WRITE_PIN = 10
 
-CLOCK_HZ = 100_000_000
+CLOCK_HZ = 50_000_000
 
 
 # ------------------------------------------------------------------
@@ -657,7 +657,7 @@ def main():
 
     print("Check common GND and 3.3V GPIO levels.")
     print("Load Performance decryption bitstream.")
-    print("Press and release Basys3 center RESET.")
+    print("Press and release DE10-Lite KEY0.")
 
     input("Press ENTER to start...")
 

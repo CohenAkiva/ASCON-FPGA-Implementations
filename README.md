@@ -1,6 +1,6 @@
 # ASCON FPGA Implementations — Performance
 
-> **Altera Performance port — RESET and Quartus build scripts adapted; compilation pending.** This branch is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). DE10-Lite/MAX 10 board constraints for the 50 MHz onboard clock and active-low KEY0 are staged. The two wrappers and six wrapper testbenches now implement the KEY0 active-low interface while preserving internal active-high reset semantics. The functional simulation clock stimuli (10 ns period) are unchanged; the target hardware clock is 50 MHz. The reset changes have been source-reviewed but not yet simulated or compiled for MAX 10. The two Quartus build scripts now reuse the Altera Basic flow with the Performance monitor included and variant-specific archive names. Tcl source review is complete; Quartus compilation has not been run. Python clock calculations and reset instructions still require the Altera-specific adaptations. The Basys3 reports and bitstreams remain on the original branch; there are no Altera Performance build or hardware results yet. The inherited architecture and platform-specific sections below are reference material pending the documentation update. Do not use this branch for programming until the adaptations, compilation, and report review are complete.
+> **Altera Performance port — RESET, Quartus build scripts and Python adapted; compilation pending.** This branch is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). DE10-Lite/MAX 10 board constraints for the 50 MHz onboard clock and active-low KEY0 are staged. The two wrappers and six wrapper testbenches now implement the KEY0 active-low interface while preserving internal active-high reset semantics. The functional simulation clock stimuli (10 ns period) are unchanged; the target hardware clock is 50 MHz. The reset changes have been source-reviewed but not yet simulated or compiled for MAX 10. The two Quartus build scripts now reuse the Altera Basic flow with the Performance monitor included and variant-specific archive names. Tcl source review is complete; Quartus compilation has not been run. The three Python utilities now use the DE10-Lite KEY0 instructions and calculate FPGA performance at 50 MHz with the original GPIO mapping and register protocol. Python syntax and offline performance calculation checks passed; Python hardware execution is pending. The Basys3 reports and bitstreams remain on the original branch; there are no Altera Performance build or hardware results yet. The inherited architecture and platform-specific sections below are reference material pending the documentation update. Do not use this branch for programming until the adaptations, compilation, and report review are complete.
 
 ## Project Overview
 
@@ -671,7 +671,7 @@ python3 software/decryption/test_ascon_decrypt_report.py \
     verification/KAT/LWC_AEAD_KAT_128_128.txt \
     --max-cases 561 \
     --negative \
-    --revision basys3-performance-v1.0 \
+    --revision ACTUAL_BUILD_ID \
     --output ascon_decrypt_full.txt \
     --csv ascon_decrypt_full.csv
 ```

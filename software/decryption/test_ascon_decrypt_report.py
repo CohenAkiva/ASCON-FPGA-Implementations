@@ -2,8 +2,8 @@
 #!/usr/bin/env python3
 """ASCON Performance - Decryption hardware KAT report.
 
-Target: Raspberry Pi 5 + Digilent Basys3
-FPGA clock: 100 MHz
+Target: Raspberry Pi 5 + Terasic DE10-Lite (MAX 10)
+FPGA clock: 50 MHz
 
 Supports:
     - Positive authentication tests
@@ -493,7 +493,7 @@ def main():
 
     print("Check common GND and GPIO wiring.")
     print("Load Performance decryption bitstream.")
-    print("Press and release Basys3 center RESET.")
+    print("Press and release DE10-Lite KEY0.")
 
     input("Press ENTER to start...")
 

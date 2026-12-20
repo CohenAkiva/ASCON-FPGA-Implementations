@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains Python utilities for functional hardware verification and performance measurement of the ASCON-AEAD128 encryption and authenticated-decryption implementations targeting the Digilent Basys3 FPGA board.
+This directory contains Python utilities for functional hardware verification and performance measurement of the ASCON-AEAD128 encryption and authenticated-decryption implementations targeting the Terasic DE10-Lite (Altera MAX 10) FPGA board.
 
 The Raspberry Pi 5 communicates with the FPGA through a byte-oriented GPIO register interface.
 
@@ -53,18 +53,20 @@ All execution examples assume the repository root as the current working directo
 | Parameter | Configuration |
 |---|---|
 | Host controller | Raspberry Pi 5 |
-| FPGA board | Digilent Basys3 |
-| FPGA device | Xilinx Artix-7 `xc7a35tcpg236-1` |
+| FPGA board | Terasic DE10-Lite |
+| FPGA device | Altera MAX 10 `10M50DAF484C7G` |
 | Implementation variant | Performance |
-| Nominal FPGA clock | 100 MHz |
-| Nominal clock period | 10 ns |
-| GPIO logic standard | 3.3 V |
+| Nominal FPGA clock | 50 MHz |
+| Nominal clock period | 20 ns |
+| GPIO logic standard | 3.3-V LVTTL |
 | Address bus | 6 bits |
 | Input data bus | 8 bits |
 | Output data bus | 8 bits |
 | Python version | Python 3.9 or later |
 | GPIO library | gpiozero |
 | GPIO backend | lgpio |
+
+The FPGA uses its onboard 50 MHz clock. The onboard KEY0 button provides the active-low `RESET_N` signal; no Raspberry Pi reset wire is required. The encryption and decryption utilities both use `CLOCK_HZ = 50_000_000`, and the decryption report imports this constant from the single-case utility.
 
 The configured clock frequency is used for performance calculations. It does not independently establish timing closure or maximum operating frequency.
 
@@ -116,17 +118,17 @@ Bus arrays are ordered from least significant bit to most significant bit.
 | `TO_WRITE` | 10 |
 | `TO_READ` | 11 |
 
-The data and address buses preserve the physical interface of the Basic implementation.
+The data and address buses, GPIO directions, strobe timing, and register protocol preserve the Altera Basic physical interface. The Performance-specific counter addresses and readback operations are retained from the Basys3 Performance implementation.
 
 No additional GPIO connections are required for performance measurements.
 
-For the complete FPGA package-pin, PMOD, BCM, and physical-header mapping, see:
+For the complete FPGA package-pin, JP1, BCM, and physical-header mapping, see:
 
 [FPGA Constraints and Wiring](../constraints/README.md)
 
 ## Electrical Requirements
 
-- Connect a common ground between Raspberry Pi and Basys3.
+- Connect a common ground between Raspberry Pi and DE10-Lite.
 - Use 3.3 V GPIO logic levels.
 - Do not connect 5 V signals to the GPIO interface.
 - Do not connect the boards' 3.3 V supply rails together.
@@ -317,10 +319,10 @@ A counter mismatch is treated as a verification error.
 ### FPGA processing latency
 
 ```text
-Latency [ns] = TOTAL_CYCLES × 10
+Latency [ns] = TOTAL_CYCLES × 20
 ```
 
-This calculation assumes a nominal FPGA clock frequency of 100 MHz.
+This calculation assumes the DE10-Lite nominal FPGA clock frequency of 50 MHz. For identical cycle counts and payload size, the calculated FPGA latency doubles and effective FPGA throughput halves relative to the Basys3 100 MHz reference; host timings are measured independently.
 
 More generally:
 
@@ -591,12 +593,12 @@ python3 software/decryption/test_ascon_decrypt_report.py \
 verification/KAT/LWC_AEAD_KAT_128_128.txt \
 --max-cases 561 \
 --negative \
---revision basys3-performance-v1.0 \
+--revision ACTUAL_BUILD_ID \
 --output ascon_decrypt_full.txt \
 --csv ascon_decrypt_full.csv
 ```
 
-The revision value must correspond to the actual FPGA build under test. The example release tag is intended for the planned Performance reference release.
+The revision value must correspond to the actual FPGA build under test. Replace the placeholder with the actual Altera Performance build identity.
 
 ### Command-line options
 
@@ -705,7 +707,7 @@ This avoids incorrectly using an unweighted arithmetic average of individual tra
 
 ## Simulation Reference Measurements
 
-The following values are reference measurements from previous RTL simulations at a nominal clock frequency of 100 MHz.
+The following values are historical Basys3 reference measurements from previous RTL simulations at a nominal clock frequency of 100 MHz (10 ns testbench period). These are retained unchanged as the simulation reference, not 50 MHz Altera results. If the same cycle counts are obtained on MAX 10, the 50 MHz latency and throughput must be recalculated as described above.
 
 They are not new Raspberry Pi hardware measurements.
 
@@ -726,18 +728,18 @@ For the complete simulation methodology and recorded results, see:
 
 ## Recommended Hardware Verification Sequence
 
-When the physical boards become available:
+After compilation and interface/report review:
 
 1. Verify the FPGA and Raspberry Pi wiring.
 2. Confirm the selected GPIO configuration.
 3. Program the Performance encryption bitstream.
-4. Reset the FPGA.
+4. Press and release DE10-Lite KEY0.
 5. Run a single encryption KAT.
 6. Compare the hardware cycle measurements with simulation.
 7. Run a limited encryption regression.
 8. Run the complete encryption KAT set.
 9. Program the Performance decryption bitstream.
-10. Reset the FPGA.
+10. Press and release DE10-Lite KEY0.
 11. Run the single-case positive decryption test.
 12. Run the single-case negative decryption test.
 13. Run a limited multi-vector decryption regression.
@@ -804,11 +806,11 @@ For each physical hardware verification session, record:
 
 - Git branch, commit, and release tag.
 - FPGA bitstream identity and checksum.
-- Vivado version and implementation configuration.
+- Quartus Prime version and implementation configuration.
 - FPGA clock frequency.
 - Raspberry Pi model and operating-system version.
 - Python, gpiozero, and lgpio versions.
-- XDC revision and wiring configuration.
+- QSF/SDC revision and wiring configuration.
 - GPIO hold time.
 - Reference KAT file and SHA-256 digest.
 - Exact execution command.
@@ -828,12 +830,13 @@ Do not label expected or simulated results as measured hardware results.
 
 | Item | Status |
 |---|---|
-| Encryption Python utility | Prepared |
-| Single-case decryption Python utility | Prepared |
-| Multi-vector decryption report utility | Prepared |
+| Encryption Python utility | Adapted for DE10-Lite 50 MHz / KEY0 |
+| Single-case decryption Python utility | Adapted for DE10-Lite 50 MHz / KEY0 |
+| Multi-vector decryption report utility | Adapted for DE10-Lite 50 MHz / KEY0 |
 | GPIO register-map adaptation | Completed at source-design level |
 | Performance-counter support | Implemented in prepared software |
-| Python syntax verification | Pending confirmation |
+| Python syntax verification | Passed for all three scripts |
+| Offline performance calculations | Passed with mocked counter values (including zero-length payload and rejected tag) |
 | Current-build Raspberry Pi execution | Pending |
 | Current-build encryption hardware regression | Pending |
 | Current-build decryption hardware regression | Pending |
@@ -854,9 +857,9 @@ Physical hardware verification is required before declaring the Performance soft
 
 **Project:** ASCON FPGA Implementations  
 **Implementation:** Performance  
-**Git branch:** `performance`  
-**Target board:** Digilent Basys3  
+**Git branch:** `altera-performance`  
+**Target board:** Terasic DE10-Lite  
 **Host controller:** Raspberry Pi 5  
-**Nominal clock:** 100 MHz  
-**Basic reference:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-performance-v1.0`
+**Nominal clock:** 50 MHz  
+**Altera Basic reference:** `altera-basic`  
+**Historical Basys3 reference:** `performance`
