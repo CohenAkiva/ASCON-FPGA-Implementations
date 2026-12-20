@@ -20,7 +20,7 @@ The software extends the Basic reference implementation by supporting FPGA perfo
 - Compare valid-tag and invalid-tag processing cycles.
 - Preserve structured results for reproducible engineering analysis.
 
-**Current build status (2026-12-20):** both MAX 10 Performance reference SOFs have been generated and archived; hardware tests on these specific images are pending. Use [the reference SOFs](../bitstreams/README.md).
+**Current build status (2026-12-20):** both MAX 10 Performance reference SOFs have been generated and archived; the reported hardware regressions passed (2,211/2,211 full tests). Use [the reference SOFs](../bitstreams/README.md).
 
 **Verification scope:** These programs are hardware test utilities, not RTL simulation testbenches. Successful ModelSim simulations do not establish successful physical hardware execution of these Python utilities.
 
@@ -828,6 +828,26 @@ Generated hardware reports should be preserved separately from synthesis, implem
 
 Do not label expected or simulated results as measured hardware results.
 
+## Recorded hardware run commands (DE10-Lite, operator-reported 2026-12-20)
+
+The three Python scripts and KAT file were placed together under `/home/raspberrypi/ASCON/altera Performance`. Use the matching automatic encryption or decryption SOF; stop any running hardware test before switching images. Press and release KEY0 when prompted. The commands below reproduce the saved filenames. Encryption uses `tee` for TXT in addition to its automatic CSV; the decryption report utility writes TXT and CSV directly. In Bash, `set -o pipefail` is recommended so a pipeline cannot hide a Python error. Use fresh output paths if repeating an archived run.
+
+```bash
+cd "/home/raspberrypi/ASCON/altera Performance"
+set -o pipefail
+# Encryption image (20261220_162028)
+python3 -u ascon_kat_v2.py LWC_AEAD_KAT_128_128.txt --count 529 --output performance_encryption_count529.csv | tee performance_encryption_count529.txt
+python3 -u ascon_kat_v2.py LWC_AEAD_KAT_128_128.txt --limit 10 --output performance_encryption_10_cases.csv | tee performance_encryption_10_cases.txt
+python3 -u ascon_kat_v2.py LWC_AEAD_KAT_128_128.txt --limit 1089 --output performance_encryption_full_1089.csv | tee performance_encryption_full_1089.txt
+# Switch to decryption image (20261220_162618)
+python3 -u test_ascon_decrypt_pi.py | tee performance_decryption_positive.txt
+python3 -u test_ascon_decrypt_pi.py --negative | tee performance_decryption_negative.txt
+python3 test_ascon_decrypt_report.py LWC_AEAD_KAT_128_128.txt --max-cases 10 --negative --output performance_decryption_10_cases.txt --csv performance_decryption_10_cases.csv --revision d29a5cc4cbb3dffac6270d0130de161015f7f189
+python3 test_ascon_decrypt_report.py LWC_AEAD_KAT_128_128.txt --max-cases 561 --negative --output performance_decryption_full_1122.txt --csv performance_decryption_full_1122.csv --revision d29a5cc4cbb3dffac6270d0130de161015f7f189
+```
+
+See [all archived logs and measured/calculated results](../reports/README.md). The raw decryption headers carry an inconsistent host wall-clock date (October 6 versus the December 20 build/operator-reported run); do not use those timestamps for chronology without reconciliation.
+
 ## Current Verification Status
 
 | Item | Status |
@@ -839,12 +859,12 @@ Do not label expected or simulated results as measured hardware results.
 | Performance-counter support | Implemented in prepared software |
 | Python syntax verification | Passed for all three scripts |
 | Offline performance calculations | Passed with mocked counter values (including zero-length payload and rejected tag) |
-| Current-build Raspberry Pi execution | Pending |
-| Current-build encryption hardware regression | Pending |
-| Current-build decryption hardware regression | Pending |
-| Hardware/simulation performance comparison | Pending |
+| Current-build Raspberry Pi execution | Passed on Raspberry Pi 5 (Python 3.13.5); logs archived |
+| Current-build encryption hardware regression | 1,089/1,089 full KATs; 11/11 smoke executions |
+| Current-build decryption hardware regression | 1,122/1,122 full tests; 22/22 smoke executions |
+| Hardware/simulation performance comparison | Hardware cycle and throughput evidence archived; detailed cross-platform comparison remains future work |
 
-Physical hardware verification is required before declaring the Performance software and FPGA combination fully validated.
+Functional hardware verification has passed the supported regression scope. See [hardware results and provenance limitations](../reports/README.md#hardware-verification--operator-reported-2026-12-20). Full electrical, CDC and side-channel sign-off is outside this evidence.
 
 ## Related Documentation
 

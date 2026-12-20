@@ -1,0 +1,95 @@
+ASCON Performance - Encryption
+Check wiring and Performance bitstream.
+Press and release DE10-Lite KEY0.
+Press ENTER to start...-------------------------------------------------------
+Count=1 AD=0 PT=0 PASS
+INIT cycles  : 18
+AD cycles    : 0
+PT cycles    : 17
+TOTAL cycles : 35
+FPGA latency : 700.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1035.584 ms
+-------------------------------------------------------
+Count=2 AD=1 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1172.971 ms
+-------------------------------------------------------
+Count=3 AD=2 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1190.481 ms
+-------------------------------------------------------
+Count=4 AD=3 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1205.783 ms
+-------------------------------------------------------
+Count=5 AD=4 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1221.031 ms
+-------------------------------------------------------
+Count=6 AD=5 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1236.713 ms
+-------------------------------------------------------
+Count=7 AD=6 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1253.200 ms
+-------------------------------------------------------
+Count=8 AD=7 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1266.938 ms
+-------------------------------------------------------
+Count=9 AD=8 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1282.721 ms
+-------------------------------------------------------
+Count=10 AD=9 PT=0 PASS
+INIT cycles  : 17
+AD cycles    : 13
+PT cycles    : 17
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 0.00 Mbit/s
+Host time    : 1298.537 ms
+ALL 10 KAT CASES PASSED
+Report saved to: /home/raspberrypi/ASCON/altera Performance/performance_encryption_10_cases.csv

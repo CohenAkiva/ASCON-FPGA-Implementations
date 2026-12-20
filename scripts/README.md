@@ -109,10 +109,10 @@ The reports, bitstream and local project directories share the same build ID (re
 
 ## Acceptance and troubleshooting
 
-**Status: both automated reference builds completed successfully (2026-12-20).** Encryption: `20261220_162028`; decryption: `20261220_162618`. Both started with clean working trees and completed report and SOF generation. See the linked results for source commits, values and verification limits. Manual Quartus exercises should use independent projects outside the repository and must not overwrite the reference files.
+**Status: both automated reference builds completed successfully (2026-12-20).** Encryption: `20261220_162028`; decryption: `20261220_162618`. Both started with clean working trees and completed report and SOF generation. See the linked results for source commits, values and verification limits. Manual Quartus exercises were completed in independent projects outside the repository. Both reproduced the automatic build's post-fit LE/register counts, Fmax, CLK slack and total/core/I/O power estimates. Only the original automatic reference archives are retained; equality of summary metrics does not establish byte-identical SOFs.
 
 Check the final message, `build_info.txt`, console logs and any `*.error.txt` files. Review Fitter pin assignments, timing summaries at all required corners, unconstrained paths, CDC findings, electrical warnings and power confidence. A file's existence or a successful command is not proof of timing, CDC or electrical sign-off.
 
-If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history or separate local archives rather than duplicating them in the active tree. Further electrical, CDC and physical verification remains necessary before a hardware-validated release.
+If the script fails, retain its logs and generated project for diagnosis. Re-run with a fresh timestamp after correcting the cause. Do not overwrite reference artifacts. Retain obsolete artifacts in Git history or separate local archives rather than duplicating them in the active tree. The reported functional hardware regressions have passed on the automatic reference images; further electrical and CDC sign-off remains outside the completed scope.
 
 See [reference results](../reports/README.md) and [bitstream documentation](../bitstreams/README.md).

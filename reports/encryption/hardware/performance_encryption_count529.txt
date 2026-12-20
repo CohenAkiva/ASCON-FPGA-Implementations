@@ -1,0 +1,14 @@
+ASCON Performance - Encryption
+Check wiring and Performance bitstream.
+Press and release DE10-Lite KEY0.
+Press ENTER to start...-------------------------------------------------------
+Count=529 AD=0 PT=16 PASS
+INIT cycles  : 18
+AD cycles    : 0
+PT cycles    : 29
+TOTAL cycles : 47
+FPGA latency : 940.0 ns
+Throughput   : 136.17 Mbit/s
+Host time    : 1526.963 ms
+ALL 1 KAT CASES PASSED
+Report saved to: /home/raspberrypi/ASCON/altera Performance/performance_encryption_count529.csv

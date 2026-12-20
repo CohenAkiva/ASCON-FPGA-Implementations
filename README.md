@@ -1,6 +1,6 @@
 # ASCON FPGA Implementations — Performance
 
-> **Altera Performance port — automated encryption and decryption builds completed; hardware KATs pending (2026-12-20).** This branch targets Terasic DE10-Lite / MAX 10 `10M50DAF484C7G`, 50 MHz, active-low KEY0 reset, Raspberry Pi 5 GPIO. It is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). Both wrappers, board constraints, wrapper testbenches, Quartus scripts and Python utilities have been adapted. The operator reported passing the three selected adapted wrapper simulations (1,089 full encryption KATs, 24 encryption performance KATs, 8 decryption integration tests); independent transcripts have not been archived. See [simulation](simulation/README.md), [constraints](constraints/README.md), [Quartus build instructions](scripts/README.md) and [hardware test instructions](software/README.md).
+> **Altera Performance port — automated and manual encryption/decryption builds completed; full hardware KAT regressions passed (operator-reported 2026-12-20).** This branch targets Terasic DE10-Lite / MAX 10 `10M50DAF484C7G`, 50 MHz, active-low KEY0 reset, Raspberry Pi 5 GPIO. It is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). Both wrappers, board constraints, wrapper testbenches, Quartus scripts and Python utilities have been adapted. The operator reported passing the three selected adapted wrapper simulations (1,089 full encryption KATs, 24 encryption performance KATs, 8 decryption integration tests); independent transcripts have not been archived. See [simulation](simulation/README.md), [constraints](constraints/README.md), [Quartus build instructions](scripts/README.md) and [hardware test instructions](software/README.md).
 
 ## Current MAX 10 reference builds
 
@@ -15,7 +15,28 @@
 | Hold slack, slow 85°C (ns) | 0.340 | 0.341 |
 | Estimated total thermal power (mW) | 153.01 | 154.12 |
 
-Both automated builds completed from clean working trees with Quartus Prime Lite 25.1std.0. All reported CLK setup/hold and minimum pulse width slacks are nonnegative across the three reported corners at 50 MHz. Fmax is an internal timing estimate, not a measured frequency; power estimates have low confidence. See [full report index and limitations](reports/README.md) and [reference SOFs and checksums](bitstreams/README.md). Hardware validation must use the reference SOF for the corresponding operation. Manual Quartus builds may be used as learning exercises in a separate project, without duplicating the reference archive.
+Both automated builds completed from clean working trees with Quartus Prime Lite 25.1std.0. All reported CLK setup/hold and minimum pulse width slacks are nonnegative across the three reported corners at 50 MHz. Fmax is an internal timing estimate, not a measured frequency; power estimates have low confidence. See [full report index and limitations](reports/README.md) and [reference SOFs and checksums](bitstreams/README.md). The manual Quartus exercises reproduced the archived reference resource, timing and power metrics for both configurations; no additional manual artifacts are archived in this branch. Hardware testing used the automatic reference images as reported by the operator.
+
+
+## Current MAX 10 hardware verification
+
+**2,211 / 2,211 full regression tests passed**, and 2,244 executions including smoke repetitions. Encryption covered all 1,089 KATs; decryption covered all 561 supported KAT vectors (ciphertext lengths 0–16 bytes) with one valid and one corrupted tag each. The latter released no plaintext. All 561 paired tests had equal total cycle counts, without establishing constant-time or side-channel resistance.
+
+| Metric | Encryption | Valid-tag decryption | Invalid-tag decryption |
+|---|---:|---:|---:|
+| Full regression tests passed | 1,089 / 1,089 | 561 / 561 | 561 / 561 |
+| Total input payload bytes | 17,424 | 4,488 | 4,488 |
+| Total released/output payload bytes | 17,424 | 4,488 | 0 |
+| Total wrapper cycles | 65,043 | 30,231 | 30,231 |
+| Minimum cycles | 35 | 35 | 35 |
+| Maximum cycles | 95 | 83 | 83 |
+| Average cycles | 59.73 | 53.89 | 53.89 |
+| Average FPGA latency (ns) | 1,194.55 | 1,077.75 | 1,077.75 |
+| Aggregate input/payload throughput (Mbit/s) | 107.15 | 59.38 | 59.38 |
+| Aggregate released/output payload throughput (Mbit/s) | 107.15 | 59.38 | 0.00 |
+| Summed measured host transaction time (ms) | 2,193,544.863 | 1,179,542.344 | 1,179,484.126 |
+
+All twelve original TXT/CSV reports are indexed in [reports/README.md](reports/README.md), with exact build provenance, offline evidence checks, nominal clock calculations and the noted Raspberry Pi timestamp discrepancy. For hardware reproduction use the current [software guide](software/README.md) and [configuration images](bitstreams/README.md).
 
 ---
 
@@ -839,7 +860,7 @@ Physical hardware verification may be completed subsequently and must be documen
 
 ---
 
-## Current Implementation Status
+## Historical Basys3 Implementation Status
 
 | Component | Status |
 |---|---|
@@ -868,7 +889,7 @@ Physical hardware verification may be completed subsequently and must be documen
 
 ---
 
-## Reproducibility and Current Limitations
+## Historical Basys3 Reproducibility and Limitations
 
 - Encryption and decryption wrappers both define the entity `wrapper` and must be compiled separately.
 - Simulation verification does not establish physical FPGA correctness.
@@ -885,7 +906,7 @@ Physical hardware verification may be completed subsequently and must be documen
 
 ---
 
-## Future Development
+## Historical Basys3 Development Plan
 
 ### Short-Term Objectives
 
