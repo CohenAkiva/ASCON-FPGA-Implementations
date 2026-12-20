@@ -13,6 +13,24 @@ modelsim.ini
 *.vcd
 *.fst
 
+# Quartus generated directories
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+
+# Quartus temporary files
+*.qws
+*.qdf
+*.qmsg
+*.bak
+*.jdi
+*.sld
+*.done
+
+# Quartus local programming files
+*.pof
+
 # Vivado generated directories
 .Xil/
 *.cache/
@@ -25,14 +43,18 @@ modelsim.ini
 # Vivado checkpoints
 *.dcp
 
-# Vivado temporary files
+# Temporary logs
 *.jou
 *.log
 *.str
 
+# Preserve archived build logs
+!reports/**/*.log
+
 # Python temporary files
 __pycache__/
 *.pyc
+*.pyo
 .venv/
 venv/
 
@@ -45,9 +67,3 @@ desktop.ini
 *.swp
 *.swo
 *~
-
-
-# Python generated files
-__pycache__/
-*.pyc
-*.pyo

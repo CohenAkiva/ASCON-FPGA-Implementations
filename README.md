@@ -1,5 +1,7 @@
 # ASCON FPGA Implementations — Performance
 
+> **Altera Performance port — preparation only.** This branch is derived from [performance (Basys3)](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance). DE10-Lite/MAX 10 board constraints for the 50 MHz onboard clock and active-low KEY0 are staged. The Performance RTL and testbenches, Python clock calculations and reset instructions, and build scripts still require the Altera-specific adaptations. The Basys3 reports and bitstreams remain on the original branch; there are no Altera Performance build or hardware results yet. The inherited architecture and platform-specific sections below are reference material pending the documentation update. Do not use this branch for programming until the adaptations, compilation, and report review are complete.
+
 ## Project Overview
 
 This Electrical and Computer Engineering final project focuses on the design, implementation, verification, and performance evaluation of ASCON-AEAD128 authenticated encryption and decryption hardware using VHDL.
