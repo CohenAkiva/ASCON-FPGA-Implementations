@@ -1,0 +1,13 @@
+Branch: altera-performance
+Source commit: d29a5cc4cbb3dffac6270d0130de161015f7f189
+Quartus: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Device: 10M50DAF484C7G
+Target clock: 50 MHz
+Working tree changes at build start:
+
+Status: STARTED
+Local project and source snapshot: C:/FPGA_Projects/Altera_Projects/automated_performance_decrypt/20261220_162618
+Power command failed: 0
+Extra timing command failed: 0
+Missing reports: 
+Status: BUILD COMPLETE - review reports before sign-off

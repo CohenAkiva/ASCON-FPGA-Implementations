@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Sun Dec 20 16:26:35 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : wrapper
+Top-level Entity Name : wrapper
+Family : MAX 10
+Total logic elements : 4,280
+    Total combinational functions : 3,136
+    Dedicated logic registers : 2,540
+Total registers : 2540
+Total pins : 26
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0
