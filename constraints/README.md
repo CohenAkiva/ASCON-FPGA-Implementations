@@ -6,7 +6,7 @@
 
 The Quartus Settings File (QSF) contains device, pin, I/O and implementation assignments. The Synopsys Design Constraints (SDC) file defines the internal clock and initial timing exceptions. Together they replace the corresponding Xilinx XDC constraints for this port.
 
-The decryption constraints reuse the Basic external interface and timing assumptions. The assignments are inherited from the successfully tested Altera Basic port. No Extended compilation has been performed yet; the pin assignments are not a certified wiring diagram.
+The decryption constraints reuse the Basic external interface and timing assumptions. The QSF/SDC assignment commands match Altera Basic (comments and formatting may differ). The Extended Quartus build completed successfully and all 26 fitted user-pin locations match the QSF. The pin assignments are not a certified wiring diagram.
 
 ## 2. Directory Structure
 
@@ -70,9 +70,9 @@ set_location_assignment PIN_B8 -to RESET_N
 set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 ```
 
-The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Altera Basic uses `RESET_N` and an internal `RESET <= not RESET_N;` adapter. The Extended two-pass decryption wrapper now uses the same adapter. Pressing KEY0 asserts internal RESET; releasing KEY0 deasserts it. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The prior Basic Fitter/compilation logs confirm Schmitt Trigger at B8; Extended Fitter verification is pending.
+The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Altera Basic uses `RESET_N` and an internal `RESET <= not RESET_N;` adapter. The Extended two-pass decryption wrapper now uses the same adapter. Pressing KEY0 asserts internal RESET; releasing KEY0 deasserts it. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The [Extended fitted pin report](../reports/decryption/20261221_151008/wrapper.pin) confirms RESET_N at B8 with 3.3 V Schmitt Trigger and CLK at P11.
 
-Only the external reset polarity has been adapted here. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully on Basic; Extended testing and recovery/removal and CDC analysis remain pending. This is not reset sign-off.
+Only the external reset polarity has been adapted here. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual KEY0 reset operation was exercised during the successful Extended hardware tests. The timing report contains no recovery or removal paths to report; this is not proof of synchronized reset release or reset sign-off.
 
 ## 6. External Interface
 
@@ -140,11 +140,11 @@ The following package-pin assignments are transcribed from the decryption QSF, r
 
 The decryption QSF specifies 3.3-V LVTTL for the GPIO interface and clock, 3.3 V Schmitt Trigger for KEY0, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
 
-Prior Altera builds reported warning 169177 concerning MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
+The Extended Fitter also reported warning 169177 concerning 18 pins and MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
 
 ## 9. Clock Domain Crossing and Synchronization
 
-The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited decryption wrapper uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Prior Altera builds issued warning 10335 for the Xilinx-specific ASYNC_REG attribute. The decryption QSF applies the following Quartus assignment to each synchronizer register:
+The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited decryption wrapper uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Quartus reports warning 10335 for the inherited Xilinx-specific ASYNC_REG attribute; the explicit Quartus assignments are retained. The decryption QSF applies the following Quartus assignment to each synchronizer register:
 
 ```tcl
 set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to write_sync1
@@ -193,7 +193,11 @@ Accept internal timing only if the relevant constrained paths meet setup, hold a
 
 ## 13. Verification Status
 
-The device, assignments and external interface are inherited from Altera Basic. No new Extended FPGA build or hardware test has been performed. Extended fitting, timing, electrical/interface and reset-release review, and physical verification are pending. The QSF/SDC files match the Basic assignments; the extended decryption wrapper's RESET_N port now matches the QSF assignment.
+Build [`20261221_151008`](../reports/decryption/20261221_151008) fitted successfully, with 26 user pins matching all QSF locations. The reported worst internal setup, hold and minimum pulse-width slacks are +7.170 ns, +0.148 ns and +9.325 ns; TNS is zero for all reported CLK checks. The worst reported Fmax is 77.94 MHz, above the 50 MHz target.
+
+The targeted synchronizer first-to-second-stage setup paths have +18.669 ns write and +19.172 ns read slack (slow 85 C model). The metastability report identifies four user-specified **one-register** chains with RESET_N as the asynchronous source; its MTBF estimates must not be interpreted as a complete two-register strobe CDC or reset sign-off. The check_timing report lists missing input delays for 17 inputs and output delays for 8 outputs; the STA report lists 15 unconstrained input ports (the two strobe first-stage paths have false-path exceptions) and 8 unconstrained output ports. No recovery/removal paths are reported.
+
+The physical GPIO protocol was exercised across all 4,290 applicable KAT tests at a 5 ms GPIO phase delay. Functional validation does not establish full external timing, CDC, electrical or reset-release sign-off. See [implementation reports and hardware results](../reports/README.md).
 
 ## 14. Related Documentation
 
@@ -203,7 +207,7 @@ The device, assignments and external interface are inherited from Altera Basic. 
 - [Raspberry Pi Software](../software/README.md)
 - [Implementation Reports](../reports/README.md)
 
-### Manufacturer references for the next review
+### Manufacturer references for board-level reviews
 
 - Terasic DE10-Lite User Manual and board schematic.
 - Altera MAX 10 General Purpose I/O User Guide.

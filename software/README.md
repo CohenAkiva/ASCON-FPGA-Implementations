@@ -2,7 +2,7 @@
 
 **Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
 
-**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. New Altera wrapper simulation, fitting, timing and physical verification are pending. The host scripts now identify DE10-Lite, 50 MHz and KEY0; the GPIO numbering is unchanged. Do not run on physical hardware until a verified Extended SOF is available.
+**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. Altera wrapper simulation, Quartus fitting, reported internal timing checks and physical KAT verification have been completed. The host scripts now identify DE10-Lite, 50 MHz and KEY0; the GPIO numbering is unchanged. Use the [archived and checksum-verified Extended SOF](../bitstreams/README.md) for the documented hardware campaign.
 
 ## 1. Overview
 
@@ -24,7 +24,7 @@ Encryption software remains available in Basic. This branch maintains the decryp
 | Communication | Parallel GPIO through JP1 |
 | Branch | altera-extended-decryption |
 | Reference branch | altera-basic |
-| Release | Altera Extended decryption port — pending |
+| Status | Altera Extended decryption — functional hardware verification completed |
 
 ## 2. Directory Structure
 
@@ -192,7 +192,7 @@ The decryption software uses a configurable GPIO phase delay.
 
 The default delay is 5 ms.
 
-This delay is a host-side communication parameter and do not represent FPGA clock periods.
+This delay is a host-side communication parameter and does not represent FPGA clock periods.
 
 ## 8. GPIO Interface Implementation
 
@@ -440,7 +440,23 @@ python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AE
 python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --all --negative-all
 ```
 
-Complete hardware verification may require a substantial execution time due to GPIO communication delays and repeated transactions.
+Complete hardware verification may require a substantial execution time due to GPIO communication delays and repeated transactions. The documented campaign used the default 5 ms phase delay. To reproduce it from the repository root, program the archived SOF and press and release KEY0 followed by Enter at each prompt:
+
+```bash
+python3 -u software/decryption/test_ascon_decrypt_pi.py 2>&1 | tee extended_decryption_positive.txt
+python3 -u software/decryption/test_ascon_decrypt_pi.py --negative 2>&1 | tee extended_decryption_negative.txt
+python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --max-cases 10 --negative-all --output extended_decryption_10_cases.txt
+python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --all --negative-all --output extended_decryption_full_4290.txt
+```
+
+To resume an interrupted run at its first incomplete vector, preserve the original log and select a distinct output filename. The archived campaign resumed from Count 807 after loss of FPGA board power, reprogramming the same SOF and resetting with KEY0:
+
+```bash
+python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --start-count 807 --max-cases 1 --negative-all --output extended_decryption_retry_807.txt
+python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AEAD_KAT_128_128.txt --start-count 807 --all --negative-all --output extended_decryption_remaining.txt
+```
+
+If the three files are copied into one Raspberry Pi directory instead of the repository layout, run the same commands with the local script and KAT filenames (omit directory prefixes). The original interrupted log, diagnostic retry and continuation are retained separately; overlapping diagnostic cases are excluded from the unique coverage total. See [hardware report summary](../reports/README.md).
 
 ## 16. Negative Authentication Tests
 
@@ -596,7 +612,7 @@ The Extended Decryption branch focuses on extending authenticated-decryption mes
 
 ## 22. Current Verification Status
 
-The six hardware-independent host protocol tests and Python syntax checks passed in a source-only environment after checking the decryption dependency set. New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
+The six hardware-independent host protocol tests and Python syntax checks passed again during the final source-only audit. The physical campaign covered 4,290 distinct successful applicable tests: 1,089 positive, 1,089 invalid TAG, 1,056 invalid CT and 1,056 invalid AD, with 3,166 + 1,124 passes across the original and resumed runs. The original interruption is preserved in the raw reports. The three Altera wrapper-level ModelSim regressions were reported successful on the adapted branch. The clean-source Quartus build, internal clock timing and physical KAT campaign were completed; see [reports](../reports/README.md) for evidence and limitations.
 
 The mock tests do not execute cryptography or GPIO hardware.
 

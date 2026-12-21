@@ -22,16 +22,32 @@ Encryption is identical to the Basic architecture for this FPGA technology, so t
 
 ## Decryption status
 
-New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
+**Status: implementation and functional hardware verification completed.** All 4,290 distinct applicable tests across 1,089 KAT vectors passed on DE10-Lite, across two complementary runs after an interruption caused by loss of board power. The original timeout is preserved in the raw log.
 
 | Activity | Status |
 |---|---|
-| Shared RTL, two-pass wrapper and decryption protocol | Preserved |
-| QSF/SDC assignments | Reused from Altera Basic |
-| KEY0 reset adapter and wrapper testbenches | Adapted; simulation pending |
-| Python reset prompt and platform metadata | Adapted; hardware review pending |
-| Quartus build script | Prepared; RESET_N port present |
-| Simulation, build, timing and hardware testing | Pending |
+| Shared RTL and decryption core | Identical to Altera Basic |
+| QSF/SDC assignments, KEY0 reset adapter | Reused/adapted; all 26 fitted user pins match the QSF |
+| Wrapper ModelSim regressions | Reported passed: full Two-Pass KAT, 9 integration and 6 extra tests |
+| Host protocol unit tests | 6/6 passed; Python syntax verified |
+| Quartus automated build | Successful, build `20261221_151008`; manual build reproduced summary figures |
+| Internal clock timing | Meets reported 50 MHz setup, hold and minimum pulse-width constraints |
+| Physical decryption KAT | 4,290/4,290 distinct tests passed; interrupted attempt retained |
+
+### Implementation and hardware results
+
+| Metric | Extended decryption |
+|---|---:|
+| Logic elements | 3,681 / 49,760 |
+| Registers | 2,446 |
+| User pins | 26 |
+| Memory bits / embedded multipliers / PLLs | 0 / 0 / 0 |
+| Target clock / lowest reported Fmax | 50 MHz / 77.94 MHz |
+| Worst reported setup / hold slack | +7.170 ns / +0.148 ns |
+| Estimated total thermal power | 152.14 mW (low confidence, vectorless estimate) |
+| Positive / invalid TAG / invalid CT / invalid AD | 1,089 / 1,089 / 1,056 / 1,056 passed |
+
+The [archived SOF](bitstreams/decryption/20261221_151008/ascon_extended_decrypt.sof) was used for both runs (confirmed by the operator); [build reports](reports/decryption/20261221_151008) and [raw hardware logs](reports/decryption/hardware) are preserved. See [report interpretation and recovery details](reports/README.md). The build is not full external timing, CDC, reset-release, electrical or security sign-off.
 
 ## Repository structure
 
@@ -49,7 +65,7 @@ New simulations, Quartus fitting, timing, SOF generation and hardware verificati
 
 ## Verification workflow
 
-Run the decryption regressions and automated build; review the fit, timing, pin assignments and power reports before programming.
+To reproduce the implementation, run the decryption regressions and automated build; review fit, timing, pin assignments and power reports before programming. For the archived image and checksum, see [bitstreams](bitstreams/README.md). For the hardware KAT commands and recovery procedure, see [software](software/README.md).
 
 Run hardware-independent host protocol verification:
 
@@ -57,6 +73,6 @@ Run hardware-independent host protocol verification:
 python -m unittest discover -s software/tests -v
 ```
 
-Do not program a new two-pass image until the reset and board-specific checks have been completed.
+For any new image or wiring change, repeat the reset and board-specific checks before programming.
 
-The [historical Basys3 release and complete original documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) are preserved. The [comparative analysis](docs/implementation_comparison.md) describes historical Basys3 measurements, not new Altera measurements.
+The [historical Basys3 release and complete original documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) are preserved. The [comparative analysis](docs/implementation_comparison.md) describes historical Basys3 measurements; current Altera measurements are documented in [reports](reports/README.md).

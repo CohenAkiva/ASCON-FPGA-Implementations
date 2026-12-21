@@ -6,6 +6,17 @@ Use [ascon_basic_encrypt.sof](https://github.com/CohenAkiva/ASCON-FPGA-Implement
 
 ## Extended decryption
 
-Pending: after the Quartus build and report review, archive `ascon_extended_decrypt.sof` under `bitstreams/decryption/<timestamp>/`. Record the source commit and SHA-256; review the fitted pin and timing reports before programming.
+| Parameter | Value |
+|---|---|
+| Programming file | [ascon_extended_decrypt.sof](decryption/20261221_151008/ascon_extended_decrypt.sof) |
+| Build | `20261221_151008` |
+| Source commit | [`f4e726c`](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/f4e726c830c37d83a0516afc7fcb14857f03b082) |
+| Device / clock | 10M50DAF484C7G / 50 MHz |
+| Quartus | 25.1std.0 Build 1129, Lite Edition |
+| SHA-256 | `c7e93aecafdbe5d98183b4ba64d14cee2bae5e3f86630cc12ad4d0019fc202dc` |
+
+The archived SOF checksum was independently verified against the recorded local checksum. The operator confirmed that this exact build was selected both before and after the loss of board power. It passed all 4,290 distinct applicable KAT tests across the two complementary runs. See [implementation reports](../reports/decryption/20261221_151008) and [hardware validation](../reports/README.md).
+
+Program the SOF through the Quartus Programmer using USB-Blaster, JTAG and Program/Configure. The SOF configuration is volatile; after the board loses power, program it again before running the host tests. Use KEY0 to reset before starting a new script as prompted.
 
 The two-pass image and Basic encryption image are alternative FPGA configurations, not concurrent modules.

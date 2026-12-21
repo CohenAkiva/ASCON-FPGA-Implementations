@@ -2,7 +2,7 @@
 
 **Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
 
-**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. New Altera wrapper simulation, fitting, timing and physical verification are pending. The simulation's existing 10 ns clock period is retained for the cycle-based functional regression; the physical clock constraint is 20 ns (50 MHz).
+**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. Altera wrapper simulation, Quartus fitting, reported internal timing checks and physical KAT verification have been completed. The simulation's existing 10 ns clock period is retained for the cycle-based functional regression; the physical clock constraint is 20 ns (50 MHz).
 
 ## 1. Overview
 
@@ -487,9 +487,9 @@ Consequently, functional simulation must not be interpreted as:
 
 ## 15. Verification Status
 
-New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
+The three Altera wrapper-level ModelSim regressions were reported successful on the adapted branch. The clean-source Quartus build, internal clock timing and physical KAT campaign were completed; see [reports](../reports/README.md) for evidence and limitations.
 
-The configured test counts and expected success messages above describe the test environment; simulator transcripts should be reviewed separately. Hardware evidence is linked in [reports](../reports/README.md).
+The operator reported successful completion of the full Two-Pass KAT, 9 integration and 6 extra wrapper tests on `altera-extended-decryption`. The simulator transcripts are not archived in this branch. The current audit independently reran the six host-protocol unit tests and reviewed the build and hardware records; it did not rerun ModelSim or Quartus. Hardware evidence is linked in [reports](../reports/README.md).
 
 ---
 
@@ -510,6 +510,6 @@ The configured test counts and expected success messages above describe the test
 **Simulator:** ModelSim  
 **Hardware description language:** VHDL-2008  
 **Verification approach:** KAT and directed functional regression  
-**Git branch:** `extended-decryption`  
-**Reference architecture:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-extended-decryption-v1.0`
+**Git branch:** `altera-extended-decryption`  
+**Reference architecture:** `altera-basic` (shared core; inherited Basys3 testbenches)  
+**Port status:** Altera wrapper functional regression reported passed

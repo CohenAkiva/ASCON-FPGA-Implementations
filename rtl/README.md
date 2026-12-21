@@ -2,7 +2,7 @@
 
 **Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
 
-**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. New Altera wrapper simulation, fitting, timing and physical verification are pending.
+**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. Altera wrapper simulation, Quartus fitting, reported internal timing checks and physical KAT verification have been completed.
 
 ## 1. Overview
 
@@ -422,7 +422,7 @@ Compile the following files in order:
 
 ## 14. Verification Status
 
-New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
+The three Altera wrapper-level ModelSim regressions were reported successful on the adapted branch. The clean-source Quartus build, internal clock timing and physical KAT campaign were completed; see [reports](../reports/README.md) for evidence and limitations.
 
 See [reports](../reports/README.md) for release evidence. Functional verification is not comprehensive security or external GPIO timing sign-off.
 
@@ -464,6 +464,6 @@ Its principal objectives are:
 **Target FPGA:** Altera MAX 10 `10M50DAF484C7G`  
 **Development board:** Terasic DE10-Lite  
 **Target clock:** 50 MHz  
-**Git branch:** `extended-decryption`  
+**Git branch:** `altera-extended-decryption`  
 **Reference architecture:** `altera-basic`  
-**Port status:** reset adapter implemented; decryption simulation/build/hardware verification pending
+**Port status:** implementation and functional hardware validation completed; see reports for timing and security limitations

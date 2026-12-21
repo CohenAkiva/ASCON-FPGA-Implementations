@@ -1,3 +1,18 @@
+## Altera Extended Decryption — implementation and hardware validation completed
+
+- Completed the adapted wrapper-level ModelSim regressions (full 1,089-vector Two-Pass suite, 9 integration tests and 6 extra tests, operator reported). Rechecked the six host protocol unit tests and Python syntax.
+- Archived the clean-source Quartus build [`20261221_151008`](../reports/decryption/20261221_151008) from `f4e726c830c37d83a0516afc7fcb14857f03b082`; the operator reproduced its summary metrics in the manual Quartus project. Verified the archived SOF checksum and all 26 fitted QSF pin locations.
+- Recorded 3,681 logic elements, 2,446 registers, 77.94 MHz lowest reported Fmax, positive reported 50 MHz internal timing slacks, and an estimated 152.14 mW thermal power (low confidence).
+- Archived all six [hardware reports](../reports/decryption/hardware). The original run was interrupted by board power loss at Count 807, preserving 3,166 passes and the timeout; after reprogramming the same SOF, the diagnostic retry passed and continuation supplied 1,124 more passes. Complete unique coverage: 4,290/4,290 applicable tests across the 1,089 KAT vectors, without counting overlapping smoke/retry results.
+- Rechecked the repository's source and constraint set against the build's source commit. No changes to RTL, Python, simulation, constraints, Tcl, original reports or programming image in this documentation update. Encryption remains reused from the validated Altera Basic implementation.
+- Trust model and engineering limits remain documented: identical trusted replay, no full external timing, reset-release, electrical/CDC or side-channel sign-off.
+
+See [report summaries](../reports/README.md) and [bitstream provenance](../bitstreams/README.md).
+
+---
+
+> Entries below are historical records; pending statements describe the earlier state, not this completed functional-validation state.
+
 ## Altera Extended Decryption — KEY0 reset adapter
 
 - External wrapper: `RESET_N` (active-low KEY0) with `RESET <= not RESET_N` internally; all cryptographic logic and two-pass control logic are unchanged.

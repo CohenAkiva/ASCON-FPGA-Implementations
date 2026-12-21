@@ -1,8 +1,8 @@
 # ASCON FPGA Implementations — Comparative Engineering Analysis
 
-**Historical comparison:** These measurements are from the performed Basys3 builds. Extended encryption is now reused from Basic; its independently generated historical results remain accessible at the immutable commit linked below. No new Altera Extended measurements are asserted.
+**Historical comparison:** These measurements are from the performed Basys3 builds. Extended encryption is now reused from Basic; its independently generated historical results remain accessible at the immutable commit linked below. This document preserves the historical Basys3 comparison; the completed Altera Extended measurements are maintained separately in [the current implementation reports](../reports/README.md).
 
-**Scope:** The numerical comparisons below are historical Xilinx Basys3 results. They must not be interpreted as Altera Extended measurements; the Altera Extended build is pending.
+**Scope:** The numerical comparisons below are historical Xilinx Basys3 results. They must not be interpreted as Altera Extended measurements.
 
 ## 1. Introduction
 
@@ -12,7 +12,7 @@ This document presents a comparative engineering analysis of three ASCON FPGA im
 - Performance Implementation
 - Extended Decryption Implementation
 
-Each variant contains independent encryption and authenticated-decryption implementations.
+The historical comparison included separately generated encryption and authenticated-decryption results for each variant. In the current decryption-only Extended branches, encryption is reused from Basic rather than duplicated.
 
 The objective of this analysis is to evaluate the architectural capabilities, hardware resource requirements, timing characteristics, estimated power consumption, and engineering trade-offs of the different implementations.
 
