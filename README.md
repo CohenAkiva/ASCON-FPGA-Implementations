@@ -1,52 +1,62 @@
 # ASCON FPGA Implementations — Altera Extended Decryption
 
 **Branch:** `altera-extended-decryption`  
-**Platform:** Terasic DE10-Lite / Altera MAX 10 (10M50DAF484C7G)  
-**Clock:** 50 MHz  
+**Platform:** Altera MAX 10 / DE10-Lite  
+**FPGA:** 10M50DAF484C7G  
+**Target clock:** 50 MHz  
 **Host:** Raspberry Pi 5  
+**Reset:** KEY0 (active-low RESET_N adapter pending)
 
 ## Purpose
 
-This branch ports the Extended Decryption variant from [Basys3](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption) to the DE10-Lite, using the already-tested board interface and Quartus workflow of [Altera Basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/altera-basic). The cryptographic cores remain unchanged. Encryption is the Basic architecture; extended decryption uses a distinct two-pass wrapper to verify authentication before releasing plaintext in a second pass, without a message-sized plaintext buffer. The trusted host must replay the same authenticated inputs in both passes; see the [RTL security assumptions](rtl/README.md).
+The Extended Decryption variant reuses the Basic ASCON-AEAD128 decryption core and shared permutation architecture. Its distinct wrapper implements two-pass authenticated decryption for multi-block ciphertext without storing a complete message on the FPGA.
 
-## Encryption reuse
+1. Verification pass: process and authenticate the transaction; suppress external plaintext.
+2. Authorized release pass: reinitialize and replay the same authenticated inputs; release plaintext block by block.
 
-The encryption core, shared RTL, wrapper, wrapper testbench, Python script and KAT vectors are byte-for-byte identical to Altera Basic; the QSF/SDC assignments are identical (only their descriptive comments differ). This branch therefore reuses the validated [Basic encryption SOF](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/46cf6f807110e810af06049d43c3e3ceb76c79d3/bitstreams/encryption/20261217_152102/ascon_basic_encrypt.sof), [implementation reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3/reports/encryption/20261217_152102) and [hardware results](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3/reports/encryption/hardware) (1,089 full-regression KAT cases passed). The encryption source and build tools are retained for reproducibility. No separate Extended encryption build or hardware regression is required or claimed; new build and verification work applies to two-pass decryption only.
+The security model assumes a trusted host replays identical inputs in both passes. The wrapper does not independently retain or compare the entire first-pass transaction; a late release-pass authentication failure cannot revoke already released data. See [RTL architecture and security assumptions](rtl/README.md).
 
-## Port status
+## Reuse of Basic encryption
 
-| Item | Status |
+Encryption is identical to the Basic architecture for this FPGA technology, so the encryption-only RTL, testbench, software, constraints, build script and duplicated artifacts are not maintained here. Use the validated [altera-basic encryption programming file](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/46cf6f807110e810af06049d43c3e3ceb76c79d3/bitstreams/encryption/20261217_152102/ascon_basic_encrypt.sof), [encryption implementation reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3/reports/encryption/20261217_152102) and [hardware KAT results](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3/reports/encryption/hardware). The recorded full encryption regression passed 1,089 cases. No independent Altera Extended encryption build or test is claimed.
+
+## Decryption status
+
+New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
+
+| Activity | Status |
 |---|---|
-| Shared VHDL cores and KAT vectors | Inherited unchanged |
-| Encryption implementation and validation | Reused from Altera Basic; no duplicate build/test |
-| DE10-Lite QSF and SDC | Reused, same assignments |
-| Clock and KEY0 reset | 50 MHz, active-low RESET_N intended |
-| Extended two-pass decryption wrapper | Preserved; RESET_N adaptation pending |
-| Extended decryption testbenches and host scripts | Preserved; board-specific review/adaptation pending |
-| Quartus Tcl build scripts | Prepared; decryption guarded until RESET_N port is adapted |
-| Extended decryption simulation, Quartus builds, timing and hardware tests | Pending |
-
-No Altera Extended two-pass decryption release or hardware test results are claimed yet. The historical Basys3 results are retained in [the original validated commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991).
+| Shared RTL, two-pass wrapper and decryption protocol | Preserved |
+| QSF/SDC assignments | Reused from Altera Basic |
+| KEY0 reset adapter and wrapper testbenches | Pending |
+| Python reset prompt and board review | Pending |
+| Quartus build script | Prepared; guarded until RESET_N is present |
+| Simulation, build, timing and hardware testing | Pending |
 
 ## Repository structure
 
 | Directory | Contents |
 |---|---|
-| [rtl](rtl/README.md) | Shared cryptographic cores and encryption / two-pass decryption wrappers |
-| [simulation](simulation/README.md) | Testbenches and ModelSim scripts |
-| [software](software/README.md) | Raspberry Pi scripts and two-pass protocol tests |
-| [constraints](constraints/README.md) | DE10-Lite device, pin and timing assignments |
-| [scripts](scripts/README.md) | Quartus build Tcl scripts |
-| [verification/KAT](verification/KAT) | Known-answer test vectors |
-| [reports](reports/README.md) | Build and hardware report archive (pending) |
-| [bitstreams](bitstreams/README.md) | SOF archive (pending) |
-| [docs](docs) | Changelog and historical comparison |
+| [rtl](rtl/README.md) | Shared ASCON components, authenticated-decryption core, two-pass wrapper |
+| [simulation](simulation/README.md) | Core and wrapper decryption testbenches and ModelSim scripts |
+| [software](software/README.md) | Raspberry Pi two-pass host software and protocol tests |
+| [constraints](constraints/README.md) | Quartus QSF/SDC for Extended Decryption |
+| [scripts](scripts/README.md) | Decryption build automation |
+| [verification/KAT](verification/KAT) | Shared known-answer test vectors |
+| [reports](reports/README.md) | Decryption reports and hardware test evidence |
+| [bitstreams](bitstreams/README.md) | Decryption programming file |
+| [docs](docs) | Changelog and historical comparative engineering analysis |
 
-## Next steps
+## Verification workflow
 
-1. Adapt the extended decryption wrapper's external reset to KEY0 (active-low).
-2. Adapt corresponding wrapper testbenches and Python prompts; run the two-pass regressions.
-3. Compile two-pass decryption, review fitted pin assignments and timing, and archive the decryption SOF.
-4. Validate two-pass decryption on the DE10-Lite with the existing Raspberry Pi interface; save and document results.
+First adapt the decryption wrapper's external reset to KEY0, update wrapper testbenches and review the host software. Then execute the decryption regressions and automated build; review the fit, timing, pin assignments and power reports before programming.
 
-See the [original Extended Decryption branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption) for the completed Basys3 implementation and its original documentation.
+Run hardware-independent host protocol verification:
+
+```cmd
+python -m unittest discover -s software/tests -v
+```
+
+Do not program a new two-pass image until the reset and board-specific checks have been completed.
+
+The [historical Basys3 release and complete original documentation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) are preserved. The [comparative analysis](docs/implementation_comparison.md) describes historical Basys3 measurements, not new Altera measurements.

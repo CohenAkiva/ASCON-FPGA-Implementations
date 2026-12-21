@@ -1,3 +1,14 @@
+## Extended Decryption branch — decryption-only scope
+
+- Retain shared ASCON package/permutation/round, authenticated-decryption core, two-pass wrapper, all decryption testbenches, scripts, constraints, KAT and host protocol tests.
+- Remove encryption-only RTL, testbench, software, build script, constraints, historical encryption-specific KAT fix note and duplicated encryption artifacts from this branch. Refer to [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3) for the maintained encryption implementation and validation.
+- Preserve original Basys3 encryption build, checksums, hardware reports and detailed documentation in [the original historical commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991); no history is rewritten.
+- Verified the retained decryption source dependencies, six host protocol unit tests and Python syntax in a source-only environment. No new hardware or FPGA compilation was performed during this organizational change.
+
+---
+
+> Entries below record the historical release state at the time of writing; pending/completed statements in those entries are not the current branch status.
+
 ## Altera Extended Decryption — reuse validated Basic encryption
 
 - Verified that encryption RTL, wrapper, simulation testbench, Python and KAT inputs match `altera-basic`; QSF/SDC assignments match as well.

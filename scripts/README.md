@@ -1,24 +1,25 @@
-# Quartus Build Scripts — Altera Extended Decryption
+# Quartus Build Script — Extended Decryption
 
-For this port, only the new two-pass decryption build is required. The encryption script is retained for optional reconstruction; the [validated Basic SOF and reports](../bitstreams/README.md) are reused. If an independent encryption rebuild is needed, run from the repository root on branch `altera-extended-decryption`, with Git and Quartus Prime in PATH:
+This branch maintains only the two-pass decryption build. For encryption, use the [Basic build and validated artifacts](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3/scripts). No duplicate encryption build script is maintained here.
 
-```cmd
-quartus_sh -t scripts/build_encrypt.tcl
-```
+| Parameter | Value |
+|---|---|
+| Expected branch | `altera-extended-decryption` |
+| Tool | Quartus Prime 25.1 Lite |
+| Target part | `10M50DAF484C7G` |
+| Clock | 50 MHz |
+| Top entity | `wrapper` |
+| Wrapper | `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd` |
+| Constraint files | `constraints/de10_lite_decrypt.qsf`, `constraints/de10_lite_decrypt.sdc` |
 
-After adapting the two-pass wrapper to active-low `RESET_N`:
+Compile the shared package, ASCON_ROUND, ASCON_PERMUTATION, ASCON_DECRYPT_TOP_LEVEL and two-pass wrapper using the matching constraints.
+
+Complete the KEY0 RESET_N adapter first (the script guards against the missing port). With Git and Quartus in PATH, from the repository root:
 
 ```cmd
 quartus_sh -t scripts/build_decrypt.tcl
 ```
 
-The scripts reuse the Altera Basic flow. Each targets MAX 10 `10M50DAF484C7G`, top entity `wrapper`, 50 MHz, and the matching DE10-Lite QSF/SDC. They copy the source snapshot into sibling `Altera_Projects/automated_extended_encrypt/<timestamp>` or `automated_extended_decrypt/<timestamp>`, compile, run Power Analyzer, and generate additional timing reports.
+The script snapshots sources under sibling `Altera_Projects/automated_extended_decrypt/<timestamp>` and archives `ascon_extended_decrypt.sof`.
 
-| Direction | Wrapper | SOF filename |
-|---|---|---|
-| Encryption | `rtl/interfaces/wrapper_encrypt.vhd` | `ascon_extended_encrypt.sof` |
-| Decryption | `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd` | `ascon_extended_decrypt.sof` |
-
-Reports and bitstreams go into `reports/<direction>/<timestamp>/` and `bitstreams/<direction>/<timestamp>/`. Review `build_info.txt`, timing, I/O and reports before sign-off. The decryption script checks the active-low port is present before building; manual builds must also wait for the adapter. The new scripts have not yet been run in Quartus.
-
-Original Vivado instructions remain in the [Basys3 branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption/scripts).
+Output: `reports/decryption/<timestamp>/` and `bitstreams/decryption/<timestamp>/`. Inspect `build_info.txt`, fitted I/O, timing, CDC and power reports before programming. See [the historical Basys3 build guide](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991/scripts/README.md) for additional Vivado background.

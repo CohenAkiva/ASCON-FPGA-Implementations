@@ -1,6 +1,8 @@
 # ASCON Simulation and Verification — Extended Decryption
 
-**Altera port status:** The encryption wrapper testbench is adapted to `RESET_N`. The inherited decryption wrapper testbenches still require reset adaptation; the core testbenches remain unchanged. The simulation description below is inherited from Basys3 and does not represent a new Altera regression run.
+**Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
+
+**Altera port status:** The inherited active-high two-pass wrapper and wrapper testbenches must be adapted to KEY0 (`RESET_N`) before a new build or hardware test. The algorithm and host protocol description are inherited from Basys3. Current board assignments are in [constraints](../constraints/README.md).
 
 ## 1. Overview
 
@@ -26,9 +28,6 @@ The verification objectives are:
 ```text
 simulation/
 ├── README.md
-├── encryption/
-│   ├── run_v2_full.do
-│   └── tb_wrapper_v2_full.vhd
 └── decryption/
     ├── run_all_wrapper_two_pass.do
     ├── run_decrypt.do
@@ -43,7 +42,7 @@ simulation/
     └── tb_wrapper_decrypt_two_pass.vhd
 ```
 
-The simulation files are separated into encryption and authenticated-decryption verification environments.
+The simulation files cover authenticated-decryption core and two-pass wrapper verification.
 
 ---
 
@@ -56,15 +55,13 @@ The simulation files are separated into encryption and authenticated-decryption 
 | Compilation command | `vcom -2008` |
 | Simulation command | `vsim` |
 | Simulation library | `work` |
-| Target hardware platform | Digilent Basys3 |
+| Target hardware platform | Terasic DE10-Lite (wrapper reset adaptation pending) |
 | Reference algorithm | ASCON-AEAD128 |
 | Verification method | Known Answer Tests and directed functional tests |
 
 All simulation scripts should be executed from the repository root unless explicitly stated otherwise.
 
-The encryption and decryption wrappers declare the same entity name, `wrapper`.
-
-Therefore, encryption and decryption simulations must use the appropriate wrapper source files and should be executed in independent simulation sessions or libraries.
+Compile only the two-pass decryption wrapper in this branch.
 
 ---
 
@@ -125,33 +122,9 @@ The separation between these verification levels allows cryptographic errors to 
 
 ---
 
-## 6. Encryption Verification
+## 6. Decryption Core Verification
 
-### Testbench
-
-`encryption/tb_wrapper_v2_full.vhd`
-
-### Execution Script
-
-`encryption/run_v2_full.do`
-
-The encryption verification environment is unchanged relative to the Basic reference implementation.
-
-The testbench exercises the encryption wrapper through its external interface and compares the generated cryptographic outputs against reference test data.
-
-### Execution
-
-From the ModelSim Transcript:
-
-```tcl
-do simulation/encryption/run_v2_full.do
-```
-
----
-
-## 7. Decryption Core Verification
-
-### 7.1 Positive KAT Verification
+### 6.1 Positive KAT Verification
 
 **Testbench:** `decryption/tb_ascon_decrypt_top_level.vhd`
 
@@ -178,7 +151,7 @@ The script also configures waveform visualization for the top-level interface, i
 do simulation/decryption/run_decrypt.do
 ```
 
-### 7.2 Negative Authentication Verification
+### 6.2 Negative Authentication Verification
 
 **Testbench:** `decryption/tb_ascon_decrypt_negative.vhd`
 
@@ -200,7 +173,7 @@ Both core-level decryption testbenches and their execution scripts are unchanged
 
 ---
 
-## 8. Two-Pass Wrapper Verification
+## 7. Two-Pass Wrapper Verification
 
 All wrapper-level decryption simulations in this branch compile the Extended Decryption wrapper:
 
@@ -210,7 +183,7 @@ rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd
 
 The underlying cryptographic decryption core remains unchanged.
 
-### 8.1 Full Two-Pass KAT Verification
+### 7.1 Full Two-Pass KAT Verification
 
 **Testbench:** `decryption/tb_wrapper_decrypt_two_pass.vhd`
 
@@ -273,7 +246,7 @@ The testbench also reports a KAT summary containing execution statistics.
 
 ---
 
-## 9. Wrapper Integration Tests
+## 8. Wrapper Integration Tests
 
 **Testbench:** `decryption/tb_wrapper_decrypt.vhd`
 
@@ -309,7 +282,7 @@ ALL 9 TWO-PASS INTEGRATION TESTS PASSED
 
 ---
 
-## 10. Additional Wrapper Regression Tests
+## 9. Additional Wrapper Regression Tests
 
 **Testbench:** `decryption/tb_wrapper_decrypt_extra.vhd`
 
@@ -342,7 +315,7 @@ ALL 6 TWO-PASS EXTRA TESTS PASSED
 
 ---
 
-## 11. Combined Two-Pass Verification
+## 10. Combined Two-Pass Verification
 
 The following script provides a centralized execution sequence for the three wrapper-level decryption suites:
 
@@ -381,7 +354,7 @@ The individual scripts include error-handling directives. Successful completion 
 
 ---
 
-## 12. Recommended Simulation Workflow
+## 11. Recommended Simulation Workflow
 
 ### Step 1 — Open ModelSim
 
@@ -397,13 +370,7 @@ cd C:/FPGA_Projects/ASCON-FPGA-Implementations
 
 Other users should substitute their own repository location.
 
-### Step 3 — Verify Encryption
-
-```tcl
-do simulation/encryption/run_v2_full.do
-```
-
-### Step 4 — Verify the Decryption Core
+### Step 3 — Verify the Decryption Core
 
 ```tcl
 do simulation/decryption/run_decrypt.do
@@ -413,7 +380,7 @@ do simulation/decryption/run_decrypt.do
 do simulation/decryption/run_decrypt_negative.do
 ```
 
-### Step 5 — Verify the Extended Decryption Wrapper
+### Step 4 — Verify the Extended Decryption Wrapper
 
 ```tcl
 do simulation/decryption/run_wrapper_decrypt_two_pass.do
@@ -429,7 +396,7 @@ do simulation/decryption/run_wrapper_decrypt_extra.do
 
 Independent simulation sessions are recommended when switching between configurations.
 
-### Step 6 — Review Results
+### Step 5 — Review Results
 
 Review the ModelSim Transcript for:
 
@@ -445,18 +412,7 @@ Successful compilation alone does not establish successful functional verificati
 
 ---
 
-## 13. RTL Compilation Dependencies
-
-### Encryption Configuration
-
-```text
-ascon_pack.vhd
-ASCON_ROUND.vhd
-ASCON_PERMUTATION.vhd
-ASCON_TOP_LEVEL.vhd
-wrapper_encrypt.vhd
-Encryption testbench
-```
+## 12. RTL Compilation Dependencies
 
 ### Standalone Decryption Core
 
@@ -483,12 +439,11 @@ The execution scripts provide the required compilation order.
 
 ---
 
-## 14. Comparison with the Basic Reference
+## 13. Comparison with the Basic Reference
 
 | Verification component | Extended Decryption status |
 |---|---|
-| Encryption testbench | Unchanged |
-| Encryption execution script | Unchanged |
+| Encryption verification | Reused from Basic; not stored here |
 | Positive decryption-core testbench | Unchanged |
 | Negative decryption-core testbench | Unchanged |
 | Decryption-core execution scripts | Unchanged |
@@ -505,7 +460,7 @@ This reflects the architectural decision to implement the Two-Pass mechanism wit
 
 ---
 
-## 15. Trusted Replay and Verification Limitations
+## 14. Trusted Replay and Verification Limitations
 
 The Two-Pass wrapper assumes that the external host replays the same authenticated transaction during both passes.
 
@@ -530,28 +485,15 @@ Consequently, functional simulation must not be interpreted as:
 
 ---
 
-## 16. Verification Status
+## 15. Verification Status
 
-The Two-Pass RTL development and functional simulation activities have been completed by the project author.
+New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
 
-The simulation files are retained to support reproducibility and future regression testing.
-
-The configured test counts and expected success messages documented above describe the verification environment. They are not independently recorded execution results.
-
-| Activity | Status |
-|---|---|
-| Simulation environment development | Completed |
-| Two-Pass functional simulation | Completed by project author |
-| Release-specific transcript archiving | Pending |
-| Release-specific verification summary | Pending |
-| Physical FPGA verification | Pending |
-| Raspberry Pi GPIO integration testing | Pending |
-
-Physical verification will be performed when the Basys3 development board becomes available.
+The configured test counts and expected success messages above describe the test environment; simulator transcripts should be reviewed separately. Hardware evidence is linked in [reports](../reports/README.md).
 
 ---
 
-## 17. Related Documentation
+## 16. Related Documentation
 
 | Resource | Description |
 |---|---|

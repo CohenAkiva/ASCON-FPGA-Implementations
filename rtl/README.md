@@ -1,6 +1,8 @@
 # ASCON RTL Architecture — Extended Decryption
 
-**Altera port status:** The encryption wrapper now uses active-low KEY0 (`RESET_N`). The two-pass decryption wrapper is preserved unchanged and still requires the same reset adaptation. The shared cores and architectural/security descriptions below remain useful; board-specific statements and historical results refer to Basys3. See [current DE10-Lite constraints](../constraints/README.md).
+**Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
+
+**Altera port status:** The inherited active-high two-pass wrapper and wrapper testbenches must be adapted to KEY0 (`RESET_N`) before a new build or hardware test. The algorithm and host protocol description are inherited from Basys3. Current board assignments are in [constraints](../constraints/README.md).
 
 ## 1. Overview
 
@@ -10,11 +12,11 @@ The Extended Decryption variant builds upon the Basic reference architecture and
 
 The primary objective is to support multi-block ciphertext messages without requiring an internal plaintext buffer proportional to the total message length.
 
-The implementation preserves the original cryptographic cores, shared permutation architecture, and encryption wrapper.
+The implementation preserves the original decryption core and shared permutation architecture. Encryption is maintained in Basic.
 
-The target platform is the Digilent Basys3 FPGA development board, with external control through a Raspberry Pi 5 GPIO interface.
+The target platform is the Terasic DE10-Lite FPGA development board, with external control through a Raspberry Pi 5 GPIO interface.
 
-Encryption and authenticated decryption are implemented as independent FPGA configurations.
+The Extended branch maintains the decryption FPGA configuration only.
 
 ---
 
@@ -27,43 +29,24 @@ rtl/
 │   ├── ascon_pack.vhd
 │   ├── ASCON_ROUND.vhd
 │   └── ASCON_PERMUTATION.vhd
-├── encryption/
-│   └── ASCON_TOP_LEVEL.vhd
 ├── decryption/
 │   └── ASCON_DECRYPT_TOP_LEVEL.vhd
 └── interfaces/
-    ├── wrapper_encrypt.vhd
     └── wrapper_decrypt_two_pass_draft.vhd
 ```
 
-The RTL directory contains seven VHDL source files organized into shared cryptographic components, algorithm-specific cores, and external communication interfaces.
+The RTL directory contains five VHDL source files organized into shared cryptographic components, algorithm-specific cores, and external communication interfaces.
 
 ---
 
 ## 3. Hardware Hierarchy
-
-### Encryption Configuration
-
-```text
-          Raspberry Pi 5
-                |
-            GPIO / PMOD
-                |
-       wrapper_encrypt.vhd
-                |
-        ASCON_TOP_LEVEL
-                |
-        ASCON_PERMUTATION
-                |
-           ASCON_ROUND
-```
 
 ### Extended Decryption Configuration
 
 ```text
           Raspberry Pi 5
                 |
-            GPIO / PMOD
+            GPIO / JP1
                 |
  wrapper_decrypt_two_pass_draft.vhd
                 |
@@ -76,9 +59,9 @@ The RTL directory contains seven VHDL source files organized into shared cryptog
            ASCON_ROUND
 ```
 
-Both configurations reuse the shared definitions and utility functions provided by `ascon_pack.vhd`.
+The decryption core and wrapper reuse the shared definitions and utility functions provided by `ascon_pack.vhd`.
 
-The diagrams represent two alternative FPGA configurations rather than two cryptographic cores instantiated simultaneously.
+The wrapper instantiates a single reusable authenticated-decryption core.
 
 The Extended Decryption configuration uses a single decryption core for both passes.
 
@@ -119,44 +102,7 @@ The shared cryptographic components are unchanged relative to the Basic referenc
 
 ---
 
-## 5. Encryption Core
-
-**File:** `encryption/ASCON_TOP_LEVEL.vhd`
-
-The encryption core implements the ASCON authenticated-encryption procedure:
-
-1. Initialization.
-2. Associated-data processing.
-3. Domain separation.
-4. Plaintext processing.
-5. Finalization.
-6. Authentication-tag generation.
-
-### Principal Interface
-
-| Signal | Direction | Description |
-|---|---|---|
-| `CLK` | Input | System clock |
-| `RESET` | Input | Reset |
-| `START` | Input | Core operation request |
-| `KEY(127:0)` | Input | Secret key |
-| `NONCE(127:0)` | Input | Nonce |
-| `DATA_IN(127:0)` | Input | Associated-data or plaintext block |
-| `DATA_BYTES(4:0)` | Input | Number of valid input bytes |
-| `PROCESS_AD` | Input | Associated-data processing configuration |
-| `IS_LAST` | Input | Final-block indication |
-| `DATA_OUT(127:0)` | Output | Ciphertext block |
-| `TAG(127:0)` | Output | Authentication tag |
-| `READY` | Output | Core readiness indication |
-| `DONE` | Output | Transaction completion indication |
-
-The core supports multi-block associated data and plaintext messages, including partial final blocks.
-
-The encryption core and encryption wrapper are identical to those of the Basic implementation.
-
----
-
-## 6. Authenticated-Decryption Core
+## 5. Authenticated-Decryption Core
 
 **File:** `decryption/ASCON_DECRYPT_TOP_LEVEL.vhd`
 
@@ -187,34 +133,19 @@ The decryption core is unchanged relative to the Basic implementation.
 
 ---
 
-## 7. External FPGA Interface
+## 6. External FPGA Interface
 
-Both wrappers expose the following byte-oriented interface:
+The decryption wrapper exposes the following byte-oriented interface:
 
 | Signal | Direction | Width | Description |
 |---|---|---:|---|
 | `CLK` | Input | 1 | FPGA system clock |
-| `RESET` | Input | 1 | Reset |
+| `RESET` (inherited; adapter pending) | Input | 1 | Active-high today; adapt external port to active-low RESET_N for KEY0 before building |
 | `TO_READ` | Input | 1 | External read strobe |
 | `TO_WRITE` | Input | 1 | External write strobe |
 | `ADDRESS` | Input | 6 | Register address |
 | `DATA_IN` | Input | 8 | Host-to-FPGA data |
 | `DATA_OUT` | Output | 8 | FPGA-to-host data |
-
-### Encryption Wrapper
-
-**File:** `interfaces/wrapper_encrypt.vhd`
-
-The encryption wrapper provides:
-
-- Byte-oriented GPIO communication.
-- Key and nonce register management.
-- Input and output data registers.
-- Address decoding.
-- Input-byte tracking.
-- Cryptographic core operation control.
-- Ciphertext and authentication-tag readback.
-- External control-strobe synchronization.
 
 ### Extended Decryption Wrapper
 
@@ -234,7 +165,7 @@ Its additional responsibilities include:
 
 ---
 
-## 8. Two-Pass Authenticated-Decryption Architecture
+## 7. Two-Pass Authenticated-Decryption Architecture
 
 ### Motivation
 
@@ -311,7 +242,7 @@ The architecture does not require a separate single-pass path for short messages
 
 ---
 
-## 9. Wrapper Control and Status
+## 8. Wrapper Control and Status
 
 ### Principal Control Signals
 
@@ -369,7 +300,7 @@ The detailed host transaction sequence is part of the external software interfac
 
 ---
 
-## 10. Trusted Replay Assumption and Security Limitations
+## 9. Trusted Replay Assumption and Security Limitations
 
 The Two-Pass architecture relies on a Trusted Replay assumption.
 
@@ -410,11 +341,11 @@ It does not constitute a general security proof, a complete system security asse
 
 ---
 
-## 11. Clock Domain Crossing
+## 10. Clock Domain Crossing
 
 The Raspberry Pi GPIO interface is asynchronous to the FPGA system clock.
 
-Both wrappers include:
+The decryption wrapper includes:
 
 - Two-stage synchronizers for external read and write strobes.
 - Rising-edge detection of synchronized control signals.
@@ -430,7 +361,7 @@ External timing assumptions and physical pin assignments must be preserved when 
 
 ---
 
-## 12. Architectural Comparison
+## 11. Architectural Comparison
 
 | Feature | Basic | Performance | Extended Decryption |
 |---|---|---|---|
@@ -451,7 +382,7 @@ Dedicated performance-monitoring logic is intentionally excluded from this varia
 
 ---
 
-## 13. Memory and Performance Considerations
+## 12. Memory and Performance Considerations
 
 The Extended Decryption wrapper retains block-sized data registers instead of buffering the complete plaintext message.
 
@@ -475,19 +406,9 @@ Actual processing latency, throughput, resource utilization, timing, and estimat
 
 ---
 
-## 14. Compilation Order
+## 13. Compilation Order
 
 The project uses VHDL-2008.
-
-### Encryption Configuration
-
-Compile the following files in order:
-
-1. `rtl/common/ascon_pack.vhd`
-2. `rtl/common/ASCON_ROUND.vhd`
-3. `rtl/common/ASCON_PERMUTATION.vhd`
-4. `rtl/encryption/ASCON_TOP_LEVEL.vhd`
-5. `rtl/interfaces/wrapper_encrypt.vhd`
 
 ### Extended Decryption Configuration
 
@@ -499,56 +420,15 @@ Compile the following files in order:
 4. `rtl/decryption/ASCON_DECRYPT_TOP_LEVEL.vhd`
 5. `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd`
 
-### Build Warning — Duplicate Entity Names
+## 14. Verification Status
 
-Both wrapper source files declare an entity named `wrapper`.
+New simulations, Quartus fitting, timing, SOF generation and hardware verification are pending. The existing Basys3 results are historical reference only.
 
-They represent alternative top-level implementations.
-
-Encryption and decryption must therefore be compiled in separate simulation libraries or independent Vivado projects.
-
-Only the selected wrapper should be included in each FPGA build.
+See [reports](../reports/README.md) for release evidence. Functional verification is not comprehensive security or external GPIO timing sign-off.
 
 ---
 
-## 15. Verification Status
-
-The Two-Pass development and functional simulation activities have been completed by the project author.
-
-The corresponding simulation files, reproducible execution scripts, and recorded results are being organized as part of the Extended Decryption release.
-
-The verification scope should distinguish between:
-
-- Cryptographic core correctness.
-- Wrapper-level functional correctness.
-- Multi-block ciphertext processing.
-- Successful and failed authentication.
-- Verification-pass plaintext suppression.
-- Authorized release-pass operation.
-- Trusted Replay assumptions.
-- Physical FPGA and GPIO operation.
-
-### Current Release Status
-
-| Verification Activity | Status |
-|---|---|
-| Two-Pass RTL development | Completed |
-| Functional simulations | Completed by project author |
-| Simulation artifact organization | In progress |
-| Release-specific synthesis | Passed |
-| Release-specific implementation | Passed |
-| Timing analysis | Completed — specified 100 MHz constraints met |
-| Resource utilization analysis | Completed |
-| Physical FPGA verification | Pending |
-| Raspberry Pi GPIO integration testing | Pending |
-
-Physical hardware verification will be performed when the development board becomes available.
-
-Simulation results must not be interpreted as evidence of completed physical hardware verification or comprehensive security validation.
-
----
-
-## 16. Design Objectives
+## 15. Design Objectives
 
 The Extended Decryption implementation serves as the third architectural reference variant in this repository.
 
@@ -566,7 +446,7 @@ Its principal objectives are:
 
 ---
 
-## 17. Related Documentation
+## 16. Related Documentation
 
 | Document | Purpose |
 |---|---|
@@ -581,9 +461,9 @@ Its principal objectives are:
 
 **Implementation variant:** Extended Decryption  
 **Hardware description language:** VHDL-2008  
-**Target FPGA:** Xilinx Artix-7 `xc7a35tcpg236-1`  
-**Development board:** Digilent Basys3  
-**Target clock:** 100 MHz  
+**Target FPGA:** Altera MAX 10 `10M50DAF484C7G`  
+**Development board:** Terasic DE10-Lite  
+**Target clock:** 50 MHz  
 **Git branch:** `extended-decryption`  
-**Reference architecture:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-extended-decryption-v1.0`
+**Reference architecture:** `altera-basic`  
+**Port status:** decryption reset and verification pending

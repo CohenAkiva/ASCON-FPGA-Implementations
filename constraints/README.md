@@ -1,17 +1,17 @@
 # FPGA Constraints — ASCON Extended Decryption (DE10-Lite)
 
+**Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
+
 ## 1. Overview
 
 The Quartus Settings File (QSF) contains device, pin, I/O and implementation assignments. The Synopsys Design Constraints (SDC) file defines the internal clock and initial timing exceptions. Together they replace the corresponding Xilinx XDC constraints for this port.
 
-The current encryption and decryption constraints use the same external interface and timing assumptions. The assignments are inherited from the successfully tested Altera Basic port. No Extended compilation has been performed yet; the pin assignments are not a certified wiring diagram.
+The decryption constraints reuse the Basic external interface and timing assumptions. The assignments are inherited from the successfully tested Altera Basic port. No Extended compilation has been performed yet; the pin assignments are not a certified wiring diagram.
 
 ## 2. Directory Structure
 
 ```text
 constraints/
-├── de10_lite_encrypt.qsf
-├── de10_lite_encrypt.sdc
 ├── de10_lite_decrypt.qsf
 ├── de10_lite_decrypt.sdc
 └── README.md
@@ -19,12 +19,10 @@ constraints/
 
 | File | Description |
 |---|---|
-| `de10_lite_encrypt.qsf` | Device, physical and electrical I/O, and Quartus synchronizer assignments. |
-| `de10_lite_encrypt.sdc` | Clock and initial asynchronous-input timing exceptions. |
 | `de10_lite_decrypt.qsf` | Decryption device, pin, I/O and synchronizer settings (same assignments). |
 | `de10_lite_decrypt.sdc` | Decryption clock and asynchronous-input timing exceptions (same constraints). |
 
-Each build script sources the matching QSF template and adds its SDC and VHDL source files.
+The decryption build script sources the QSF template and adds its SDC and VHDL source files.
 
 ## 3. Target Hardware
 
@@ -72,9 +70,9 @@ set_location_assignment PIN_B8 -to RESET_N
 set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 ```
 
-The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). The adapted encryption wrapper exposes `RESET_N` and uses `RESET <= not RESET_N;` internally. The Extended two-pass decryption wrapper must receive the same adapter before compilation. With KEY0 pressed, the internal RESET is asserted; with KEY0 released it is inactive. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The prior Basic Fitter/compilation logs confirm Schmitt Trigger at B8; Extended Fitter verification is pending.
+The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Altera Basic uses `RESET_N` and an internal `RESET <= not RESET_N;` adapter. The inherited Extended two-pass decryption wrapper must receive the same adapter before compilation. After the adapter has been implemented, KEY0 pressed will assert internal RESET, and KEY0 released will deassert it. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The prior Basic Fitter/compilation logs confirm Schmitt Trigger at B8; Extended Fitter verification is pending.
 
-For encryption, only the input polarity was adapted. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully on Basic; Extended testing and recovery/removal and CDC analysis remain pending. This is not reset sign-off.
+Only the external reset polarity needs adaptation here. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully on Basic; Extended testing and recovery/removal and CDC analysis remain pending. This is not reset sign-off.
 
 ## 6. External Interface
 
@@ -86,11 +84,11 @@ For encryption, only the input polarity was adapted. No asynchronous-assertion/s
 | TO_READ | 1 | Raspberry Pi → FPGA |
 | TO_WRITE | 1 | Raspberry Pi → FPGA |
 
-The protocol uses 24 signals, excluding reset and ground. With the onboard KEY0 RESET_N and CLK inputs, the compiled wrapper has 26 user I/O signals.
+The protocol uses 24 signals, excluding reset and ground. With the onboard KEY0 RESET_N and CLK inputs, the intended wrapper has 26 user I/O signals.
 
 ## 7. FPGA Pin Assignments
 
-The following package-pin assignments are transcribed from the encryption QSF and reused by the decryption QSF. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the actual reset operation require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
+The following package-pin assignments are transcribed from the decryption QSF, reused from Basic. They describe the compiler configuration only. JP1 physical pin numbering, connector orientation, electrical compatibility and the actual reset operation require independent board-level verification before wiring. See [software](../software/README.md) for the inherited logical Raspberry Pi GPIO mapping.
 
 ### DATA_IN
 
@@ -140,13 +138,13 @@ The following package-pin assignments are transcribed from the encryption QSF an
 
 ## 8. Electrical Configuration
 
-Both QSF files specify 3.3-V LVTTL for the GPIO interface and clock, 3.3 V Schmitt Trigger for KEY0, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
+The decryption QSF specifies 3.3-V LVTTL for the GPIO interface and clock, 3.3 V Schmitt Trigger for KEY0, 8 mA drive for DATA_OUT, and tri-stated unused inputs.
 
 Prior Altera builds reported warning 169177 concerning MAX 10 requirements for 3.3-/3.0-/2.5-V interfaces. This remains a hardware review item. Successful fitting is not evidence that direct Raspberry Pi wiring is electrically safe. Review Altera AN 447, the board circuit, I/O bank supplies, and voltage and current limits before connecting hardware.
 
 ## 9. Clock Domain Crossing and Synchronization
 
-The GPIO strobes are asynchronous to the internal 50 MHz clock. Both inherited wrappers use two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Prior Altera builds issued warning 10335 for the Xilinx-specific ASYNC_REG attribute. Both QSF files apply the following Quartus assignment to each synchronizer register:
+The GPIO strobes are asynchronous to the internal 50 MHz clock. The inherited decryption wrapper uses two-stage synchronizers (write_sync1/write_sync2 and read_sync1/read_sync2) followed by rising-edge detection. Prior Altera builds issued warning 10335 for the Xilinx-specific ASYNC_REG attribute. The decryption QSF applies the following Quartus assignment to each synchronizer register:
 
 ```tcl
 set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to write_sync1
@@ -170,11 +168,13 @@ The paths between first and second stages remain timed. No external input/output
 ## 11. Quartus Implementation Procedure
 
 - Top-level entity: `wrapper`
-- Wrapper source: `rtl/interfaces/wrapper_encrypt.vhd`
+- Wrapper source: `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd`
 - Device: `10M50DAF484C7G`
-- Constraints: `de10_lite_encrypt.qsf` and `de10_lite_encrypt.sdc`
+- Constraints: `de10_lite_decrypt.qsf` and `de10_lite_decrypt.sdc`
 
-For decryption, select `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd` and `de10_lite_decrypt.qsf` / `de10_lite_decrypt.sdc`. Complete the decryption reset adapter before compiling. Run the matching [automated build](../scripts/README.md). Do not compile both wrapper files in the same project.
+Complete the decryption RESET_N adapter before compiling. Run the [automated build](../scripts/README.md). Encryption constraints are maintained in Altera Basic.
+
+---
 
 ## 12. Timing and Implementation Verification
 

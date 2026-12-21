@@ -1,5 +1,7 @@
 # ASCON FPGA Implementations — Comparative Engineering Analysis
 
+**Historical comparison:** These measurements are from the performed Basys3 builds. Extended encryption is now reused from Basic; its independently generated historical results remain accessible at the immutable commit linked below. No new Altera Extended measurements are asserted.
+
 **Scope:** The numerical comparisons below are historical Xilinx Basys3 results. They must not be interpreted as Altera Extended measurements; the Altera Extended build is pending.
 
 ## 1. Introduction
@@ -507,9 +509,9 @@ The comparison is based on the original Vivado reports and build metadata.
 
 ### Extended Decryption
 
-- [Encryption Reports](../reports/encryption/20261201_195154/)
-- [Decryption Reports](../reports/decryption/20261201_201201/)
-- [Extended Implementation Report Summary](../reports/README.md)
+- [Historical Extended encryption reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991/reports/encryption/20261201_195154)
+- [Historical Extended decryption reports](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991/reports/decryption/20261201_201201)
+- [Historical Extended implementation report summary](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991/reports/README.md)
 
 The principal quantitative sources are:
 
