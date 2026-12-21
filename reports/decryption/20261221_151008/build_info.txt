@@ -1,0 +1,13 @@
+Branch: altera-extended-decryption
+Source commit: f4e726c830c37d83a0516afc7fcb14857f03b082
+Quartus: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Device: 10M50DAF484C7G
+Target clock: 50 MHz
+Working tree changes at build start:
+
+Status: STARTED
+Local project and source snapshot: C:/FPGA_Projects/Altera_Projects/automated_extended_decrypt/20261221_151008
+Power command failed: 0
+Extra timing command failed: 0
+Missing reports: 
+Status: BUILD COMPLETE - review reports before sign-off
