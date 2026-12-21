@@ -1,3 +1,11 @@
+## Altera Extended Decryption — reuse validated Basic encryption
+
+- Verified that encryption RTL, wrapper, simulation testbench, Python and KAT inputs match `altera-basic`; QSF/SDC assignments match as well.
+- Reuse the Basic SOF, implementation reports and successful hardware tests by reference rather than generating duplicate evidence. Preserve encryption sources and optional build scripts.
+- New build, simulation and physical verification apply to Extended two-pass decryption only.
+
+---
+
 ## Altera Extended Decryption — port preparation
 
 **Branch:** `altera-extended-decryption`  

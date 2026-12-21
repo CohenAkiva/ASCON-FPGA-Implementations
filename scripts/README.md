@@ -1,6 +1,6 @@
 # Quartus Build Scripts — Altera Extended Decryption
 
-From the repository root on branch `altera-extended-decryption`, with Git and Quartus Prime in PATH:
+For this port, only the new two-pass decryption build is required. The encryption script is retained for optional reconstruction; the [validated Basic SOF and reports](../bitstreams/README.md) are reused. If an independent encryption rebuild is needed, run from the repository root on branch `altera-extended-decryption`, with Git and Quartus Prime in PATH:
 
 ```cmd
 quartus_sh -t scripts/build_encrypt.tcl
