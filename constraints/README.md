@@ -1,5 +1,7 @@
 # Basys3 FPGA Constraints — Extended Decryption
 
+**Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/d49288115ff5f49844abe837b06cb3a687f7ba98). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
+
 ## 1. Overview
 
 This directory contains the Xilinx Design Constraints (XDC) files for the ASCON-AEAD128 Extended Decryption implementation targeting the Digilent Basys3 FPGA development board.
@@ -15,20 +17,14 @@ No additional FPGA pins, external communication signals, or clock resources are 
 ```text
 constraints/
 ├── README.md
-├── basys3_encrypt.xdc
 └── basys3_decrypt.xdc
 ```
 
 | File | Intended configuration |
 |---|---|
-| `basys3_encrypt.xdc` | Encryption wrapper |
 | `basys3_decrypt.xdc` | Extended Decryption wrapper |
 
-Both XDC files are byte-for-byte identical.
-
-They are also identical to the corresponding constraint files in the Basic and Performance implementations.
-
-Separate files are retained to support independent and reproducible FPGA builds.
+The decryption XDC preserves the same physical interface as Basic and Performance. The encryption XDC is maintained in Basic.
 
 ---
 
@@ -257,7 +253,7 @@ FPGA package pins, PMOD connector positions, Raspberry Pi BCM numbers, and Raspb
 
 The Raspberry Pi GPIO interface is asynchronous relative to the internal FPGA clock.
 
-The encryption and decryption wrappers implement two-stage synchronization for:
+The two-pass decryption wrapper implements two-stage synchronization for:
 
 - TO_READ.
 - TO_WRITE.
@@ -312,16 +308,6 @@ Successful internal timing closure alone does not establish complete external GP
 
 ## 13. Vivado Implementation Configuration
 
-Encryption and Extended Decryption must be built independently.
-
-### Encryption Build
-
-| Parameter | Configuration |
-|---|---|
-| Top-level entity | `wrapper` |
-| Wrapper source | `rtl/interfaces/wrapper_encrypt.vhd` |
-| Constraint file | `constraints/basys3_encrypt.xdc` |
-
 ### Extended Decryption Build
 
 | Parameter | Configuration |
@@ -330,15 +316,13 @@ Encryption and Extended Decryption must be built independently.
 | Wrapper source | `rtl/interfaces/wrapper_decrypt_two_pass_draft.vhd` |
 | Constraint file | `constraints/basys3_decrypt.xdc` |
 
-Both builds target:
+The decryption build targets:
 
 ```text
 xc7a35tcpg236-1
 ```
 
-Both wrapper source files declare an entity named `wrapper`.
-
-Only the selected wrapper and its corresponding constraint file should be included in each active Vivado design.
+The decryption wrapper declares entity `wrapper`; compile it with its XDC only.
 
 ---
 
@@ -408,7 +392,7 @@ Successful bitstream generation does not necessarily imply that all timing requi
 
 For each Extended Decryption reference build:
 
-1. Select the intended encryption or decryption configuration.
+1. Select the Extended Decryption configuration.
 2. Select the corresponding XDC file.
 3. Record the source Git commit.
 4. Record the Vivado version and build settings.
@@ -417,7 +401,7 @@ For each Extended Decryption reference build:
 7. Generate and preserve the corresponding bitstream.
 8. Review the physical pin assignments.
 9. Verify the host-side GPIO mapping.
-10. Perform physical hardware verification when the development board becomes available.
+10. Repeat physical hardware verification as needed.
 
 ---
 
@@ -429,7 +413,7 @@ For each Extended Decryption reference build:
 | CDC and timing coverage review | Partial — external interface timing validation pending |
 | Release-specific bitstream generation | Completed |
 
-The XDC files remain unchanged during Extended Decryption release preparation.
+The decryption XDC remains unchanged. Physical two-pass verification passed; see [reports](../reports/README.md).
 
 Source-level constraint comparison does not establish physical operation or complete external interface timing verification.
 

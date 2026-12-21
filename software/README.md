@@ -1,12 +1,16 @@
 # ASCON Host Software — Extended Decryption
 
+**Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/d49288115ff5f49844abe837b06cb3a687f7ba98). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
+
+**Basys3 status:** Build and physical two-pass verification were completed (4,290 full-regression tests passed); see [reports](../reports/README.md).
+
 ## 1. Overview
 
 This directory contains the host-side software for communicating with the ASCON-AEAD128 FPGA implementations on the Digilent Basys3 development board using a Raspberry Pi 5.
 
 The Extended Decryption implementation introduces a Two-Pass authenticated-decryption architecture that supports messages beyond the original single-block plaintext limitation.
 
-The encryption software remains identical to the Basic implementation, while the decryption software has been adapted to support verification, authorized plaintext release, multi-block transactions, and automated hardware verification.
+Encryption software remains available in Basic. This branch maintains the decryption software for verification, authorized plaintext release, multi-block transactions, and automated hardware verification.
 
 | Parameter | Description |
 |---|---|
@@ -20,15 +24,13 @@ The encryption software remains identical to the Basic implementation, while the
 | Communication | Parallel GPIO through PMOD connectors |
 | Branch | extended-decryption |
 | Reference release | basys3-basic-v1.1 |
-| Planned release | basys3-extended-decryption-v1.0 |
+| Validated release | basys3-extended-decryption-v1.0 |
 
 ## 2. Directory Structure
 
 ```text
 software/
 ├── README.md
-├── encryption/
-│   └── ascon_kat_v2.py
 ├── decryption/
 │   ├── test_ascon_decrypt_pi.py
 │   └── test_ascon_decrypt_report.py
@@ -38,7 +40,6 @@ software/
 
 | File | Purpose |
 |---|---|
-| ascon_kat_v2.py | Encryption hardware KAT runner |
 | test_ascon_decrypt_pi.py | GPIO interface, reusable Two-Pass protocol, and single-vector hardware test |
 | test_ascon_decrypt_report.py | Automated decryption KAT runner and report generator |
 | test_two_pass_protocol.py | Host-side protocol verification without physical hardware |
@@ -191,9 +192,7 @@ The decryption software uses a configurable GPIO phase delay.
 
 The default delay is 5 ms.
 
-The encryption software retains the Basic implementation's 1 ms delay.
-
-These delays are host-side communication parameters and do not represent FPGA clock periods.
+This delay is a host-side communication parameter and do not represent FPGA clock periods.
 
 ## 8. GPIO Interface Implementation
 
@@ -373,27 +372,7 @@ The software does not return the assembled plaintext to its caller when the fina
 
 This application-level behavior must not be confused with a hardware guarantee that previously transferred plaintext can be recovered or erased.
 
-## 14. Encryption Hardware Verification
-
-The encryption script is retained unchanged from the Basic implementation.
-
-From the repository root on Raspberry Pi:
-
-```bash
-python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt
-```
-
-Run a specific KAT vector:
-
-```bash
-python3 software/encryption/ascon_kat_v2.py verification/KAT/LWC_AEAD_KAT_128_128.txt --count 529
-```
-
-The script compares the generated ciphertext and authentication tag against the official KAT values.
-
-The corresponding encryption bitstream must be programmed into the FPGA before execution.
-
-## 15. Single-Vector Decryption Hardware Verification
+## 14. Single-Vector Decryption Hardware Verification
 
 The decryption script includes a built-in single-vector hardware test.
 
@@ -421,7 +400,7 @@ The negative test checks that an invalid authentication tag is rejected and that
 
 The Extended Decryption bitstream must be programmed into the FPGA before execution.
 
-## 16. Automated Decryption KAT Verification
+## 15. Automated Decryption KAT Verification
 
 The automated report script reads the official KAT file located at:
 
@@ -463,7 +442,7 @@ python3 software/decryption/test_ascon_decrypt_report.py verification/KAT/LWC_AE
 
 Complete hardware verification may require a substantial execution time due to GPIO communication delays and repeated transactions.
 
-## 17. Negative Authentication Tests
+## 16. Negative Authentication Tests
 
 The automated report script supports the following test modes.
 
@@ -493,7 +472,7 @@ For a rejected transaction, the expected behavior includes:
 - Plaintext inaccessible.
 - No release pass initiated.
 
-## 18. Hardware Verification Reports
+## 17. Hardware Verification Reports
 
 The default generated report filename is:
 
@@ -523,7 +502,7 @@ A custom report filename can be selected using `--output`.
 
 The reports contain complete cryptographic test parameters and are intended for public KAT data, not production secrets.
 
-## 19. Host-Side Execution Time
+## 18. Host-Side Execution Time
 
 The automated decryption script measures transaction execution time using:
 
@@ -537,7 +516,7 @@ It does not represent the number of active FPGA clock cycles.
 
 Consequently, these measurements must not be directly compared with the active-cycle performance measurements provided by the Performance implementation.
 
-## 20. Host-Side Protocol Verification
+## 19. Host-Side Protocol Verification
 
 A dedicated mock-interface test suite is provided in:
 
@@ -588,23 +567,23 @@ It verifies host-side sequencing, block segmentation, replay consistency, and se
 
 Successful mock tests do not establish cryptographic correctness, complete RTL equivalence, physical GPIO functionality, or FPGA timing correctness.
 
-## 21. Python Syntax Verification
+## 20. Python Syntax Verification
 
-All three hardware communication scripts passed Python syntax compilation during local development.
+Both decryption hardware communication scripts pass Python syntax compilation.
 
 The syntax checks can be reproduced using:
 
 ```bash
-python -m py_compile software/decryption/test_ascon_decrypt_pi.py software/decryption/test_ascon_decrypt_report.py software/encryption/ascon_kat_v2.py
+python -m py_compile software/decryption/test_ascon_decrypt_pi.py software/decryption/test_ascon_decrypt_report.py
 ```
 
 Syntax compilation does not execute the hardware communication functions.
 
-## 22. Comparison Across Implementation Variants
+## 21. Comparison Across Implementation Variants
 
 | Feature | Basic | Performance | Extended Decryption |
 |---|---|---|---|
-| Encryption software | Original | Instrumented | Basic |
+| Encryption software | Original | Instrumented | Reused from Basic |
 | Decryption protocol | Single-pass | Single-pass | Two-pass |
 | Maximum wrapper plaintext length | 16 bytes | 16 bytes | Multi-block |
 | FPGA cycle-counter access | No | Yes | No |
@@ -615,29 +594,19 @@ Syntax compilation does not execute the hardware communication functions.
 
 The Extended Decryption branch focuses on extending authenticated-decryption message capacity while retaining the existing cryptographic core and physical communication interface.
 
-## 23. Current Verification Status
+## 22. Current Verification Status
 
-| Verification Activity | Status |
-|---|---|
-| Encryption software comparison with Basic | Completed |
-| GPIO mapping source review | Completed |
-| Two-Pass host protocol implementation | Completed |
-| Python syntax compilation | Passed |
-| Host-side mock protocol verification | 6/6 passed |
-| KAT parser verification | 1,089 records |
-| Physical encryption verification for this release | Pending |
-| Physical Two-Pass decryption verification | Pending |
-| Complete hardware KAT execution | Pending |
-| Physical GPIO timing validation | Pending |
+The six hardware-independent host protocol tests and Python syntax checks passed in a source-only environment after checking the decryption dependency set. The completed Basys3 release used Vivado 2024.1 and the validated build `20261201_201201`; all 4,290 full hardware regression tests passed, including 1,089 positive and 3,201 negative tests.
 
-Physical hardware verification remains pending until the Raspberry Pi and Basys3 development environment becomes available.
+The mock tests do not execute cryptography or GPIO hardware.
 
-## 24. Design Objectives
+---
+
+## 23. Design Objectives
 
 The host software is designed to achieve:
 
 - Compatibility with the existing FPGA communication interface.
-- Reuse of the Basic encryption software.
 - Support for multi-block authenticated decryption.
 - Consistent Two-Pass transaction sequencing.
 - Reusable protocol functions.
@@ -646,7 +615,7 @@ The host software is designed to achieve:
 - Reproducible host-side testing without physical hardware.
 - Clear separation between host execution time and FPGA performance metrics.
 
-## 25. Related Documentation
+## 24. Related Documentation
 
 - [Project Overview](../README.md)
 - [RTL Architecture](../rtl/README.md)

@@ -1,3 +1,14 @@
+## Extended Decryption branch — decryption-only scope
+
+- Retain shared ASCON package/permutation/round, authenticated-decryption core, two-pass wrapper, all decryption testbenches, scripts, constraints, KAT and host protocol tests.
+- Remove encryption-only RTL, testbench, software, build script, constraints, historical encryption-specific KAT fix note and duplicated encryption artifacts from this branch. Refer to [basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/d49288115ff5f49844abe837b06cb3a687f7ba98) for the maintained encryption implementation and validation.
+- Preserve original Basys3 encryption build, checksums, hardware reports and detailed documentation in [the original historical commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991); no history is rewritten.
+- Verified the retained decryption source dependencies, six host protocol unit tests and Python syntax in a source-only environment. No new hardware or FPGA compilation was performed during this organizational change.
+
+---
+
+> Entries below record the historical release state at the time of writing; pending/completed statements in those entries are not the current branch status.
+
 ## basys3-extended-decryption-v1.0 — 2026-12-01
 
 **Branch:** `extended-decryption`
