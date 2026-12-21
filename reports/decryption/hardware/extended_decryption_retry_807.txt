@@ -1,0 +1,142 @@
+ASCON-AEAD128 EXTENDED DECRYPTION
+HARDWARE KAT REPORT
+2026-10-06T08:55:50
+
+Platform: Terasic DE10-Lite (MAX 10) / Raspberry Pi 5
+FPGA clock: 50 MHz
+Architecture: Two-Pass authenticated decryption
+Security assumption: Trusted identical replay
+KAT vectors selected: 1
+GPIO phase delay: 5.0 ms
+Timing: host wall-clock time including GPIO.
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=807
+Test mode: POSITIVE
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB34BE7DF768AE95B6
+  TAG_IN     : 2F4433426712F098B592D978E1A24F1C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F3031323334353637
+  STATUS     : 0xD7
+  READY      : 1
+  AUTH       : 1
+  VERIFIED   : 1
+  RELEASE    : 1
+  VALID      : 1
+  DONE       : 1
+  ERROR      : 0
+
+EXPECTED:
+  PLAINTEXT  : 202122232425262728292A2B2C2D2E2F3031323334353637
+  AUTH       : 1
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 3.657212 seconds
+======================================================================
+Count=807 AD=14 PT=24 POSITIVE PASS time=3.657s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=807
+Test mode: INVALID_TAG
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB34BE7DF768AE95B6
+  TAG_IN     : AF4433426712F098B592D978E1A24F1C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.658208 seconds
+======================================================================
+Count=807 AD=14 PT=24 INVALID_TAG PASS time=2.658s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=807
+Test mode: INVALID_CT
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : 303132333435363738393A3B3C3D
+  CIPHERTEXT : 818C9859DC3935CDEAA3388459C8A7EB34BE7DF768AE95B6
+  TAG_IN     : 2F4433426712F098B592D978E1A24F1C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.660365 seconds
+======================================================================
+Count=807 AD=14 PT=24 INVALID_CT PASS time=2.660s
+
+======================================================================
+ASCON EXTENDED DECRYPTION | Count=807
+Test mode: INVALID_AD
+======================================================================
+INPUT - Sent to FPGA:
+  KEY        : 000102030405060708090A0B0C0D0E0F
+  NONCE      : 101112131415161718191A1B1C1D1E1F
+  AD         : B03132333435363738393A3B3C3D
+  CIPHERTEXT : 018C9859DC3935CDEAA3388459C8A7EB34BE7DF768AE95B6
+  TAG_IN     : 2F4433426712F098B592D978E1A24F1C
+
+OUTPUT - Read from FPGA:
+  PLAINTEXT  : (hidden)
+  STATUS     : 0x0D
+  READY      : 1
+  AUTH       : 0
+  VERIFIED   : 0
+  RELEASE    : 0
+  VALID      : 0
+  DONE       : 1
+  ERROR      : 1
+
+EXPECTED:
+  PLAINTEXT  : (hidden)
+  AUTH       : 0
+
+VERIFICATION:
+  Result     : PASS
+  Host time  : 2.661124 seconds
+======================================================================
+Count=807 AD=14 PT=24 INVALID_AD PASS time=2.661s
+
+
+FINAL SUMMARY: 4 PASS, 0 FAIL, 4 EXECUTED; 1 KAT vectors selected

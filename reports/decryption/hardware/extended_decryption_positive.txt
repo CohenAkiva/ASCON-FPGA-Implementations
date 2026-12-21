@@ -1,0 +1,5 @@
+Check common GND, 3.3V GPIO levels, FPGA bitstream and 50 MHz CLK.
+Press and release DE10-Lite KEY0, then press Enter to start.
+STATUS=0xD7
+Plaintext: 20
+PASS: Valid TAG accepted
