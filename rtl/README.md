@@ -2,7 +2,7 @@
 
 **Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
 
-**Altera port status:** The inherited active-high two-pass wrapper and wrapper testbenches must be adapted to KEY0 (`RESET_N`) before a new build or hardware test. The algorithm and host protocol description are inherited from Basys3. Current board assignments are in [constraints](../constraints/README.md).
+**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. New Altera wrapper simulation, fitting, timing and physical verification are pending.
 
 ## 1. Overview
 
@@ -140,7 +140,7 @@ The decryption wrapper exposes the following byte-oriented interface:
 | Signal | Direction | Width | Description |
 |---|---|---:|---|
 | `CLK` | Input | 1 | FPGA system clock |
-| `RESET` (inherited; adapter pending) | Input | 1 | Active-high today; adapt external port to active-low RESET_N for KEY0 before building |
+| `RESET_N` | Input | 1 | Active-low KEY0; inverted to active-high internal RESET |
 | `TO_READ` | Input | 1 | External read strobe |
 | `TO_WRITE` | Input | 1 | External write strobe |
 | `ADDRESS` | Input | 6 | Register address |
@@ -466,4 +466,4 @@ Its principal objectives are:
 **Target clock:** 50 MHz  
 **Git branch:** `extended-decryption`  
 **Reference architecture:** `altera-basic`  
-**Port status:** decryption reset and verification pending
+**Port status:** reset adapter implemented; decryption simulation/build/hardware verification pending

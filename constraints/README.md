@@ -70,9 +70,9 @@ set_location_assignment PIN_B8 -to RESET_N
 set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RESET_N
 ```
 
-The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Altera Basic uses `RESET_N` and an internal `RESET <= not RESET_N;` adapter. The inherited Extended two-pass decryption wrapper must receive the same adapter before compilation. After the adapter has been implemented, KEY0 pressed will assert internal RESET, and KEY0 released will deassert it. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The prior Basic Fitter/compilation logs confirm Schmitt Trigger at B8; Extended Fitter verification is pending.
+The DE10-Lite onboard pushbutton KEY0 is active-low (Terasic DE10-Lite User Manual, Table 3-3). Altera Basic uses `RESET_N` and an internal `RESET <= not RESET_N;` adapter. The Extended two-pass decryption wrapper now uses the same adapter. Pressing KEY0 asserts internal RESET; releasing KEY0 deasserts it. The original active-high core reset behavior is preserved. No reset wire from the Raspberry Pi or JP1 is required, and the former JP1 reset assignment (AA8) is superseded. The prior Basic Fitter/compilation logs confirm Schmitt Trigger at B8; Extended Fitter verification is pending.
 
-Only the external reset polarity needs adaptation here. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully on Basic; Extended testing and recovery/removal and CDC analysis remain pending. This is not reset sign-off.
+Only the external reset polarity has been adapted here. No asynchronous-assertion/synchronous-deassertion reset synchronizer was added. Debouncing at the board does not synchronize release to CLK. Manual reset operation was exercised successfully on Basic; Extended testing and recovery/removal and CDC analysis remain pending. This is not reset sign-off.
 
 ## 6. External Interface
 
@@ -172,7 +172,7 @@ The paths between first and second stages remain timed. No external input/output
 - Device: `10M50DAF484C7G`
 - Constraints: `de10_lite_decrypt.qsf` and `de10_lite_decrypt.sdc`
 
-Complete the decryption RESET_N adapter before compiling. Run the [automated build](../scripts/README.md). Encryption constraints are maintained in Altera Basic.
+The RESET_N adapter is implemented. Run the [automated build](../scripts/README.md). Encryption constraints are maintained in Altera Basic.
 
 ---
 
@@ -193,7 +193,7 @@ Accept internal timing only if the relevant constrained paths meet setup, hold a
 
 ## 13. Verification Status
 
-The device, assignments and external interface are inherited from Altera Basic. No new Extended FPGA build or hardware test has been performed. Extended fitting, timing, electrical/interface and reset-release review, and physical verification are pending. The QSF/SDC files match the Basic assignments; the extended decryption wrapper's RESET_N port remains to be adapted.
+The device, assignments and external interface are inherited from Altera Basic. No new Extended FPGA build or hardware test has been performed. Extended fitting, timing, electrical/interface and reset-release review, and physical verification are pending. The QSF/SDC files match the Basic assignments; the extended decryption wrapper's RESET_N port now matches the QSF assignment.
 
 ## 14. Related Documentation
 

@@ -6,6 +6,6 @@ Use [ascon_basic_encrypt.sof](https://github.com/CohenAkiva/ASCON-FPGA-Implement
 
 ## Extended decryption
 
-Pending: after the RESET_N adaptation and Quartus build, archive `ascon_extended_decrypt.sof` under `bitstreams/decryption/<timestamp>/`. Record the source commit and SHA-256; review the fitted pin and timing reports before programming.
+Pending: after the Quartus build and report review, archive `ascon_extended_decrypt.sof` under `bitstreams/decryption/<timestamp>/`. Record the source commit and SHA-256; review the fitted pin and timing reports before programming.
 
 The two-pass image and Basic encryption image are alternative FPGA configurations, not concurrent modules.

@@ -2,7 +2,7 @@
 
 **Scope:** This branch contains only the Extended Two-Pass decryption implementation and its shared dependencies. For encryption sources, simulation and Raspberry Pi tests, use [altera-basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/46cf6f807110e810af06049d43c3e3ceb76c79d3). The prior Extended encryption artifacts remain accessible in the [historical Basys3 commit](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/aa100275eaf79c1341068565ded2e8314ff31991) (where they were generated); no duplicate encryption configuration is maintained here.
 
-**Altera port status:** The inherited active-high two-pass wrapper and wrapper testbenches must be adapted to KEY0 (`RESET_N`) before a new build or hardware test. The algorithm and host protocol description are inherited from Basys3. Current board assignments are in [constraints](../constraints/README.md).
+**Altera port status:** The two-pass wrapper now exposes active-low `RESET_N` for KEY0; the three wrapper testbenches preserve their active-high test stimulus and invert it at the external port. The underlying decryption core and host protocol are unchanged. New Altera wrapper simulation, fitting, timing and physical verification are pending. The simulation's existing 10 ns clock period is retained for the cycle-based functional regression; the physical clock constraint is 20 ns (50 MHz).
 
 ## 1. Overview
 
@@ -55,7 +55,7 @@ The simulation files cover authenticated-decryption core and two-pass wrapper ve
 | Compilation command | `vcom -2008` |
 | Simulation command | `vsim` |
 | Simulation library | `work` |
-| Target hardware platform | Terasic DE10-Lite (wrapper reset adaptation pending) |
+| Target hardware platform | Terasic DE10-Lite (external reset adapted) |
 | Reference algorithm | ASCON-AEAD128 |
 | Verification method | Known Answer Tests and directed functional tests |
 

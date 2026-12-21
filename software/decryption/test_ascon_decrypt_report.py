@@ -3,7 +3,7 @@
 """
 ASCON-AEAD128 Extended Decryption Hardware KAT Runner.
 
-Target: Digilent Basys3 and Raspberry Pi 5.
+Target: Terasic DE10-Lite (MAX 10) and Raspberry Pi 5.
 Architecture: Two-Pass authenticated decryption.
 """
 
@@ -334,8 +334,8 @@ def main():
 
     print(f'Selected {len(selected)} KAT vectors.')
     print('Architecture: Two-Pass Extended Decryption')
-    print('Check GPIO wiring and FPGA bitstream.')
-    print('Press Basys3 RESET, then press Enter.')
+    print('Check common GND, 3.3V GPIO levels, FPGA bitstream and 50 MHz CLK.')
+    print('Press and release DE10-Lite KEY0, then press Enter.')
 
     input()
 
@@ -348,7 +348,8 @@ def main():
             timespec='seconds'
         ),
         '',
-        'Platform: Digilent Basys3 / Raspberry Pi 5',
+        'Platform: Terasic DE10-Lite (MAX 10) / Raspberry Pi 5',
+        'FPGA clock: 50 MHz',
         'Architecture: Two-Pass authenticated decryption',
         'Security assumption: Trusted identical replay',
         f'KAT vectors selected: {len(selected)}',

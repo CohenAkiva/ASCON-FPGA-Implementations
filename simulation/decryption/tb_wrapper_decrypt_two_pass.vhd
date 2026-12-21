@@ -19,6 +19,7 @@ architecture sim of tb_wrapper_decrypt_two_pass is
   constant CLK_PERIOD : time := 10 ns;
   signal clk : std_logic := '0';
   signal reset, to_read, to_write : std_logic := '0';
+  signal reset_n : std_logic;
   signal address : std_logic_vector(5 downto 0) := (others => '0');
   signal data_in, data_out : std_logic_vector(7 downto 0) := (others => '0');
     function hex_value(c : character) return integer is
@@ -88,9 +89,10 @@ architecture sim of tb_wrapper_decrypt_two_pass is
 
 
 begin
+  reset_n <= not reset;
   clk <= not clk after CLK_PERIOD/2;
   dut : entity work.wrapper port map (
-    CLK => clk, RESET => reset, TO_READ => to_read,
+    CLK => clk, RESET_N => reset_n, TO_READ => to_read,
     TO_WRITE => to_write, ADDRESS => address,
     DATA_IN => data_in, DATA_OUT => data_out);
   stimulus : process

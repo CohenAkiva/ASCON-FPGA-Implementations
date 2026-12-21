@@ -14,7 +14,7 @@ This branch maintains only the two-pass decryption build. For encryption, use th
 
 Compile the shared package, ASCON_ROUND, ASCON_PERMUTATION, ASCON_DECRYPT_TOP_LEVEL and two-pass wrapper using the matching constraints.
 
-Complete the KEY0 RESET_N adapter first (the script guards against the missing port). With Git and Quartus in PATH, from the repository root:
+The KEY0 RESET_N adapter is implemented (the script retains its port guard). With Git and Quartus in PATH, from the repository root:
 
 ```cmd
 quartus_sh -t scripts/build_decrypt.tcl

@@ -1,3 +1,12 @@
+## Altera Extended Decryption — KEY0 reset adapter
+
+- External wrapper: `RESET_N` (active-low KEY0) with `RESET <= not RESET_N` internally; all cryptographic logic and two-pass control logic are unchanged.
+- Adapted all three wrapper testbenches to the external active-low port without changing their original reset stimulus, KAT selection or assertions.
+- Updated the two Python scripts' platform/reset messaging and report metadata to DE10-Lite and 50 MHz. GPIO numbers and the two-pass host protocol are unchanged.
+- QSF/SDC and Quartus build Tcl remain unchanged. New HDL simulation, compilation, timing and physical verification are pending.
+
+---
+
 ## Extended Decryption branch — decryption-only scope
 
 - Retain shared ASCON package/permutation/round, authenticated-decryption core, two-pass wrapper, all decryption testbenches, scripts, constraints, KAT and host protocol tests.

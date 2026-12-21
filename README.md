@@ -5,7 +5,7 @@
 **FPGA:** 10M50DAF484C7G  
 **Target clock:** 50 MHz  
 **Host:** Raspberry Pi 5  
-**Reset:** KEY0 (active-low RESET_N adapter pending)
+**Reset:** KEY0 (active-low RESET_N)
 
 ## Purpose
 
@@ -28,9 +28,9 @@ New simulations, Quartus fitting, timing, SOF generation and hardware verificati
 |---|---|
 | Shared RTL, two-pass wrapper and decryption protocol | Preserved |
 | QSF/SDC assignments | Reused from Altera Basic |
-| KEY0 reset adapter and wrapper testbenches | Pending |
-| Python reset prompt and board review | Pending |
-| Quartus build script | Prepared; guarded until RESET_N is present |
+| KEY0 reset adapter and wrapper testbenches | Adapted; simulation pending |
+| Python reset prompt and platform metadata | Adapted; hardware review pending |
+| Quartus build script | Prepared; RESET_N port present |
 | Simulation, build, timing and hardware testing | Pending |
 
 ## Repository structure
@@ -49,7 +49,7 @@ New simulations, Quartus fitting, timing, SOF generation and hardware verificati
 
 ## Verification workflow
 
-First adapt the decryption wrapper's external reset to KEY0, update wrapper testbenches and review the host software. Then execute the decryption regressions and automated build; review the fit, timing, pin assignments and power reports before programming.
+Run the decryption regressions and automated build; review the fit, timing, pin assignments and power reports before programming.
 
 Run hardware-independent host protocol verification:
 

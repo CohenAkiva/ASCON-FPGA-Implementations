@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Raspberry Pi 5 -> Basys3 ASCON decryption wrapper hardware test.
+"""Raspberry Pi 5 -> DE10-Lite ASCON decryption wrapper hardware test.
 
 Requires gpiozero and lgpio. Uses BCM numbering, not physical pin numbers.
 Do not connect 3.3V rails together. Connect a common GND.
@@ -403,16 +403,16 @@ def run_case(bus, tag, should_authenticate):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Test Basys3 ASCON decryption via Raspberry Pi GPIO')
+    parser = argparse.ArgumentParser(description='Test DE10-Lite ASCON decryption via Raspberry Pi GPIO')
     parser.add_argument('--hold-ms', type=float, default=5.0,
                         help='Time to hold each GPIO phase in milliseconds (default: 5)')
     parser.add_argument('--negative', action='store_true',
-                        help='Run invalid-TAG test only (requires fresh FPGA RESET)')
+                        help='Run invalid-TAG test only (requires fresh FPGA reset via KEY0)')
     args = parser.parse_args()
     if args.hold_ms < 1:
         parser.error('--hold-ms must be >= 1')
-    print('Check common GND, 3.3V GPIO levels, FPGA bitstream and 100 MHz CLK.')
-    print('Press the Basys3 RESET button once, then press Enter to start.')
+    print('Check common GND, 3.3V GPIO levels, FPGA bitstream and 50 MHz CLK.')
+    print('Press and release DE10-Lite KEY0, then press Enter to start.')
     input()
     bus = Interface(args.hold_ms / 1000)
     try:
