@@ -1,5 +1,7 @@
 # ASCON Simulation and Verification — Extended Decryption
 
+**Altera port status:** The encryption wrapper testbench is adapted to `RESET_N`. The inherited decryption wrapper testbenches still require reset adaptation; the core testbenches remain unchanged. The simulation description below is inherited from Basys3 and does not represent a new Altera regression run.
+
 ## 1. Overview
 
 This directory contains the VHDL testbenches and ModelSim execution scripts used to verify the Extended Decryption implementation of ASCON-AEAD128.

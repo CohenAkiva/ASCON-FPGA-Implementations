@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Basys3 Ascon Wrapper V2 KAT runner. Requires gpiozero on Raspberry Pi 5.
+"""DE10-Lite Ascon Wrapper V2 KAT runner. Requires gpiozero on Raspberry Pi 5.
 
 Run: python3 ascon_kat_v2.py LWC_AEAD_KAT_128_128.txt --count 529
-For first tests, press Basys3 center RESET before starting this script.
+For first tests, press and release DE10-Lite KEY0 before starting this script.
 """
 import argparse
 import re
@@ -130,7 +130,7 @@ def main():
     cases = cases if args.count is not None else cases[:args.limit]
     if not cases:
         raise SystemExit('No matching KAT cases')
-    print('Press and release Basys3 center RESET before running the first case.')
+    print('Press and release DE10-Lite KEY0 before starting.')
     input('Press ENTER to start...')
     bus = Bus()
     try:

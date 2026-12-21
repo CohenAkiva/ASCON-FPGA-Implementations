@@ -6,7 +6,7 @@ entity wrapper is                                                               
     port 
 	(
         CLK      : in  std_logic;
-        RESET    : in  std_logic;
+        RESET_N    : in  std_logic;
         TO_READ  : in  std_logic;
         TO_WRITE : in  std_logic;
         ADDRESS  : in  std_logic_vector(5 downto 0);
@@ -19,6 +19,7 @@ architecture wrapper_ARC of wrapper is                                          
     signal reg_key, reg_nonce, reg_data_in : std_logic_vector(127 downto 0) := (others => '0');
     signal reg_data_out, reg_tag : std_logic_vector(127 downto 0) := (others => '0');
     signal key_written, nonce_written, data_written : std_logic_vector(15 downto 0) := (others => '0');  --Write Buffer Fill Check.
+	signal RESET : std_logic;
 
     signal write_sync1, write_sync2, write_prev : std_logic := '0';                                      --The Two-Stage Synchronization Mechanism.
     signal read_sync1, read_sync2, read_prev : std_logic := '0';                                         --First sample, second sample, saving the previous value.
@@ -53,6 +54,7 @@ architecture wrapper_ARC of wrapper is                                          
 		);
     signal state : WrapperState := IDLE;
 begin
+    RESET <= not RESET_N;
     DATA_OUT <= reg_output_byte;
 
     u_ascon : entity work.ASCON_TOP_LEVEL

@@ -1,5 +1,7 @@
 # ASCON Host Software — Extended Decryption
 
+**Altera port status:** The encryption script is taken from Altera Basic and prompts for KEY0. The two-pass decryption scripts and protocol tests are preserved; board-specific reset prompts and GPIO mapping must be reviewed before decryption hardware tests. The documentation below describes the original Basys3 implementation; use the [current constraints](../constraints/README.md) for the Altera board.
+
 ## 1. Overview
 
 This directory contains the host-side software for communicating with the ASCON-AEAD128 FPGA implementations on the Digilent Basys3 development board using a Raspberry Pi 5.

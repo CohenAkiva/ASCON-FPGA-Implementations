@@ -1,5 +1,7 @@
 # ASCON RTL Architecture — Extended Decryption
 
+**Altera port status:** The encryption wrapper now uses active-low KEY0 (`RESET_N`). The two-pass decryption wrapper is preserved unchanged and still requires the same reset adaptation. The shared cores and architectural/security descriptions below remain useful; board-specific statements and historical results refer to Basys3. See [current DE10-Lite constraints](../constraints/README.md).
+
 ## 1. Overview
 
 This directory contains the synthesizable VHDL source files of the Extended Decryption implementation of ASCON-AEAD128.

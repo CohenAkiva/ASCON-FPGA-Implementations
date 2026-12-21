@@ -1,5 +1,7 @@
 # ASCON FPGA Implementations — Comparative Engineering Analysis
 
+**Scope:** The numerical comparisons below are historical Xilinx Basys3 results. They must not be interpreted as Altera Extended measurements; the Altera Extended build is pending.
+
 ## 1. Introduction
 
 This document presents a comparative engineering analysis of three ASCON FPGA implementation variants developed as part of the ASCON FPGA final project:

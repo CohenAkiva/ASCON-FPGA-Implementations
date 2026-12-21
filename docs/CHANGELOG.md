@@ -1,3 +1,17 @@
+## Altera Extended Decryption — port preparation
+
+**Branch:** `altera-extended-decryption`  
+**Platform:** DE10-Lite / Altera MAX 10  
+**Status:** Preparation only; no Altera Extended build or regression run yet.
+
+- Based on the completed Basys3 Extended Decryption source, commit `aa100275eaf79c1341068565ded2e8314ff31991`.
+- Reused the Altera Basic .gitignore, QSF/SDC assignments, encryption reset adapter, encryption wrapper testbench and encryption host script.
+- Prepared matching Quartus Tcl build scripts and artifact folders. Preserved the two-pass wrapper and decryption-specific verification/host software.
+- Replaced board-specific active documentation and removed old Basys3 build artifacts from this branch only. The original branch retains them.
+- Pending: decryption RESET_N adaptation, testbench and host review, simulation, Quartus builds and physical verification.
+
+---
+
 ## basys3-extended-decryption-v1.0 — 2026-12-01
 
 **Branch:** `extended-decryption`
