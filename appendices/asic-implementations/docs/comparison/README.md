@@ -33,3 +33,7 @@ Historical example: Basic Xilinx has 1,899 LUTs and 2,425 FFs; MAX 10 has 3,369 
 ## New results
 
 Record each complete run in the appropriate platform's report directory under `reports/encryption/`, then add its metrics to a comparison table with the same definitions and link the raw reports. A preliminary run that does not pass the common KAT gate may be retained as diagnostic evidence but not used as a compliant final benchmark.
+
+## Combined FPGA/GF180 comparison (preliminary)
+
+See the [cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) for occupied slices, MAX 10 LEs and GF180 standard-cell area with timing and power indicators. The two GF180 Actions artifacts' original metric CSVs and source provenance are [archived here](../../reports/asic/gf180/README.md). The historical compact GF180 revision differs from the corrected FPGA source and both ASIC layouts have worst-corner setup violations; keep these data preliminary until matched RTL and timing closure are verified.
