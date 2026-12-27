@@ -38,6 +38,6 @@ After official RTL acceptance, follow [manual Vivado instructions](constraints/b
 
 ## 3. Altera DE10-Lite
 
-See the [MAX 10 plan](constraints/de10-lite/README.md). The existing reference designs and artifacts are separate from this appendix.
+The [MAX 10 manual build instructions, board adapter and QSF/SDC](constraints/de10-lite/README.md) are prepared; Quartus implementation is pending. The existing reference designs and artifacts are separate from this appendix.
 
 See [source provenance](docs/SOURCE_PROVENANCE.md) and [comparison methodology](docs/comparison/README.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.
