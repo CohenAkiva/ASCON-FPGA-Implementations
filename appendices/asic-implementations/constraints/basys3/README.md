@@ -17,6 +17,10 @@
 - If an earlier manual project referenced the removed core, remove the old source references and add the four listed files. Do not mix revisions.
 - Run Synthesis, review messages and hierarchical utilization, then Run Implementation after functional acceptance; review timing, DRC, methodology, CDC and power before bitstream generation.
 
+## Automated Vivado build
+
+After saving and closing the manual project, run [build_basys3_encrypt.tcl](../../scripts/build_basys3_encrypt.tcl) with the Tcl Console. It creates a fresh independent project, checks exact source hashes, generates the same report family as the Basic reference, and archives the bitstream and metadata under the same build ID. See [commands](../../scripts/README.md). It does not change the manual project, commit, push, or certify physical operation.
+
 ## Adapter, physical interface and constraints
 
 The [thin adapter](../../rtl/interfaces/wrapper_basys3.v) keeps the Basic board pinout and native 100 MHz clock. BTNC active-high reset is inverted to Tiny Tapeout active-low rst_n. ADDRESS[5:0] maps to tag/bank/byte address; TO_WRITE maps to write strobe; TO_READ is unused (combinational read). No new sequential state or clock cycles. The official core and wrapper are unchanged.

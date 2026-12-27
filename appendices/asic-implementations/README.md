@@ -34,7 +34,7 @@ An equation-level model of this official RTL matched all 1,089 KATs. Akiva subse
 
 ## 2. Xilinx Basys3
 
-After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. FPGA build and hardware validation are pending.
+After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. FPGA build and hardware validation are pending.
 
 ## 3. Altera DE10-Lite
 
