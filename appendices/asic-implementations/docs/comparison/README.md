@@ -2,7 +2,7 @@
 
 ## Existing reference results (encryption)
 
-[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) is archived; the DE10-Lite build and physical verification are pending.
+[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) and [DE10-Lite build](../../reports/encryption/de10-lite/README.md) are archived; physical verification remains pending. See [preliminary FPGA results and ASIC research questions](PRELIMINARY_FPGA_RESULTS.md).
 
 The reference core files `ASCON_TOP_LEVEL.vhd`, `ASCON_PERMUTATION.vhd`, and `ASCON_ROUND.vhd` have identical Git blob IDs within each corresponding Xilinx/Altera variant as inspected in the repository. The board wrapper differs for reset polarity.
 

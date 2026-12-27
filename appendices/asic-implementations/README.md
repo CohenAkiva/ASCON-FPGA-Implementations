@@ -38,6 +38,6 @@ After official RTL acceptance, follow [manual Vivado instructions](constraints/b
 
 ## 3. Altera DE10-Lite
 
-The [MAX 10 manual build instructions, board adapter and QSF/SDC](constraints/de10-lite/README.md) are prepared; Manual Quartus implementation and Power Analyzer completed successfully; the automated build archive and physical verification are pending. The existing reference designs and artifacts are separate from this appendix.
+The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. Physical verification is pending. The existing reference designs and artifacts are separate from this appendix.
 
-See [source provenance](docs/SOURCE_PROVENANCE.md) and [comparison methodology](docs/comparison/README.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.
+See [source provenance](docs/SOURCE_PROVENANCE.md), [comparison methodology](docs/comparison/README.md) and [preliminary FPGA results and ASIC research questions](docs/comparison/PRELIMINARY_FPGA_RESULTS.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.

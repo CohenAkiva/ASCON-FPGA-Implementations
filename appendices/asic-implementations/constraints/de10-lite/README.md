@@ -1,6 +1,6 @@
 # Compact ASIC RTL on Altera DE10-Lite
 
-**Status:** manual Quartus compilation and Power Analyzer completed successfully; [full official RTL KAT simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed. Automated archive and physical verification pending.
+**Status:** manual Quartus compilation and Power Analyzer completed successfully; [full official RTL KAT simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed. The [automated build archive](../../reports/encryption/de10-lite/README.md) matches the manual checkpoint; physical verification remains pending.
 
 ## Manual Quartus project
 
@@ -29,8 +29,9 @@
 - [x] Common official source and complete RTL KAT transcript.
 - [x] Board adapter and QSF/SDC used in successful manual Quartus compilation.
 - [x] Manual full Quartus compilation, Fitter, Timing Analyzer and Power Analyzer reviewed; external I/O timing and physical sign-off remain open.
-- [ ] Hierarchical resource counts, setup/hold, timing paths, power estimate, build info and device recorded.
-- [ ] Preserve SOF and hash plus raw automated-build reports in `bitstreams/encryption/de10-lite/<build_id>/` and `reports/encryption/de10-lite/<build_id>/`.
+- [x] Hierarchical resource counts, setup/hold, timing paths, power estimate, build info and device recorded.
+- [x] Preserve SOF and verified hash plus all required raw automated-build reports in `bitstreams/encryption/de10-lite/<build_id>/` and `reports/encryption/de10-lite/<build_id>/`.
+- [ ] Upload the two auxiliary console logs previously excluded by .gitignore.
 - [ ] Prepare matching host driver and run physical KATs.
 
 ## Manual build checkpoint
@@ -49,6 +50,6 @@ Akiva's manual run (revision `wrapper`, Quartus 25.1std.0 Lite, 50 MHz) reported
 | Total estimated power | 137.70 mW |
 | Core dynamic / static / I/O | 12.77 / 90.12 / 34.81 mW |
 
-Power confidence is low (vectorless, insufficient toggle-rate data). TimeQuest reported one two-register synchronizer chain. Full interface timing/CDC, voltage requirements and hardware KAT verification still require review. Compare the automated raw reports with this manual checkpoint; do not treat it as a physical result.
+Power confidence is low (vectorless, insufficient toggle-rate data). TimeQuest reported one two-register synchronizer chain. Full interface timing/CDC, voltage requirements and hardware KAT verification still require review. The automated raw reports match this manual checkpoint; do not treat either as a physical result.
 
 Next: [automated Quartus build](../../scripts/README.md#de10-lite-automated-build).

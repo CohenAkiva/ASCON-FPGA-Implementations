@@ -9,3 +9,7 @@ transcript
 *.vcd
 *.ucdb
 *.log
+
+# Preserve only the named console logs of archived DE10-Lite builds.
+!reports/encryption/de10-lite/*/power_console.log
+!reports/encryption/de10-lite/*/timing_console.log
