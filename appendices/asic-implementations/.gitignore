@@ -7,3 +7,5 @@ transcript
 *.vcd
 *.ucdb
 *.log
+
+simulation/.work_asic_nist_full/
