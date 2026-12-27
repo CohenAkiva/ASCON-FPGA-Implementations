@@ -1,0 +1,27 @@
+Design: official ASIC-origin encryption on DE10-Lite
+Branch: main
+Source commit: 980b82ecc1ec9a640578017c7d434740e87a4171
+Upstream RTL commit: 1660c3c3c377fb716d26f594bf8e45191114b750
+Quartus: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Device: 10M50DAF484C7G
+Target clock: 50 MHz (20 ns)
+Build ID: 20261227_113222
+Working tree changes at build start:
+
+Source inputs (Git blob SHA, with checkout filters):
+rtl/common/ascon_round.v : 04a43dda9dfd0ebfff16a680b05d508166f89149
+rtl/encryption/ascon_core.v : 42eb61d234c6c6420b6a9436ce266656dfa9f525
+rtl/interfaces/tt_um_ascon.v : 3f775ef6d7a89d5f2e1ed7634ed78b36d56c8533
+rtl/interfaces/wrapper_de10_lite.v : 284de6c6a3af75a263c170ae714ea88f990daf50
+constraints/de10-lite/de10_lite_encrypt.qsf : f97a28360c680fcff4b2e10327c852cdb446c868
+constraints/de10-lite/de10_lite_encrypt.sdc : 1a4cb29b3931f12a9570e850ddfb89202aed7af6
+Local project and source snapshot: C:/FPGA_Projects/Altera_Projects/automated_asic_encrypt/20261227_113222
+Status: STARTED
+Compilation: complete
+SOF: ascon_asic_encrypt.sof
+SOF SHA-256: 2405be21f4aa0dfc20d649d53bf8bf3d1febdd4349866dcf3b4e6ff7aa707d21
+Power command failed: 0
+Extra timing command failed: 0
+Missing reports: 
+Report errors: 
+Status: BUILD COMPLETE - review reports before sign-off
