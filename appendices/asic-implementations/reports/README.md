@@ -4,4 +4,4 @@
 - `encryption/basys3/` and `encryption/de10-lite/`: future FPGA build and hardware verification archives.
 - [Reference baseline](../docs/comparison/baseline.csv) includes only existing measurements for the reference architecture.
 
-No new simulation or physical implementation has yet been run in this workspace. Preserve failed runs as evidence; only label a run passing when the full summary confirms it.
+Original and corrected RTL simulations were run locally by Akiva; the correction document records their results. FPGA implementation and physical hardware verification are pending. Preserve failed runs as evidence; only label a run passing when the full summary confirms it.

@@ -46,6 +46,10 @@ do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
 
 An independent equation model matched all 1,089 vectors, and Akiva's subsequent local ModelSim run reported **1,089 PASS, 0 FAIL**, with zero ciphertext/tag mismatches, protocol failures and reset recoveries. The corrected full transcript is still to be archived. The original failure transcript is [available here](reports/simulation/asic_wrapper_full_20261227_090709.txt). See [diagnosis and minimal corrections](docs/NIST_CORRECTION.md).
 
+## Xilinx Basys3 native-clock build
+
+The [manual Vivado instructions and constraints](constraints/basys3/README.md) are ready. Use the corrected core, shared round, original Tiny Tapeout wrapper, and new thin Basys3 adapter. Target the same Artix-7 device and 100 MHz as the Basic reference, then collect core and complete-design results separately. FPGA build and hardware validation are pending.
+
 ## Research boundaries
 
 The compact candidate is pinned to [Shlomo's repository commit 0fa79acec434b78a56298d4d4f81ecf5bc80b1f7](https://github.com/ShlomoAbrams/ascon/commit/0fa79acec434b78a56298d4d4f81ecf5bc80b1f7). Confirm it is the exact source used in both ASIC PDK runs before drawing final conclusions. Preserve the existing reference FPGA results and record any later corrections separately with source hashes.
