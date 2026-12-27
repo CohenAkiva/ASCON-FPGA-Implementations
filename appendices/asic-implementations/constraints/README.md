@@ -1,8 +1,6 @@
 # Constraints
 
-The corrected candidate has passed the common KAT suite. The Basys3 adapter and a byte-identical copy of the existing Basic XDC are prepared; actual tool implementation is pending. DE10-Lite remains planned.
+- [Basys3 manual flow and XDC](basys3/README.md): 100 MHz native reference clock; thin board adapter prepared.
+- [DE10-Lite plan](de10-lite/README.md): 50 MHz reference clock, KEY0 active-low reset; adapter and constraints pending.
 
-- [Basys 3 plan](basys3/README.md)
-- [DE10-Lite plan](de10-lite/README.md)
-
-No new FPGA constraints or pin assignments have been applied to existing project branches.
+No existing reference FPGA branch is modified. Actual builds and hardware validation are pending.

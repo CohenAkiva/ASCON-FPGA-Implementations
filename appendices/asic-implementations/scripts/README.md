@@ -1,4 +1,4 @@
 # Scripts
 
-- `generate_kat_vectors.py`: regenerate the SystemVerilog KAT include from the unchanged KAT text file. The full simulation does not require Python; the generated include is already checked in.
-- Future FPGA build scripts will be added here after functional validation.
+- `generate_kat_vectors.py`: regenerate the SV KAT include from the unchanged reference KAT. The DO file uses the generated include and does not require Python.
+- Board build automation will be added after successful manual validation of the official source.

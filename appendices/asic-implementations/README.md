@@ -1,28 +1,26 @@
-# Appendix — ASIC Implementations on FPGA
+# Appendix — ASIC implementation on FPGA
 
-Encryption-only cross-platform research with Shlomo Abrams. The folder follows the same layout as the existing FPGA branches. The original Verilog RTL is preserved unchanged, alongside a separate NIST-corrected encryption core. No existing FPGA implementation branch is modified.
+Encryption-only cross-platform research with Shlomo Abrams. This appendix uses only his official corrected RTL snapshot, imported unchanged from [upstream commit 1660c3c](https://github.com/ShlomoAbrams/ascon/commit/1660c3c3c377fb716d26f594bf8e45191114b750). The earlier original and locally corrected variants, their simulation results, and the earlier planning documents remain retrievable in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/25e4670b8fda19f10fb5f92038da38dda1a43710/appendices/asic-implementations); they are not active build inputs. No existing FPGA implementation branch is changed.
 
 ## Repository organization
 
 | Path | Purpose |
 |---|---|
-| [rtl/common](rtl/common) | Shared Ascon round |
-| [rtl/encryption](rtl/encryption) | Compact AEAD encryption FSM |
-| [rtl/interfaces](rtl/interfaces) | Original Tiny Tapeout wrapper |
-| [simulation/encryption](simulation/encryption) | Full wrapper testbench, 1,089 KAT calls, ModelSim/Questa DO script |
-| [verification/KAT](verification/KAT) | Identical KAT dataset from the reference Basic branch |
-| [constraints](constraints/README.md) | Board-specific constraint plans |
-| [software](software/README.md) | Host software plan |
-| [scripts](scripts/README.md) | Automation / reproducibility |
-| [reports](reports/README.md) | Simulation and later implementation reports |
-| [bitstreams](bitstreams/README.md) | Future board programming files |
-| [docs](docs/README.md) | Source provenance, baseline, and comparison methodology |
+| [rtl/common](rtl/common) | Official Ascon round |
+| [rtl/encryption](rtl/encryption) | Official compact encryption core |
+| [rtl/interfaces](rtl/interfaces) | Official Tiny Tapeout wrapper and separate Basys3 adapter |
+| [simulation/encryption](simulation/encryption) | Shared full KAT testbench and single ModelSim/Questa runner |
+| [verification/KAT](verification/KAT) | Same 1,089-vector KAT dataset as Basic |
+| [constraints](constraints/README.md) | Board-specific constraints |
+| [scripts](scripts/README.md) | Automation and reproducibility |
+| [software](software/README.md) | Host software |
+| [reports](reports/README.md) | Current-source simulation/build/hardware reports |
+| [bitstreams](bitstreams/README.md) | Board programming files |
+| [docs](docs/README.md) | Source provenance and comparison |
 
-The original planning folders (`sources/`, `fpga/`, `comparison/`) are retained as historical documentation; the table above points to the active organized layout. The previous source manifest predates the approved RTL import.
+## 1. Verify official source in RTL simulation
 
-## Original experiment: full KAT simulation
-
-In ModelSim/Questa Transcript, unload any running simulation, enter the repository root, and execute:
+In the ModelSim/Questa Transcript:
 
 ```tcl
 quit -sim
@@ -30,28 +28,16 @@ cd C:/FPGA_Projects/ASCON-FPGA-Implementations
 do appendices/asic-implementations/simulation/encryption/run_asic_full.do
 ```
 
-The testbench uses the original Tiny Tapeout byte-register interface, performs initialization, AD absorption, plaintext encryption and tag comparison for every vector, and prints a final PASS/FAIL summary. It continues after ciphertext/tag mismatches; on a protocol timeout it records a failure and resets only for recovery. The timestamped text transcript goes to `reports/simulation/`.
+The exact same 1,089 KAT inputs and expected CT/tag values are retained. The host byte addresses and transaction protocol are unchanged even though the upstream RTL now packs byte 0 at the LSB. The report goes to `reports/simulation/asic_wrapper_shlomo_full_YYYYMMDD_HHMMSS.txt`.
 
-All 1,089 generated KAT cases were cross-checked byte-for-byte against the existing VHDL testbench and KAT file. The original candidate completed its local ModelSim simulation with 0 PASS, 1,089 FAIL, 1,056 ciphertext mismatches, 1,089 tag mismatches and zero protocol failures (user-reported). The first observed tag exactly matched the equation-model prediction.
+An equation-level model of this official RTL matched all 1,089 KATs, but the actual ModelSim/Questa run with this source snapshot is pending. The previous local correction passed RTL simulation; this is not evidence of a completed simulation against the official snapshot.
 
-## Corrected candidate — full KAT simulation passed
+## 2. Xilinx Basys3
 
-The separate [NIST-corrected encryption core](rtl/encryption/nist/ascon_encryption.v) corrects byte conversion, padding and domain separation. The original wrapper and round are shared, and the same full KAT testbench is used. Compile one variant only (same module name).
+After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. FPGA build and hardware validation are pending.
 
-```tcl
-quit -sim
-cd C:/FPGA_Projects/ASCON-FPGA-Implementations
-do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
-```
+## 3. Altera DE10-Lite
 
-An independent equation model matched all 1,089 vectors, and Akiva's subsequent local ModelSim run reported **1,089 PASS, 0 FAIL**, with zero ciphertext/tag mismatches, protocol failures and reset recoveries. The corrected full transcript is still to be archived. The original failure transcript is [available here](reports/simulation/asic_wrapper_full_20261227_090709.txt). See [diagnosis and minimal corrections](docs/NIST_CORRECTION.md).
+See the [MAX 10 plan](constraints/de10-lite/README.md). The existing reference designs and artifacts are separate from this appendix.
 
-## Xilinx Basys3 native-clock build
-
-The [manual Vivado instructions and constraints](constraints/basys3/README.md) are ready. Use the corrected core, shared round, original Tiny Tapeout wrapper, and new thin Basys3 adapter. Target the same Artix-7 device and 100 MHz as the Basic reference, then collect core and complete-design results separately. FPGA build and hardware validation are pending.
-
-## Research boundaries
-
-The compact candidate is pinned to [Shlomo's repository commit 0fa79acec434b78a56298d4d4f81ecf5bc80b1f7](https://github.com/ShlomoAbrams/ascon/commit/0fa79acec434b78a56298d4d4f81ecf5bc80b1f7). Confirm it is the exact source used in both ASIC PDK runs before drawing final conclusions. Preserve the existing reference FPGA results and record any later corrections separately with source hashes.
-
-See [source provenance](docs/SOURCE_PROVENANCE.md) and [comparative experiment](docs/comparison/README.md) for details.
+See [source provenance](docs/SOURCE_PROVENANCE.md) and [comparison methodology](docs/comparison/README.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.
