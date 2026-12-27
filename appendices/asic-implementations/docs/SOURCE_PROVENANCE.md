@@ -11,7 +11,15 @@ See [RTL manifest](../rtl/README.md) for exact Git blob IDs. The official source
 
 Use [NIST SP 800-232](https://csrc.nist.gov/pubs/sp/800/232/final) and the immutable Basic reference [KAT dataset](../verification/KAT/LWC_AEAD_KAT_128_128.txt), Git blob `59c21f0a13209f95567a06e3f9066a38ce223a16`.
 
-An independent packed-state equation model of the official revision matched all 1,089 reference CT/tag pairs. Actual ModelSim/Questa acceptance of this revision is pending; run [run_asic_full.do](../simulation/encryption/run_asic_full.do). Prior local-correction and original-run transcripts are preserved in [the preceding tree](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/25e4670b8fda19f10fb5f92038da38dda1a43710/appendices/asic-implementations) and must not be presented as validation of the official snapshot.
+An independent packed-state equation model of the official revision matched all 1,089 reference CT/tag pairs. Akiva reported successful local ModelSim/Questa execution of [run_asic_full.do](../simulation/encryption/run_asic_full.do) with this official revision:
+
+```text
+FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected
+CT mismatch cases=0; TAG mismatch cases=0; protocol failures=0; reset recoveries=0
+ALL 1089 ASIC WRAPPER KAT CASES PASSED
+```
+
+The full official-source transcript and exact local run provenance remain to be archived. This is the reported RTL acceptance for these vectors, not a physical FPGA result or exhaustive proof. Prior local-correction and original-run transcripts are preserved in [the preceding tree](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/25e4670b8fda19f10fb5f92038da38dda1a43710/appendices/asic-implementations) and must not be presented as validation of the official snapshot.
 
 ## Host protocol
 
