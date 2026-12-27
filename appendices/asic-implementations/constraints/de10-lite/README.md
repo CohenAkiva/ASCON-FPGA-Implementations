@@ -1,6 +1,6 @@
 # Compact ASIC RTL on Altera DE10-Lite
 
-**Status:** planned; original RTL imported, functional acceptance pending; no new FPGA build or hardware results yet.
+**Status:** planned; official corrected RTL imported, its full RTL acceptance pending; no new FPGA build or hardware results yet.
 
 - Device: `10M50DAF484C7G`; Quartus Prime 25.1std.0 Lite reference flow.
 - Board oscillator: 50 MHz (20 ns). Existing board pin assignments: [de10_lite_encrypt.qsf](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/46cf6f807110e810af06049d43c3e3ceb76c79d3/constraints/de10_lite_encrypt.qsf).

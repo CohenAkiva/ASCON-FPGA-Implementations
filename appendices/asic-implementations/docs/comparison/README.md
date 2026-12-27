@@ -2,7 +2,7 @@
 
 ## Existing reference results (encryption)
 
-[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The original compact RTL and full KAT testbench are now archived in this appendix; the corrected compact architecture passed the common 1,089-vector RTL simulation; no new compact FPGA implementation results are available yet.
+[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model passed the common KAT suite; the new official-source RTL simulation and FPGA implementation are pending.
 
 The reference core files `ASCON_TOP_LEVEL.vhd`, `ASCON_PERMUTATION.vhd`, and `ASCON_ROUND.vhd` have identical Git blob IDs within each corresponding Xilinx/Altera variant as inspected in the repository. The board wrapper differs for reset polarity.
 

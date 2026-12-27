@@ -1,7 +1,7 @@
 # Reports
 
-- `simulation/`: timestamped ModelSim/Questa full KAT transcripts are produced here automatically by the DO file.
-- `encryption/basys3/` and `encryption/de10-lite/`: future FPGA build and hardware verification archives.
-- [Reference baseline](../docs/comparison/baseline.csv) includes only existing measurements for the reference architecture.
+- `simulation/`: official-source ModelSim/Questa full KAT logs.
+- `encryption/basys3/` and `encryption/de10-lite/`: future board-specific build and hardware verification archives.
+- [Reference baseline](../docs/comparison/baseline.csv): existing reference architecture measurements.
 
-Original and corrected RTL simulations were run locally by Akiva; the correction document records their results. FPGA implementation and physical hardware verification are pending. Preserve failed runs as evidence; only label a run passing when the full summary confirms it.
+Official-source RTL and FPGA runs are pending. Earlier variant results remain in Git history, not in current benchmark folders.

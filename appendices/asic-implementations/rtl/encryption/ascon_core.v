@@ -1,10 +1,5 @@
-// NIST SP 800-232 byte-convention correction of Shlomo Abrams' encryption core.
-// Original RTL remains in rtl/encryption/ascon_encryption.v.
-// Upstream commit: 0fa79acec434b78a56298d4d4f81ecf5bc80b1f7.
-// Core FSM, registers, shared XOR, and round implementation are retained.
-// External bytes are MSB-first; internal words are little-endian.
-// ascon encryption module:
-module encryption(
+// ascon core module:
+module ascon_core(
     input   wire           clk,             // clock
     input   wire           reset_n,         // reset
     input   wire [127:0]   data_in,         // single 128-bit input bus (Nonce, Key, AD, PT)
@@ -32,19 +27,17 @@ module encryption(
     wire [319:0] state_o;    // permutation output state
     wire [127:0] ad_or_pt;   // ad or pt with padding if last block
     wire [127:0] rate_xored; // upper 128-bit rate state XORed with ad_or_pt
-    wire [127:0] rate_external; // rate in external byte order
     wire [7:0]   round_c;    // round constants
 
 
     // round constants:
     assign round_c = {~i,i}; // 12 round constants: 0xf0, 0xe1, 0xd2, 0xc3, 0xb4, 0xa5, 0x96, 0x87, 0x78, 0x69, 0x5a, 0x4b
     
-    // Pad in external byte order, then map bytes into the two internal words.
-    // This is fixed combinational wiring, not a byte-serial conversion.
-    assign ad_or_pt = swap_word_bytes((last) ? pad(data_in, data_length) : data_in);
+    // pad ad or pt if last block
+    assign ad_or_pt = (last) ? pad(data_in, data_length) : data_in;
 
     // shared 128-bit XOR for state absorption and ciphertext output
-    assign rate_xored = state[319:192] ^ ad_or_pt;
+    assign rate_xored = state[127:0] ^ ad_or_pt;
 
     // permutation module: runs 12/8 permutations
     ascon_round u_ascon_round(
@@ -61,7 +54,7 @@ module encryption(
     localparam I_KEY        = 3'h1; // 2. Load Key
     localparam I_PERMUTATE  = 3'h2; // 3. 12 rounds permutation + add key
     localparam AD_LOAD      = 3'h3; // 4. Load Associated Data
-    localparam AD_PERMUTATE = 3'h4; // 5. 8 rounds AD permutation + domain separation
+    localparam AD_PERMUTATE = 3'h4; // 5. 8 rounds AD permutation + invert state's LSB
     localparam PT_LOAD      = 3'h5; // 6. Load Plaintext
     localparam PT_PERMUTATE = 3'h6; // 7. 8 rounds PT permutation
     localparam F_PERMUTATE  = 3'h7; // 8. 12 rounds final permutation + ouput tag
@@ -86,20 +79,20 @@ module encryption(
                 // a. initialization phase //
                 /////////////////////////////
 
-                // 1. Load Nonce into state[127:0] and pre-set IV
+                // 1. Load Nonce into state[319:192] and pre-set IV
                 I_NONCE: begin
                     if (load) begin
-                        state[127:0]   <= swap_word_bytes(data_in);  // Nonce placed at S3, S4
-                        state[319:256] <= IV;       // IV placed at S0
+                        state[319:192]<= data_in;  // Nonce placed at S3, S4
+                        state[63:0] <= IV;       // IV placed at S0
                         fsm            <= I_KEY;    // load key
                     end
                 end
 
-                // 2. Load Key into state[255:128], save in k, and begin 12 rounds
+                // 2. Load Key into state[191:64], save in k, and begin 12 rounds
                 I_KEY: begin
                     if (load) begin
-                        k              <= swap_word_bytes(data_in); // Store key in internal word order
-                        state[255:128] <= swap_word_bytes(data_in); // Key placed at S1, S2
+                        k              <= data_in;      // Save key for I_FINISH, F_LOAD, and Tag
+                        state[191:64] <= data_in;      // Key placed at S1, S2
                         i              <= 4'd0;         // reset counter for permutation *12
                         fsm            <= I_PERMUTATE;  // start permutation *12
                     end
@@ -113,7 +106,7 @@ module encryption(
                     end
                 // 4. Add key
                     else begin      // finish permutation xor state with key
-                        state <= state_o ^ {192'b0, k};  // update state after permutation with key
+                        state <= state_o ^ {k, 192'b0};  // update state after permutation with key
                         fsm <= AD_LOAD;
                     end
                 end
@@ -125,14 +118,14 @@ module encryption(
                 // 1. add associated data
                 AD_LOAD: begin
                     if (ad_empty) begin
-                        state[63] <= ~state[63]; // Domain separation: S4 bit 63
+                        state[319] <= ~state[319]; // invert state's MSB
                         fsm <= PT_LOAD;        // go to plaintext loading phase
                     end
                     else if (load) begin
                         i              <= 4'd4; // reset round counter to 4 for 8 rounds
                         ad_last        <= last; // Store ad_last so core remembers during permutation
                         fsm            <= AD_PERMUTATE; 
-                        state[319:192] <= rate_xored; // add ad to state
+                        state[127:0] <= rate_xored; // add ad to state
                     end
                 end
 
@@ -144,7 +137,7 @@ module encryption(
                     end
                     else begin      // finish permutation
                         if (ad_last) begin
-                            state <= {state_o[319:64], ~state_o[63], state_o[62:0]}; // S4 bit 63
+                            state <= {~state_o[319], state_o[318:0]}; // invert MSB of state
                             fsm <= PT_LOAD;
                         end
                         else begin
@@ -154,7 +147,7 @@ module encryption(
                     end
                 end
 
-                // 3. Domain separation at S4 bit 63 (done in the last AD permutation)
+                // 3. inverted state's LSB (done in the last block of permutation)
 
                 ////////////////////////
                 // c. plaintext phase //
@@ -163,9 +156,9 @@ module encryption(
                 // 1. add plaintext
                 PT_LOAD: begin
                     if (load) begin
-                        state[319:192] <= rate_xored;
+                        state[127:0] <= rate_xored;
                         if (last) begin // last block: pad pt, add key
-                            state[191:64] <= state[191:64] ^ k; // add key for finalization stage
+                            state[255:128] <= state[255:128] ^ k; // add key for finalization stage
                             i             <= 4'd0;              // reset counter to 0 for finalization stage
                             fsm           <= F_PERMUTATE;       // go to finalization stage
                         end
@@ -202,7 +195,7 @@ module encryption(
                     end
                     else begin
                 // 3. Tag ready
-                        state <= state_o ^ {192'b0, k}; // Tag created in state[127:0]
+                        state <= state_o ^ {k, 192'b0}; // Tag created in state[319:192]
                         fsm   <= I_NONCE;
                     end
                 end
@@ -213,11 +206,9 @@ module encryption(
     end
 
     // Output assignments
-    // Convert the rate result back to the wrapper's MSB-first byte order.
-    assign rate_external = swap_word_bytes(rate_xored);
-    assign ct = (last) ? truncate(rate_external, data_length) : rate_external;
+    assign ct = (last) ? truncate(rate_xored, data_length) : rate_xored;
     assign ct_valid = (fsm == PT_LOAD) && load;
-    assign t = swap_word_bytes(state[127:0]);
+    assign t = state[319:192];
     assign finish = (fsm == F_PERMUTATE) && (i == 4'd11);
 
     // Guided Status Flags
@@ -226,32 +217,19 @@ module encryption(
     assign ready_for_ad    = (fsm == AD_LOAD);
     assign ready_for_pt    = (fsm == PT_LOAD);
 
-    // Reverse the eight bytes within each 64-bit word, preserving word order.
-    // The mapping is its own inverse; use it for both input and output.
-    function [127:0] swap_word_bytes;
-        input [127:0] data;
-        integer j;
-        begin
-            for (j = 0; j < 8; j = j + 1) begin
-                swap_word_bytes[64 + 8*j +: 8] = data[127 - 8*j -: 8];
-                swap_word_bytes[     8*j +: 8] = data[ 63 - 8*j -: 8];
-            end
-        end
-    endfunction
-
-    // Helper function: truncates external-order data (clears trailing bytes)
+    // Helper function: truncates data according to length (clears trailing bits)
     function [127:0] truncate;
         input [127:0] data;
         input [3:0]   length; // 0 to 15 bytes
         integer j;
         begin
             for (j = 0; j < 16; j = j + 1) begin
-                truncate[127 - 8*j -: 8] = (j[3:0] < length) ? data[127 - 8*j -: 8] : 8'h00;
+                truncate[8*j +: 8] = (j[3:0] < length) ? data[8*j +: 8] : 8'h00;
             end
         end
     endfunction
 
-    // Helper function: pads data by retaining length bytes, inserting NIST 0x01 at boundary, and zeroing the rest
+    // Helper function: pads data by retaining length bytes, inserting 0x01 at boundary, and zeroing the rest
     function [127:0] pad;
         input [127:0] data;
         input [3:0]   length; // 0 to 15 bytes
@@ -259,11 +237,11 @@ module encryption(
         begin
             for (j = 0; j < 16; j = j + 1) begin
                 if (j[3:0] < length)
-                    pad[127 - 8*j -: 8] = data[127 - 8*j -: 8];
+                    pad[8*j +: 8] = data[8*j +: 8];
                 else if (j[3:0] == length)
-                    pad[127 - 8*j -: 8] = 8'h01;
+                    pad[8*j +: 8] = 8'h01;
                 else
-                    pad[127 - 8*j -: 8] = 8'h00;
+                    pad[8*j +: 8] = 8'h00;
             end
         end
     endfunction
