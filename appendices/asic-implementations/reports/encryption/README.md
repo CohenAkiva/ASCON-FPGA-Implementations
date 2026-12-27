@@ -1,7 +1,7 @@
 # Encryption implementation reports
 
 - [Basys3 — build 20261227_104533](basys3/README.md): full report archive and reviewed metrics.
-- DE10-Lite: planned under `de10-lite/<build_id>/`.
+- [DE10-Lite — build 20261227_113222](de10-lite/README.md): main report archive and verified SOF; auxiliary console logs pending.
 
 Hardware KAT reports remain pending.
 

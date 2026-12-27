@@ -1,7 +1,9 @@
 # Reports
 
 - `simulation/`: official-source ModelSim/Questa full KAT logs.
-- `encryption/basys3/` and `encryption/de10-lite/`: board-specific build and hardware verification archives; [Basys3 build summary](encryption/basys3/README.md).
+- `encryption/basys3/` and `encryption/de10-lite/`: board-specific build and hardware verification archives; [Basys3 build summary](encryption/basys3/README.md), [DE10-Lite build summary](encryption/de10-lite/README.md).
 - [Reference baseline](../docs/comparison/baseline.csv): existing reference architecture measurements.
 
-[Official-source RTL simulation](simulation/asic_wrapper_shlomo_full_20261227_102249.txt) records 1,089/1,089 PASS. The Basys3 automated build is archived; DE10-Lite build and hardware KAT runs remain pending. Earlier variant results remain in Git history, not in current benchmark folders.
+[Official-source RTL simulation](simulation/asic_wrapper_shlomo_full_20261227_102249.txt) records 1,089/1,089 PASS. Both FPGA automated builds and their principal reports are archived. Two DE10-Lite auxiliary console logs and hardware KAT runs remain pending. Earlier variant results remain in Git history, not in current benchmark folders.
+
+The separate [Performance reports](performance/README.md) archive measurement-only simulation/build/hardware results. Do not mix these with official uninstrumented area/power reports.

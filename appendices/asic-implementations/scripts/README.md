@@ -27,4 +27,8 @@ The [script](build_de10_lite_encrypt.tcl) requires `main`, checks the exact offi
 - `reports/encryption/de10-lite/<build_id>/`: Quartus map/fit/sta/asm/flow/pin/power reports and summaries, additional timing paths, metastability, check_timing and write synchronizer timing report, console logs and build_info.txt.
 - `bitstreams/encryption/de10-lite/<build_id>/ascon_asic_encrypt.sof`: SOF and its SHA-256 in build_info.txt.
 
-TO_READ is unused; there is no read synchronizer timing report. Tcl control flow and artifact/hash handling were mock-tested; actual automated Quartus execution is pending. Review reports and electrical/CDC constraints independently before hardware programming. No automatic Git commit or push.
+TO_READ is unused; there is no read synchronizer timing report. Tcl control flow and artifact/hash handling were mock-tested before the [successful actual Quartus run](../reports/encryption/de10-lite/README.md). The initial upload omitted the two console logs because of .gitignore; the appendix now explicitly allows those two named build logs. Review reports and electrical/CDC constraints independently before hardware programming. No automatic Git commit or push.
+
+## Measurement-only builds
+
+Use [build_basys3_performance.tcl](build_basys3_performance.tcl) and [build_de10_lite_performance.tcl](build_de10_lite_performance.tcl) only after the Performance RTL simulation passes. These verify their own source manifests and write separate instrumented outputs. See [Performance workflow](../docs/ASIC_PERFORMANCE.md).

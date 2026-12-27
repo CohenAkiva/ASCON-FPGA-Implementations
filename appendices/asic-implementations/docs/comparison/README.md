@@ -2,7 +2,7 @@
 
 ## Existing reference results (encryption)
 
-[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) is archived; the DE10-Lite build and physical verification are pending.
+[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) and [DE10-Lite build](../../reports/encryption/de10-lite/README.md) are archived; physical verification remains pending. See [preliminary FPGA results and ASIC research questions](PRELIMINARY_FPGA_RESULTS.md).
 
 The reference core files `ASCON_TOP_LEVEL.vhd`, `ASCON_PERMUTATION.vhd`, and `ASCON_ROUND.vhd` have identical Git blob IDs within each corresponding Xilinx/Altera variant as inspected in the repository. The board wrapper differs for reset polarity.
 
@@ -33,3 +33,7 @@ Historical example: Basic Xilinx has 1,899 LUTs and 2,425 FFs; MAX 10 has 3,369 
 ## New results
 
 Record each complete run in the appropriate platform's report directory under `reports/encryption/`, then add its metrics to a comparison table with the same definitions and link the raw reports. A preliminary run that does not pass the common KAT gate may be retained as diagnostic evidence but not used as a compliant final benchmark.
+
+## Combined FPGA/GF180 comparison (preliminary)
+
+See the [cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) for occupied slices, MAX 10 LEs and GF180 standard-cell area with timing and power indicators. The two GF180 Actions artifacts' original metric CSVs and source provenance are [archived here](../../reports/asic/gf180/README.md). The historical compact GF180 revision differs from the corrected FPGA source and both ASIC layouts have worst-corner setup violations; keep these data preliminary until matched RTL and timing closure are verified.
