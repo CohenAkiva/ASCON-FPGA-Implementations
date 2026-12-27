@@ -13,4 +13,4 @@ The script requires branch `main` and the reviewed source blob IDs, uses 4 jobs,
 - `reports/encryption/basys3/<build_id>/`: build_info.txt, 5 synthesis and 12 implementation reports.
 - `bitstreams/encryption/basys3/<build_id>/ascon_asic_encrypt.bit`: bitstream, SHA-256 recorded in build_info.txt if available.
 
-Electrical, timing and CDC sign-off, and hardware KAT verification, are separate. Review all reports and any *.error.txt files; the script does not commit or push. The real Vivado run is pending; Tcl control flow was mock-tested.
+Electrical, timing and CDC sign-off, and hardware KAT verification, are separate. Review all reports and any *.error.txt files; the script does not commit or push. The [real Vivado run](../reports/encryption/basys3/README.md) completed and is archived. Tcl control flow was also mock-tested before the actual run.

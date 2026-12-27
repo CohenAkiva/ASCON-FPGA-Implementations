@@ -431,6 +431,8 @@ The repository separates project-level documentation from implementation-specifi
 
 Central project documentation, research objectives, architectural descriptions, comparative analysis, verification summaries, and development roadmap.
 
+[ASIC implementation appendix](appendices/asic-implementations/README.md): independent encryption cross-platform experiment with Shlomo Abrams; official corrected RTL, full RTL KAT transcript and archived Basys3 build. The separate reference implementation branches remain unchanged.
+
 ### Implementation Branches
 
 Each implementation branch maintains an independent development and verification environment:

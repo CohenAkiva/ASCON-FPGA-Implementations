@@ -1,6 +1,6 @@
 # Compact ASIC RTL on Altera DE10-Lite
 
-**Status:** planned; official corrected RTL imported, its full RTL KAT simulation passed (user-reported); no new FPGA build or hardware results yet.
+**Status:** planned; official corrected RTL imported, its [full RTL KAT simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed; no new FPGA build or hardware results yet.
 
 - Device: `10M50DAF484C7G`; Quartus Prime 25.1std.0 Lite reference flow.
 - Board oscillator: 50 MHz (20 ns). Existing board pin assignments: [de10_lite_encrypt.qsf](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/46cf6f807110e810af06049d43c3e3ceb76c79d3/constraints/de10_lite_encrypt.qsf).
@@ -15,7 +15,7 @@
 
 ## Acceptance checklist
 
-- [x] Common source snapshot and shared KAT simulation pass (full transcript pending archive).
+- [x] Common source snapshot and shared KAT simulation pass (full transcript archived).
 - [ ] Full Quartus compilation, Fitter, Timing Analyzer and design warnings reviewed.
 - [ ] Hierarchical resource counts, setup/hold, timing paths, power estimate, build info and device recorded.
 - [ ] Program the SOF and verify all KATs on hardware.

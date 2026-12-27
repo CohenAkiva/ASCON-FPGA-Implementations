@@ -1,5 +1,8 @@
 # Encryption implementation reports
 
-Archive future board-specific build and test reports in `basys3/<build_id>/` or `de10-lite/<build_id>/`. No new reports yet.
+- [Basys3 — build 20261227_104533](basys3/README.md): full report archive and reviewed metrics.
+- DE10-Lite: planned under `de10-lite/<build_id>/`.
+
+Hardware KAT reports remain pending.
 
 [scripts/build_basys3_encrypt.tcl](../../scripts/build_basys3_encrypt.tcl) generates the Basys3 reports and `build_info.txt` under a new timestamped build ID. Check the build status and raw reports before comparing metrics.

@@ -1,6 +1,6 @@
 # Official compact ASIC RTL on Xilinx Basys3
 
-**Status:** build inputs prepared. Official RTL KAT simulation passed (user-reported 1,089/1,089); FPGA synthesis, implementation and hardware validation pending.
+**Status:** [official RTL KAT simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed 1,089/1,089; [automated FPGA synthesis, implementation and bitstream archive](../../reports/encryption/basys3/README.md) completed. Hardware validation remains pending.
 
 ## Manual Vivado project
 
@@ -29,9 +29,10 @@ As in Basic, the asynchronous GPIO interface is not fully timing constrained. Re
 
 ## Archive checklist
 
-- [x] Official-source KAT simulation pass (full transcript pending archive).
-- [ ] Synthesis and implementation, hierarchical utilization (wrapper, u_tt/u_ascon_core and u_ascon_round).
-- [ ] Timing summary and paths, DRC, CDC, methodology, check_timing, power and build info.
-- [ ] Bitstream SHA-256, hardware KAT log.
+- [x] Official-source KAT simulation pass with full transcript archived.
+- [x] Synthesis and implementation, hierarchical utilization (wrapper and u_tt/u_ascon_core; round logic included in the core).
+- [x] Timing summary and paths, DRC, CDC, methodology, check_timing, power and build info archived and reviewed (external I/O timing/CDC caveat remains).
+- [x] Bitstream SHA-256 verified against archive metadata.
+- [ ] Hardware KAT log.
 
 Archive builds in `reports/encryption/basys3/<build_id>/` and bitstreams in `bitstreams/encryption/basys3/<build_id>/`. Compare with the archived Basic 100 MHz baseline. A common physical 50 MHz clock would need real clock generation and generated-clock constraints, not just a changed XDC period.

@@ -1,3 +1,4 @@
 # Encryption programming files
 
-Place board-specific programming files here once verified, with build ID and SHA-256 recorded in corresponding reports.
+- [Basys3 — ascon_asic_encrypt.bit](basys3/20261227_104533/ascon_asic_encrypt.bit), build `20261227_104533`; archive hash matches the [build metadata](../../reports/encryption/basys3/20261227_104533/build_info.txt). Physical KAT verification pending.
+- DE10-Lite (.sof): planned.
