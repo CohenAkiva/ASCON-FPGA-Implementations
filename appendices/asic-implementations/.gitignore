@@ -1,0 +1,9 @@
+# ModelSim / Questa generated local workspace artifacts
+simulation/.work_asic_full/
+modelsim.ini
+transcript
+*.wlf
+*.vstf
+*.vcd
+*.ucdb
+*.log
