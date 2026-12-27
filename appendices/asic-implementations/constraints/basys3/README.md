@@ -1,6 +1,6 @@
 # Official compact ASIC RTL on Xilinx Basys3
 
-**Status:** build inputs prepared. Official RTL KAT simulation, FPGA synthesis, implementation and hardware validation pending.
+**Status:** build inputs prepared. Official RTL KAT simulation passed (user-reported 1,089/1,089); FPGA synthesis, implementation and hardware validation pending.
 
 ## Manual Vivado project
 
@@ -17,6 +17,10 @@
 - If an earlier manual project referenced the removed core, remove the old source references and add the four listed files. Do not mix revisions.
 - Run Synthesis, review messages and hierarchical utilization, then Run Implementation after functional acceptance; review timing, DRC, methodology, CDC and power before bitstream generation.
 
+## Automated Vivado build
+
+After saving and closing the manual project, run [build_basys3_encrypt.tcl](../../scripts/build_basys3_encrypt.tcl) with the Tcl Console. It creates a fresh independent project, checks exact source hashes, generates the same report family as the Basic reference, and archives the bitstream and metadata under the same build ID. See [commands](../../scripts/README.md). It does not change the manual project, commit, push, or certify physical operation.
+
 ## Adapter, physical interface and constraints
 
 The [thin adapter](../../rtl/interfaces/wrapper_basys3.v) keeps the Basic board pinout and native 100 MHz clock. BTNC active-high reset is inverted to Tiny Tapeout active-low rst_n. ADDRESS[5:0] maps to tag/bank/byte address; TO_WRITE maps to write strobe; TO_READ is unused (combinational read). No new sequential state or clock cycles. The official core and wrapper are unchanged.
@@ -25,7 +29,7 @@ As in Basic, the asynchronous GPIO interface is not fully timing constrained. Re
 
 ## Archive checklist
 
-- [ ] Official-source KAT simulation pass.
+- [x] Official-source KAT simulation pass (full transcript pending archive).
 - [ ] Synthesis and implementation, hierarchical utilization (wrapper, u_tt/u_ascon_core and u_ascon_round).
 - [ ] Timing summary and paths, DRC, CDC, methodology, check_timing, power and build info.
 - [ ] Bitstream SHA-256, hardware KAT log.

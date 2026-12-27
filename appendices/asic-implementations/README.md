@@ -30,11 +30,11 @@ do appendices/asic-implementations/simulation/encryption/run_asic_full.do
 
 The exact same 1,089 KAT inputs and expected CT/tag values are retained. The host byte addresses and transaction protocol are unchanged even though the upstream RTL now packs byte 0 at the LSB. The report goes to `reports/simulation/asic_wrapper_shlomo_full_YYYYMMDD_HHMMSS.txt`.
 
-An equation-level model of this official RTL matched all 1,089 KATs, but the actual ModelSim/Questa run with this source snapshot is pending. The previous local correction passed RTL simulation; this is not evidence of a completed simulation against the official snapshot.
+An equation-level model of this official RTL matched all 1,089 KATs. Akiva subsequently reported the official-source ModelSim simulation passed **1,089/1,089**, with zero ciphertext/tag mismatches, protocol failures, or reset recoveries. The full official-source transcript is still to be archived; see [acceptance summary](docs/SOURCE_PROVENANCE.md).
 
 ## 2. Xilinx Basys3
 
-After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. FPGA build and hardware validation are pending.
+After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. FPGA build and hardware validation are pending.
 
 ## 3. Altera DE10-Lite
 
