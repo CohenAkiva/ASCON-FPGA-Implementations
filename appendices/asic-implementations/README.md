@@ -34,7 +34,7 @@ The testbench uses the original Tiny Tapeout byte-register interface, performs i
 
 All 1,089 generated KAT cases were cross-checked byte-for-byte against the existing VHDL testbench and KAT file. The original candidate completed its local ModelSim simulation with 0 PASS, 1,089 FAIL, 1,056 ciphertext mismatches, 1,089 tag mismatches and zero protocol failures (user-reported). The first observed tag exactly matched the equation-model prediction.
 
-## Corrected candidate (next experiment)
+## Corrected candidate — full KAT simulation passed
 
 The separate [NIST-corrected encryption core](rtl/encryption/nist/ascon_encryption.v) corrects byte conversion, padding and domain separation. The original wrapper and round are shared, and the same full KAT testbench is used. Compile one variant only (same module name).
 
@@ -44,7 +44,7 @@ cd C:/FPGA_Projects/ASCON-FPGA-Implementations
 do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
 ```
 
-An independent equation model matched all 1,089 vectors with these changes, but actual compilation and simulation of the corrected Verilog are pending. See [diagnosis and minimal corrections](docs/NIST_CORRECTION.md).
+An independent equation model matched all 1,089 vectors, and Akiva's subsequent local ModelSim run reported **1,089 PASS, 0 FAIL**, with zero ciphertext/tag mismatches, protocol failures and reset recoveries. The corrected full transcript is still to be archived. The original failure transcript is [available here](reports/simulation/asic_wrapper_full_20261227_090709.txt). See [diagnosis and minimal corrections](docs/NIST_CORRECTION.md).
 
 ## Research boundaries
 

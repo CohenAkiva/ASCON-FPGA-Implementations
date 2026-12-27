@@ -51,11 +51,11 @@ Preliminary equation-level cross-check, not an RTL simulator or a hardware run:
 | 1 (empty AD and PT) | 4F9C278211BEC9316BF68F46EE8B2EC6 | 617F752958D909FC87700C16BE95B95C |
 | 2 (one-byte AD, empty PT) | CCCB674FE18A09A285D6AB11B35675C0 | 034E98B8FE3125084410FE491D600CAD |
 
-The original local ModelSim run confirmed the predicted first tag exactly, and the reported summary matched the model's mismatch counts. See [NIST correction](NIST_CORRECTION.md) for the observed and predicted results, the separate corrected RTL candidate, and the remaining acceptance gate. Freeze the agreed corrected revision if necessary and rerun the relevant ASIC and FPGA builds. Do not modify the upstream source silently or claim new results before verification.
+The original local ModelSim run confirmed the predicted first tag exactly, and the reported summary matched the model's mismatch counts. See [NIST correction](NIST_CORRECTION.md) for the observed and predicted results, the separate corrected RTL candidate and its passing full KAT simulation. Freeze the agreed corrected revision if necessary and rerun the relevant ASIC and FPGA builds. Do not modify the upstream source silently or claim new results before verification.
 
 ## Required dataset and test sequence
 
-The full `tb_asic_wrapper_full.sv` and `run_asic_full.do` have now been prepared under [simulation/encryption](../simulation/encryption); the original simulation completed with 0/1,089 PASS (user-reported); the separate corrected candidate run is pending. All expected vector calls were cross-checked against the exact original KAT file and VHDL testbench.
+The full `tb_asic_wrapper_full.sv` and `run_asic_full.do` have now been prepared under [simulation/encryption](../simulation/encryption); the original simulation completed with 0/1,089 PASS (user-reported); the subsequent corrected candidate run reported 1,089/1,089 PASS, zero failures/mismatches/timeouts (full corrected transcript pending archive). All expected vector calls were cross-checked against the exact original KAT file and VHDL testbench.
 
 - Run a known-answer vector with empty AD/PT, one-byte data, partial 15-byte blocks, 16-byte aligned blocks, 17-byte blocks, and multi-block 32-byte cases.
 - Run all 1,089 encryption KATs, comparing both ciphertext and tag.

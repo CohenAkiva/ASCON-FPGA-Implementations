@@ -8,7 +8,7 @@ The same `ascon_round.v`, `tt_um_ascon.v`, SystemVerilog bench and reference vec
 
 ## Original observed simulation
 
-User-reported ModelSim summary (excerpt, not a full archived transcript):
+Original ModelSim summary excerpt, verified against the [archived full original transcript](../reports/simulation/asic_wrapper_full_20261227_090709.txt):
 
 ```text
 FINAL SUMMARY: 0 PASS, 1089 FAIL, 1089 EXECUTED; 1089 KAT vectors selected
@@ -32,7 +32,15 @@ The IV, round equations/constants, number of permutation rounds, FSM states/tran
 
 ## Status
 
-An independent equation-level calculation using these three corrections matches all 1,089 existing KAT cases. The corrected Verilog itself still requires real HDL compilation and simulation. Do not report a corrected RTL pass or use its figures as upstream ASIC results until validated. Confirm the exact source used in each ASIC PDK and rerun both if necessary for a fair comparison.
+An independent equation-level calculation using these three corrections matched all 1,089 existing KAT cases. Akiva then reported the following actual local ModelSim result for the corrected candidate:
+
+```text
+FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected
+CT mismatch cases=0; TAG mismatch cases=0; protocol failures=0; reset recoveries=0
+ALL 1089 ASIC WRAPPER KAT CASES PASSED
+```
+
+The corrected candidate was introduced in [commit 8512360a](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/commit/8512360a699b8a279876b793389d3fb2773bb903), core blob `914fb81a952eb8f63ce903ebb473d9b1a342e543` (verified present in the repository). The summary above is the user-reported simulation result; the complete corrected transcript and exact local run provenance still need archiving. The functional acceptance check passes for this suite, not an exhaustive proof or a physical FPGA result. Confirm the exact source used in each ASIC PDK and rerun both if necessary for a fair comparison; do not attribute the corrected results to the original upstream ASIC.
 
 Run the corrected candidate:
 
