@@ -1,6 +1,6 @@
 # Appendix — ASIC implementation on FPGA
 
-Encryption-only cross-platform research with Shlomo Abrams. This appendix uses only his official corrected RTL snapshot, imported unchanged from [upstream commit 1660c3c](https://github.com/ShlomoAbrams/ascon/commit/1660c3c3c377fb716d26f594bf8e45191114b750). The earlier original and locally corrected variants, their simulation results, and the earlier planning documents remain retrievable in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/25e4670b8fda19f10fb5f92038da38dda1a43710/appendices/asic-implementations); they are not active build inputs. No existing FPGA implementation branch is changed.
+Encryption-only cross-platform research with Shlomo Abrams. The uninstrumented baseline uses his official corrected RTL snapshot, imported unchanged from [upstream commit 1660c3c](https://github.com/ShlomoAbrams/ascon/commit/1660c3c3c377fb716d26f594bf8e45191114b750). The earlier original and locally corrected variants, their simulation results, and the earlier planning documents remain retrievable in [Git history](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/25e4670b8fda19f10fb5f92038da38dda1a43710/appendices/asic-implementations); they are not active build inputs. No existing FPGA implementation branch is changed.
 
 ## Repository organization
 
@@ -9,7 +9,7 @@ Encryption-only cross-platform research with Shlomo Abrams. This appendix uses o
 | [rtl/common](rtl/common) | Official Ascon round |
 | [rtl/encryption](rtl/encryption) | Official compact encryption core |
 | [rtl/interfaces](rtl/interfaces) | Official Tiny Tapeout wrapper and separate Basys3 adapter |
-| [simulation/encryption](simulation/encryption) | Shared full KAT testbench and single ModelSim/Questa runner |
+| [simulation/encryption](simulation/encryption) | Full KAT testbenches and ModelSim/Questa runners |
 | [verification/KAT](verification/KAT) | Same 1,089-vector KAT dataset as Basic |
 | [constraints](constraints/README.md) | Board-specific constraints |
 | [scripts](scripts/README.md) | Automation and reproducibility |
@@ -41,3 +41,7 @@ After official RTL acceptance, follow [manual Vivado instructions](constraints/b
 The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. Physical verification is pending. The existing reference designs and artifacts are separate from this appendix.
 
 See [source provenance](docs/SOURCE_PROVENANCE.md), [comparison methodology](docs/comparison/README.md) and [preliminary FPGA results and ASIC research questions](docs/comparison/PRELIMINARY_FPGA_RESULTS.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.
+
+## 4. Measurement-only Performance variant
+
+A separate [ASIC-origin Performance variant](docs/ASIC_PERFORMANCE.md) adds command/core cycle counters based on Akiva's Performance design. The official round, core, uninstrumented wrapper, baseline builds and previous reports remain unchanged. Use the new measurement-only wrapper, testbench and scripts; store all measured results separately under the Performance paths. HDL simulation and board tests are pending.

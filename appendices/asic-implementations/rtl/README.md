@@ -9,3 +9,7 @@ The three original upstream files in this active snapshot have the exact content
 | [interfaces/tt_um_ascon.v](interfaces/tt_um_ascon.v) | `rtl/tt_um_ascon.v` | `3f775ef6d7a89d5f2e1ed7634ed78b36d56c8533` |
 
 [interfaces/wrapper_basys3.v](interfaces/wrapper_basys3.v) and [interfaces/wrapper_de10_lite.v](interfaces/wrapper_de10_lite.v) are Akiva's separate FPGA-facing adapters, not part of Shlomo's ASIC RTL. They preserve external board pins and handle each board's native reset polarity. Both define module `wrapper`; select only the adapter for the target FPGA. No older core variants are active. See [source provenance](../docs/SOURCE_PROVENANCE.md).
+
+## Measurement-only variant
+
+[rtl/performance](performance) contains the separate Verilog monitor, instrumented wrapper and board adapters; they reuse the exact official round/core above. See the [measurement definition and source list](../docs/ASIC_PERFORMANCE.md). Do not use the instrumented build for baseline area/power comparisons.
