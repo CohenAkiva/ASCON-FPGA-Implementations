@@ -14,3 +14,17 @@ The script requires branch `main` and the reviewed source blob IDs, uses 4 jobs,
 - `bitstreams/encryption/basys3/<build_id>/ascon_asic_encrypt.bit`: bitstream, SHA-256 recorded in build_info.txt if available.
 
 Electrical, timing and CDC sign-off, and hardware KAT verification, are separate. Review all reports and any *.error.txt files; the script does not commit or push. The [real Vivado run](../reports/encryption/basys3/README.md) completed and is archived. Tcl control flow was also mock-tested before the actual run.
+
+## DE10-Lite automated build
+
+In a Quartus Prime command prompt, from the repository root:
+
+```cmd
+quartus_sh -t appendices/asic-implementations/scripts/build_de10_lite_encrypt.tcl
+```
+
+The [script](build_de10_lite_encrypt.tcl) requires `main`, checks the exact official RTL/adapter/QSF/SDC blob IDs, and snapshots them into a fresh project outside the repository under `C:/FPGA_Projects/Altera_Projects/automated_asic_encrypt/<build_id>/`. It uses the same native 50 MHz clock and pin assignments as the manual project. Outputs:
+- `reports/encryption/de10-lite/<build_id>/`: Quartus map/fit/sta/asm/flow/pin/power reports and summaries, additional timing paths, metastability, check_timing and write synchronizer timing report, console logs and build_info.txt.
+- `bitstreams/encryption/de10-lite/<build_id>/ascon_asic_encrypt.sof`: SOF and its SHA-256 in build_info.txt.
+
+TO_READ is unused; there is no read synchronizer timing report. Tcl control flow and artifact/hash handling were mock-tested; actual automated Quartus execution is pending. Review reports and electrical/CDC constraints independently before hardware programming. No automatic Git commit or push.
