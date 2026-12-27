@@ -20,3 +20,13 @@ do appendices/asic-implementations/simulation/encryption/run_asic_full.do
 ```
 
 A timestamped transcript is saved to `reports/simulation/`. Expected success marker is `ALL 1089 ASIC WRAPPER KAT CASES PASSED`. A result with any FAIL is not a passing suite.
+
+## Corrected candidate
+
+[run_asic_nist_full.do](encryption/run_asic_nist_full.do) compiles only the separate NIST core in an isolated library and runs exactly the same bench and vectors. The original script remains available unchanged. For the corrected run from the repository root:
+
+```tcl
+do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
+```
+
+The log is `reports/simulation/asic_wrapper_nist_full_YYYYMMDD_HHMMSS.txt`. See [correction and acceptance status](../docs/NIST_CORRECTION.md).

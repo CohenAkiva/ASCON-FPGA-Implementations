@@ -1,6 +1,6 @@
 # Appendix — ASIC Implementations on FPGA
 
-Encryption-only cross-platform research with Shlomo Abrams. The folder follows the same layout as the existing FPGA branches. The original Verilog RTL is preserved unchanged; only new verification and organization files were added. No existing FPGA implementation branch is modified.
+Encryption-only cross-platform research with Shlomo Abrams. The folder follows the same layout as the existing FPGA branches. The original Verilog RTL is preserved unchanged, alongside a separate NIST-corrected encryption core. No existing FPGA implementation branch is modified.
 
 ## Repository organization
 
@@ -20,7 +20,7 @@ Encryption-only cross-platform research with Shlomo Abrams. The folder follows t
 
 The original planning folders (`sources/`, `fpga/`, `comparison/`) are retained as historical documentation; the table above points to the active organized layout. The previous source manifest predates the approved RTL import.
 
-## First experiment: full KAT simulation
+## Original experiment: full KAT simulation
 
 In ModelSim/Questa Transcript, unload any running simulation, enter the repository root, and execute:
 
@@ -32,7 +32,19 @@ do appendices/asic-implementations/simulation/encryption/run_asic_full.do
 
 The testbench uses the original Tiny Tapeout byte-register interface, performs initialization, AD absorption, plaintext encryption and tag comparison for every vector, and prints a final PASS/FAIL summary. It continues after ciphertext/tag mismatches; on a protocol timeout it records a failure and resets only for recovery. The timestamped text transcript goes to `reports/simulation/`.
 
-All 1,089 generated KAT cases were cross-checked byte-for-byte against the existing VHDL testbench and KAT file. The new HDL testbench has **not yet been compiled or simulated in ModelSim/Questa** in this workspace; the local simulator run is the next acceptance step. The original candidate RTL is not yet validated against the common KAT set.
+All 1,089 generated KAT cases were cross-checked byte-for-byte against the existing VHDL testbench and KAT file. The original candidate completed its local ModelSim simulation with 0 PASS, 1,089 FAIL, 1,056 ciphertext mismatches, 1,089 tag mismatches and zero protocol failures (user-reported). The first observed tag exactly matched the equation-model prediction.
+
+## Corrected candidate (next experiment)
+
+The separate [NIST-corrected encryption core](rtl/encryption/nist/ascon_encryption.v) corrects byte conversion, padding and domain separation. The original wrapper and round are shared, and the same full KAT testbench is used. Compile one variant only (same module name).
+
+```tcl
+quit -sim
+cd C:/FPGA_Projects/ASCON-FPGA-Implementations
+do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
+```
+
+An independent equation model matched all 1,089 vectors with these changes, but actual compilation and simulation of the corrected Verilog are pending. See [diagnosis and minimal corrections](docs/NIST_CORRECTION.md).
 
 ## Research boundaries
 
