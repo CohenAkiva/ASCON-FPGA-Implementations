@@ -3307,3 +3307,15 @@
 # Break in Module tb_asic_wrapper_full at simulation/encryption/tb_asic_wrapper_full.sv line 294
 # echo "KAT transcript: $log_file"
 # KAT transcript: C:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations/reports/simulation/asic_wrapper_full_20261227_090709.txt
+quit -sim
+cd C:/FPGA_Projects/ASCON-FPGA-Implementations
+# End time: 09:15:45 on Dec 27,2026, Elapsed time: 0:08:35
+# Errors: 0, Warnings: 0
+# reading modelsim.ini
+do appendices/asic-implementations/simulation/encryption/run_asic_nist_full.do
+# 0
+# C:/FPGA_Projects/ASCON-FPGA-Implementations
+# C:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations
+# reading modelsim.ini
+# 20261227_091545
+# C:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations/reports/simulation/asic_wrapper_nist_full_20261227_091545.txt
