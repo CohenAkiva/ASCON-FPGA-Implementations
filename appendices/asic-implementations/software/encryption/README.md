@@ -39,7 +39,7 @@ Archive the TXT/CSV pairs, programming evidence and verified hash under:
 - `reports/encryption/basys3/20261227_104533/hardware/`
 - `reports/encryption/de10-lite/20261227_113222/hardware/`
 
-A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. No physical results are asserted until the user runs the tests.
+A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. [Basys3 baseline hardware reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) record full functional acceptance. DE10-Lite hardware testing remains pending.
 
 ### Host-side regression
 
@@ -47,7 +47,7 @@ A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 
 python -m unittest discover -s appendices/asic-implementations/software/tests -v
 ```
 
-Five baseline host-level tests passed in the development environment: all 1,089 sequential KAT command schedules, reset/reserved-address checks, timeout, output persistence and mismatch handling. The mock supplies archived expected CT/tag, not a cryptographic calculation or FPGA measurement. Physical validation is pending.
+Five baseline host-level tests passed in the development environment: all 1,089 sequential KAT command schedules, reset/reserved-address checks, timeout, output persistence and mismatch handling. The mock supplies archived expected CT/tag, not a cryptographic calculation or FPGA measurement. See the separate Basys3 physical hardware archive above; the mock itself is not physical validation.
 
 ## Measurement-only runner (separate, not required for baseline)
 
