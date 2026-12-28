@@ -80,7 +80,7 @@ FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected
 ALL 1089 ASIC PERFORMANCE KAT AND COUNTER CASES PASSED
 ```
 
-This marker is an acceptance requirement, **not a result obtained yet**. If any counter, KAT, or protocol assertion fails, stop before generating a bitstream. In this development environment Python mock tests passed; no HDL simulator, Vivado, Quartus or physical FPGA was available. RTL compilation, synthesis, timing and hardware testing still require the user's tools.
+The archived [ModelSim transcript](../reports/performance/simulation/asic_performance_20261227_151944.txt) and [CSV](../reports/performance/simulation/asic_performance_20261227_151944.csv) contain a successful full run (1,089/1,089 PASS, zero mismatches/protocol errors). If any future counter, KAT, or protocol assertion fails, stop before generating a bitstream.
 
 ## 2. Independent FPGA builds (only after the simulation passes)
 
@@ -120,4 +120,4 @@ The leading CSV columns match the reference Performance runner (`count, ad_bytes
 python -m unittest discover -s appendices/asic-implementations/software/tests -v
 ```
 
-Four host-level tests pass, covering all 1,089 KAT length pairs on a mock bus, wrong-build and counter-error detection, and the board-clock conversion. The mock provides expected KAT CT/tag bytes and exercises command grouping and counter checks; it does not implement cryptography and cannot establish HDL or hardware correctness. Tcl scripts were checked for structural completeness; actual vendor runs pending.
+Four host-level tests pass, covering all 1,089 KAT length pairs on a mock bus, wrong-build and counter-error detection, and the board-clock conversion. The mock provides expected KAT CT/tag bytes and exercises command grouping and counter checks; it does not implement cryptography and cannot establish HDL or hardware correctness. The [Basys3 instrumented build and physical hardware archive](../reports/performance/hardware/basys3/20261228_151422/README.md) record 1,089/1,089 hardware KAT/counter PASS, every count matching RTL simulation, and independent verification of the archived bitstream hash. Exact actual programmed-file identity is not recorded; the DE10-Lite instrumented build and hardware verification are pending.
