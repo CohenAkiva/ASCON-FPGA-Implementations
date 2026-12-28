@@ -2,13 +2,13 @@
 
 ## Existing reference results (encryption)
 
-[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) and [DE10-Lite build](../../reports/encryption/de10-lite/README.md) are archived; physical verification remains pending. See [preliminary FPGA results and ASIC research questions](PRELIMINARY_FPGA_RESULTS.md).
+[baseline.csv](baseline.csv) contains archived Basic and Performance encryption data for both FPGA families. Basic is the uninstrumented resource baseline; Performance provides cycle measurements and includes instrumentation overhead. The official corrected compact RTL snapshot is now the only active candidate. Its equation-level model and [archived official-source RTL simulation](../../reports/simulation/asic_wrapper_shlomo_full_20261227_102249.txt) passed the full 1,089-vector KAT suite. The [Basys3 build](../../reports/encryption/basys3/README.md) and [DE10-Lite build](../../reports/encryption/de10-lite/README.md) are archived; Basys3 physical KAT passed 1,089/1,089; DE10-Lite physical verification remains pending. See [preliminary FPGA results and ASIC research questions](PRELIMINARY_FPGA_RESULTS.md).
 
 The reference core files `ASCON_TOP_LEVEL.vhd`, `ASCON_PERMUTATION.vhd`, and `ASCON_ROUND.vhd` have identical Git blob IDs within each corresponding Xilinx/Altera variant as inspected in the repository. The board wrapper differs for reset polarity.
 
 ## Paired experiment and architecture
 
-Compare two architectural designs (reference and compact) within each platform. A full cross-platform study has four technology columns (Artix-7, MAX 10, Sky130 and GF180); two designs in every technology would yield eight architecture/platform combinations. ASIC runs are coordinated with Shlomo, and are not claimed as completed here.
+Compare two architectural designs (reference and compact) within each platform. A full cross-platform study has four technology columns (Artix-7, MAX 10, Sky130 and GF180); two designs in every technology would yield eight architecture/platform combinations. All eight architecture/platform combinations now have preliminary implementation results; ASIC comparisons use the historical compact RTL and are not signed off.
 
 Both current encryption designs use a full combinational round per cycle, iterated for p12/p8. The reference separates the permutation controller and state handoff; the candidate integrates the round counter and a single working state inside the AEAD FSM. It also shares one 128-bit wrapper buffer rather than separate input/output slots. Compare architecture and interface costs separately; use resource hierarchy and a consistent registered benchmark boundary if necessary.
 
@@ -34,6 +34,6 @@ Historical example: Basic Xilinx has 1,899 LUTs and 2,425 FFs; MAX 10 has 3,369 
 
 Record each complete run in the appropriate platform's report directory under `reports/encryption/`, then add its metrics to a comparison table with the same definitions and link the raw reports. A preliminary run that does not pass the common KAT gate may be retained as diagnostic evidence but not used as a compliant final benchmark.
 
-## Combined FPGA/GF180 comparison (preliminary)
+## Combined FPGA/ASIC comparison (preliminary)
 
-See the [cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) for occupied slices, MAX 10 LEs and GF180 standard-cell area with timing and power indicators. The two GF180 Actions artifacts' original metric CSVs and source provenance are [archived here](../../reports/asic/gf180/README.md). The historical compact GF180 revision differs from the corrected FPGA source and both ASIC layouts have worst-corner setup violations; keep these data preliminary until matched RTL and timing closure are verified.
+See the [cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) for occupied slices, MAX 10 LEs, GF180 standard-cell area and Sky130 non-filler cell area with timing and power indicators. The [GF180 metric CSVs](../../reports/asic/gf180/README.md) and [Sky130 log evidence](../../reports/asic/sky130/README.md) retain run/source provenance. The identical historical compact ASIC revisions differ from the corrected FPGA source and all four ASIC layouts have worst-corner setup violations; keep these data preliminary until matched RTL and timing closure are verified.
