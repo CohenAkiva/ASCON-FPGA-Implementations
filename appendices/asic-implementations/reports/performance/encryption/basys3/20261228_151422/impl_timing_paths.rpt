@@ -1,0 +1,1548 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Mon Dec 28 15:17:45 2026
+| Host         : LAPTOP-FJ60Q5H6 running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 20 -file C:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations/reports/performance/encryption/basys3/20261228_151422/impl_timing_paths.rpt
+| Design       : wrapper
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.672ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[29]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.339ns  (logic 2.750ns (43.384%)  route 3.589ns (56.616%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.253 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.253    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_0
+    SLICE_X18Y112        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.587 r  u_tt/u_performance_monitor/core_total_active_reg[31]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.587    u_tt/u_performance_monitor/core_total_active_reg[31]_i_1_n_6
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.610    14.951    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[29]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X18Y112        FDCE (Setup_fdce_C_D)        0.062    15.259    u_tt/u_performance_monitor/core_total_active_reg[29]
+  -------------------------------------------------------------------
+                         required time                         15.259    
+                         arrival time                         -11.587    
+  -------------------------------------------------------------------
+                         slack                                  3.672    
+
+Slack (MET) :             3.693ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[31]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.318ns  (logic 2.729ns (43.195%)  route 3.589ns (56.805%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.253 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.253    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_0
+    SLICE_X18Y112        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.566 r  u_tt/u_performance_monitor/core_total_active_reg[31]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.566    u_tt/u_performance_monitor/core_total_active_reg[31]_i_1_n_4
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.610    14.951    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[31]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X18Y112        FDCE (Setup_fdce_C_D)        0.062    15.259    u_tt/u_performance_monitor/core_total_active_reg[31]
+  -------------------------------------------------------------------
+                         required time                         15.259    
+                         arrival time                         -11.566    
+  -------------------------------------------------------------------
+                         slack                                  3.693    
+
+Slack (MET) :             3.767ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[30]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.244ns  (logic 2.655ns (42.522%)  route 3.589ns (57.478%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.253 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.253    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_0
+    SLICE_X18Y112        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    11.492 r  u_tt/u_performance_monitor/core_total_active_reg[31]_i_1/O[2]
+                         net (fo=1, routed)           0.000    11.492    u_tt/u_performance_monitor/core_total_active_reg[31]_i_1_n_5
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.610    14.951    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[30]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X18Y112        FDCE (Setup_fdce_C_D)        0.062    15.259    u_tt/u_performance_monitor/core_total_active_reg[30]
+  -------------------------------------------------------------------
+                         required time                         15.259    
+                         arrival time                         -11.492    
+  -------------------------------------------------------------------
+                         slack                                  3.767    
+
+Slack (MET) :             3.778ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_ascon_core/state_reg[252]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.184ns  (logic 0.704ns (11.384%)  route 5.480ns (88.616%))
+  Logic Levels:           2  (LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.947ns = ( 14.947 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          2.042     7.747    u_tt/u_ascon_core/fsm[2]
+    SLICE_X23Y123        LUT3 (Prop_lut3_I0_O)        0.124     7.871 f  u_tt/u_ascon_core/state[255]_i_6/O
+                         net (fo=64, routed)          3.437    11.308    u_tt/u_ascon_core/state[255]_i_6_n_0
+    SLICE_X16Y132        LUT6 (Prop_lut6_I5_O)        0.124    11.432 r  u_tt/u_ascon_core/state[252]_i_1/O
+                         net (fo=1, routed)           0.000    11.432    u_tt/u_ascon_core/state0_in[252]
+    SLICE_X16Y132        FDCE                                         r  u_tt/u_ascon_core/state_reg[252]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.606    14.947    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X16Y132        FDCE                                         r  u_tt/u_ascon_core/state_reg[252]/C
+                         clock pessimism              0.267    15.214    
+                         clock uncertainty           -0.035    15.179    
+    SLICE_X16Y132        FDCE (Setup_fdce_C_D)        0.031    15.210    u_tt/u_ascon_core/state_reg[252]
+  -------------------------------------------------------------------
+                         required time                         15.210    
+                         arrival time                         -11.432    
+  -------------------------------------------------------------------
+                         slack                                  3.778    
+
+Slack (MET) :             3.783ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[28]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.228ns  (logic 2.639ns (42.374%)  route 3.589ns (57.625%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.016ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.951ns = ( 14.951 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.253 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.253    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_0
+    SLICE_X18Y112        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    11.476 r  u_tt/u_performance_monitor/core_total_active_reg[31]_i_1/O[0]
+                         net (fo=1, routed)           0.000    11.476    u_tt/u_performance_monitor/core_total_active_reg[31]_i_1_n_7
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.610    14.951    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y112        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[28]/C
+                         clock pessimism              0.281    15.232    
+                         clock uncertainty           -0.035    15.197    
+    SLICE_X18Y112        FDCE (Setup_fdce_C_D)        0.062    15.259    u_tt/u_performance_monitor/core_total_active_reg[28]
+  -------------------------------------------------------------------
+                         required time                         15.259    
+                         arrival time                         -11.476    
+  -------------------------------------------------------------------
+                         slack                                  3.783    
+
+Slack (MET) :             3.787ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[25]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.225ns  (logic 2.636ns (42.347%)  route 3.589ns (57.653%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.473 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.473    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_6
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.611    14.952    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[25]/C
+                         clock pessimism              0.281    15.233    
+                         clock uncertainty           -0.035    15.198    
+    SLICE_X18Y111        FDCE (Setup_fdce_C_D)        0.062    15.260    u_tt/u_performance_monitor/core_total_active_reg[25]
+  -------------------------------------------------------------------
+                         required time                         15.260    
+                         arrival time                         -11.473    
+  -------------------------------------------------------------------
+                         slack                                  3.787    
+
+Slack (MET) :             3.807ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/total_cycles_reg[29]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.187ns  (logic 2.750ns (44.448%)  route 3.437ns (55.552%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.948ns = ( 14.948 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.079     9.743    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X24Y106        LUT3 (Prop_lut3_I1_O)        0.124     9.867 r  u_tt/u_performance_monitor/total_cycles[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.867    u_tt/u_performance_monitor/total_cycles[3]_i_8_n_0
+    SLICE_X24Y106        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.417 r  u_tt/u_performance_monitor/total_cycles_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.417    u_tt/u_performance_monitor/total_cycles_reg[3]_i_1_n_0
+    SLICE_X24Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.531 r  u_tt/u_performance_monitor/total_cycles_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.531    u_tt/u_performance_monitor/total_cycles_reg[7]_i_1_n_0
+    SLICE_X24Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.645 r  u_tt/u_performance_monitor/total_cycles_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.645    u_tt/u_performance_monitor/total_cycles_reg[11]_i_1_n_0
+    SLICE_X24Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.759 r  u_tt/u_performance_monitor/total_cycles_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.759    u_tt/u_performance_monitor/total_cycles_reg[15]_i_1_n_0
+    SLICE_X24Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.873 r  u_tt/u_performance_monitor/total_cycles_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.873    u_tt/u_performance_monitor/total_cycles_reg[19]_i_1_n_0
+    SLICE_X24Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.987 r  u_tt/u_performance_monitor/total_cycles_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.987    u_tt/u_performance_monitor/total_cycles_reg[23]_i_1_n_0
+    SLICE_X24Y112        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.101 r  u_tt/u_performance_monitor/total_cycles_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.101    u_tt/u_performance_monitor/total_cycles_reg[27]_i_1_n_0
+    SLICE_X24Y113        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.435 r  u_tt/u_performance_monitor/total_cycles_reg[31]_i_2/O[1]
+                         net (fo=1, routed)           0.000    11.435    u_tt/u_performance_monitor/total_cycles_reg[31]_i_2_n_6
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.607    14.948    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[29]/C
+                         clock pessimism              0.267    15.215    
+                         clock uncertainty           -0.035    15.180    
+    SLICE_X24Y113        FDCE (Setup_fdce_C_D)        0.062    15.242    u_tt/u_performance_monitor/total_cycles_reg[29]
+  -------------------------------------------------------------------
+                         required time                         15.242    
+                         arrival time                         -11.435    
+  -------------------------------------------------------------------
+                         slack                                  3.807    
+
+Slack (MET) :             3.808ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[27]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.204ns  (logic 2.615ns (42.152%)  route 3.589ns (57.848%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.452 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.452    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_4
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.611    14.952    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[27]/C
+                         clock pessimism              0.281    15.233    
+                         clock uncertainty           -0.035    15.198    
+    SLICE_X18Y111        FDCE (Setup_fdce_C_D)        0.062    15.260    u_tt/u_performance_monitor/core_total_active_reg[27]
+  -------------------------------------------------------------------
+                         required time                         15.260    
+                         arrival time                         -11.452    
+  -------------------------------------------------------------------
+                         slack                                  3.808    
+
+Slack (MET) :             3.828ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/total_cycles_reg[31]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.166ns  (logic 2.729ns (44.259%)  route 3.437ns (55.741%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.948ns = ( 14.948 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.079     9.743    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X24Y106        LUT3 (Prop_lut3_I1_O)        0.124     9.867 r  u_tt/u_performance_monitor/total_cycles[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.867    u_tt/u_performance_monitor/total_cycles[3]_i_8_n_0
+    SLICE_X24Y106        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.417 r  u_tt/u_performance_monitor/total_cycles_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.417    u_tt/u_performance_monitor/total_cycles_reg[3]_i_1_n_0
+    SLICE_X24Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.531 r  u_tt/u_performance_monitor/total_cycles_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.531    u_tt/u_performance_monitor/total_cycles_reg[7]_i_1_n_0
+    SLICE_X24Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.645 r  u_tt/u_performance_monitor/total_cycles_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.645    u_tt/u_performance_monitor/total_cycles_reg[11]_i_1_n_0
+    SLICE_X24Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.759 r  u_tt/u_performance_monitor/total_cycles_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.759    u_tt/u_performance_monitor/total_cycles_reg[15]_i_1_n_0
+    SLICE_X24Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.873 r  u_tt/u_performance_monitor/total_cycles_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.873    u_tt/u_performance_monitor/total_cycles_reg[19]_i_1_n_0
+    SLICE_X24Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.987 r  u_tt/u_performance_monitor/total_cycles_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.987    u_tt/u_performance_monitor/total_cycles_reg[23]_i_1_n_0
+    SLICE_X24Y112        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.101 r  u_tt/u_performance_monitor/total_cycles_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.101    u_tt/u_performance_monitor/total_cycles_reg[27]_i_1_n_0
+    SLICE_X24Y113        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.414 r  u_tt/u_performance_monitor/total_cycles_reg[31]_i_2/O[3]
+                         net (fo=1, routed)           0.000    11.414    u_tt/u_performance_monitor/total_cycles_reg[31]_i_2_n_4
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.607    14.948    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[31]/C
+                         clock pessimism              0.267    15.215    
+                         clock uncertainty           -0.035    15.180    
+    SLICE_X24Y113        FDCE (Setup_fdce_C_D)        0.062    15.242    u_tt/u_performance_monitor/total_cycles_reg[31]
+  -------------------------------------------------------------------
+                         required time                         15.242    
+                         arrival time                         -11.414    
+  -------------------------------------------------------------------
+                         slack                                  3.828    
+
+Slack (MET) :             3.882ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[26]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.130ns  (logic 2.541ns (41.453%)  route 3.589ns (58.547%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    11.378 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/O[2]
+                         net (fo=1, routed)           0.000    11.378    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_5
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.611    14.952    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[26]/C
+                         clock pessimism              0.281    15.233    
+                         clock uncertainty           -0.035    15.198    
+    SLICE_X18Y111        FDCE (Setup_fdce_C_D)        0.062    15.260    u_tt/u_performance_monitor/core_total_active_reg[26]
+  -------------------------------------------------------------------
+                         required time                         15.260    
+                         arrival time                         -11.378    
+  -------------------------------------------------------------------
+                         slack                                  3.882    
+
+Slack (MET) :             3.897ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_ascon_core/state_reg[227]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.060ns  (logic 0.704ns (11.617%)  route 5.356ns (88.383%))
+  Logic Levels:           2  (LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.944ns = ( 14.944 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          2.042     7.747    u_tt/u_ascon_core/fsm[2]
+    SLICE_X23Y123        LUT3 (Prop_lut3_I0_O)        0.124     7.871 f  u_tt/u_ascon_core/state[255]_i_6/O
+                         net (fo=64, routed)          3.314    11.184    u_tt/u_ascon_core/state[255]_i_6_n_0
+    SLICE_X33Y134        LUT6 (Prop_lut6_I5_O)        0.124    11.308 r  u_tt/u_ascon_core/state[227]_i_1/O
+                         net (fo=1, routed)           0.000    11.308    u_tt/u_ascon_core/state0_in[227]
+    SLICE_X33Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[227]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.603    14.944    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X33Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[227]/C
+                         clock pessimism              0.267    15.211    
+                         clock uncertainty           -0.035    15.176    
+    SLICE_X33Y134        FDCE (Setup_fdce_C_D)        0.029    15.205    u_tt/u_ascon_core/state_reg[227]
+  -------------------------------------------------------------------
+                         required time                         15.205    
+                         arrival time                         -11.308    
+  -------------------------------------------------------------------
+                         slack                                  3.897    
+
+Slack (MET) :             3.898ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[24]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.114ns  (logic 2.525ns (41.300%)  route 3.589ns (58.700%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.952ns = ( 14.952 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.139 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.139    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_0
+    SLICE_X18Y111        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    11.362 r  u_tt/u_performance_monitor/core_total_active_reg[27]_i_1/O[0]
+                         net (fo=1, routed)           0.000    11.362    u_tt/u_performance_monitor/core_total_active_reg[27]_i_1_n_7
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.611    14.952    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y111        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[24]/C
+                         clock pessimism              0.281    15.233    
+                         clock uncertainty           -0.035    15.198    
+    SLICE_X18Y111        FDCE (Setup_fdce_C_D)        0.062    15.260    u_tt/u_performance_monitor/core_total_active_reg[24]
+  -------------------------------------------------------------------
+                         required time                         15.260    
+                         arrival time                         -11.362    
+  -------------------------------------------------------------------
+                         slack                                  3.898    
+
+Slack (MET) :             3.900ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_ascon_core/state_reg[228]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.059ns  (logic 0.704ns (11.619%)  route 5.355ns (88.381%))
+  Logic Levels:           2  (LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.944ns = ( 14.944 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          2.042     7.747    u_tt/u_ascon_core/fsm[2]
+    SLICE_X23Y123        LUT3 (Prop_lut3_I0_O)        0.124     7.871 f  u_tt/u_ascon_core/state[255]_i_6/O
+                         net (fo=64, routed)          3.313    11.183    u_tt/u_ascon_core/state[255]_i_6_n_0
+    SLICE_X33Y134        LUT6 (Prop_lut6_I5_O)        0.124    11.307 r  u_tt/u_ascon_core/state[228]_i_1/O
+                         net (fo=1, routed)           0.000    11.307    u_tt/u_ascon_core/state0_in[228]
+    SLICE_X33Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[228]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.603    14.944    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X33Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[228]/C
+                         clock pessimism              0.267    15.211    
+                         clock uncertainty           -0.035    15.176    
+    SLICE_X33Y134        FDCE (Setup_fdce_C_D)        0.031    15.207    u_tt/u_ascon_core/state_reg[228]
+  -------------------------------------------------------------------
+                         required time                         15.207    
+                         arrival time                         -11.307    
+  -------------------------------------------------------------------
+                         slack                                  3.900    
+
+Slack (MET) :             3.902ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/total_cycles_reg[30]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.092ns  (logic 2.655ns (43.582%)  route 3.437ns (56.418%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.948ns = ( 14.948 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.079     9.743    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X24Y106        LUT3 (Prop_lut3_I1_O)        0.124     9.867 r  u_tt/u_performance_monitor/total_cycles[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.867    u_tt/u_performance_monitor/total_cycles[3]_i_8_n_0
+    SLICE_X24Y106        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.417 r  u_tt/u_performance_monitor/total_cycles_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.417    u_tt/u_performance_monitor/total_cycles_reg[3]_i_1_n_0
+    SLICE_X24Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.531 r  u_tt/u_performance_monitor/total_cycles_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.531    u_tt/u_performance_monitor/total_cycles_reg[7]_i_1_n_0
+    SLICE_X24Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.645 r  u_tt/u_performance_monitor/total_cycles_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.645    u_tt/u_performance_monitor/total_cycles_reg[11]_i_1_n_0
+    SLICE_X24Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.759 r  u_tt/u_performance_monitor/total_cycles_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.759    u_tt/u_performance_monitor/total_cycles_reg[15]_i_1_n_0
+    SLICE_X24Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.873 r  u_tt/u_performance_monitor/total_cycles_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.873    u_tt/u_performance_monitor/total_cycles_reg[19]_i_1_n_0
+    SLICE_X24Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.987 r  u_tt/u_performance_monitor/total_cycles_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.987    u_tt/u_performance_monitor/total_cycles_reg[23]_i_1_n_0
+    SLICE_X24Y112        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.101 r  u_tt/u_performance_monitor/total_cycles_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.101    u_tt/u_performance_monitor/total_cycles_reg[27]_i_1_n_0
+    SLICE_X24Y113        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    11.340 r  u_tt/u_performance_monitor/total_cycles_reg[31]_i_2/O[2]
+                         net (fo=1, routed)           0.000    11.340    u_tt/u_performance_monitor/total_cycles_reg[31]_i_2_n_5
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.607    14.948    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[30]/C
+                         clock pessimism              0.267    15.215    
+                         clock uncertainty           -0.035    15.180    
+    SLICE_X24Y113        FDCE (Setup_fdce_C_D)        0.062    15.242    u_tt/u_performance_monitor/total_cycles_reg[30]
+  -------------------------------------------------------------------
+                         required time                         15.242    
+                         arrival time                         -11.340    
+  -------------------------------------------------------------------
+                         slack                                  3.902    
+
+Slack (MET) :             3.902ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[21]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.111ns  (logic 2.522ns (41.271%)  route 3.589ns (58.729%))
+  Logic Levels:           10  (CARRY4=6 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.953ns = ( 14.953 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.359 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.359    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_6
+    SLICE_X18Y110        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.612    14.953    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y110        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[21]/C
+                         clock pessimism              0.281    15.234    
+                         clock uncertainty           -0.035    15.199    
+    SLICE_X18Y110        FDCE (Setup_fdce_C_D)        0.062    15.261    u_tt/u_performance_monitor/core_total_active_reg[21]
+  -------------------------------------------------------------------
+                         required time                         15.261    
+                         arrival time                         -11.359    
+  -------------------------------------------------------------------
+                         slack                                  3.902    
+
+Slack (MET) :             3.910ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_ascon_core/state_reg[253]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.052ns  (logic 0.704ns (11.633%)  route 5.348ns (88.367%))
+  Logic Levels:           2  (LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.032ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          2.042     7.747    u_tt/u_ascon_core/fsm[2]
+    SLICE_X23Y123        LUT3 (Prop_lut3_I0_O)        0.124     7.871 f  u_tt/u_ascon_core/state[255]_i_6/O
+                         net (fo=64, routed)          3.305    11.176    u_tt/u_ascon_core/state[255]_i_6_n_0
+    SLICE_X16Y134        LUT6 (Prop_lut6_I5_O)        0.124    11.300 r  u_tt/u_ascon_core/state[253]_i_1/O
+                         net (fo=1, routed)           0.000    11.300    u_tt/u_ascon_core/state0_in[253]
+    SLICE_X16Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[253]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.608    14.949    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X16Y134        FDCE                                         r  u_tt/u_ascon_core/state_reg[253]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X16Y134        FDCE (Setup_fdce_C_D)        0.029    15.210    u_tt/u_ascon_core/state_reg[253]
+  -------------------------------------------------------------------
+                         required time                         15.210    
+                         arrival time                         -11.300    
+  -------------------------------------------------------------------
+                         slack                                  3.910    
+
+Slack (MET) :             3.918ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/total_cycles_reg[28]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.076ns  (logic 2.639ns (43.433%)  route 3.437ns (56.567%))
+  Logic Levels:           12  (CARRY4=8 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.033ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.948ns = ( 14.948 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.079     9.743    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X24Y106        LUT3 (Prop_lut3_I1_O)        0.124     9.867 r  u_tt/u_performance_monitor/total_cycles[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.867    u_tt/u_performance_monitor/total_cycles[3]_i_8_n_0
+    SLICE_X24Y106        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.417 r  u_tt/u_performance_monitor/total_cycles_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.417    u_tt/u_performance_monitor/total_cycles_reg[3]_i_1_n_0
+    SLICE_X24Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.531 r  u_tt/u_performance_monitor/total_cycles_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.531    u_tt/u_performance_monitor/total_cycles_reg[7]_i_1_n_0
+    SLICE_X24Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.645 r  u_tt/u_performance_monitor/total_cycles_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.645    u_tt/u_performance_monitor/total_cycles_reg[11]_i_1_n_0
+    SLICE_X24Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.759 r  u_tt/u_performance_monitor/total_cycles_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.759    u_tt/u_performance_monitor/total_cycles_reg[15]_i_1_n_0
+    SLICE_X24Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.873 r  u_tt/u_performance_monitor/total_cycles_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.873    u_tt/u_performance_monitor/total_cycles_reg[19]_i_1_n_0
+    SLICE_X24Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.987 r  u_tt/u_performance_monitor/total_cycles_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.987    u_tt/u_performance_monitor/total_cycles_reg[23]_i_1_n_0
+    SLICE_X24Y112        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.101 r  u_tt/u_performance_monitor/total_cycles_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.101    u_tt/u_performance_monitor/total_cycles_reg[27]_i_1_n_0
+    SLICE_X24Y113        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    11.324 r  u_tt/u_performance_monitor/total_cycles_reg[31]_i_2/O[0]
+                         net (fo=1, routed)           0.000    11.324    u_tt/u_performance_monitor/total_cycles_reg[31]_i_2_n_7
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.607    14.948    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X24Y113        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[28]/C
+                         clock pessimism              0.267    15.215    
+                         clock uncertainty           -0.035    15.180    
+    SLICE_X24Y113        FDCE (Setup_fdce_C_D)        0.062    15.242    u_tt/u_performance_monitor/total_cycles_reg[28]
+  -------------------------------------------------------------------
+                         required time                         15.242    
+                         arrival time                         -11.324    
+  -------------------------------------------------------------------
+                         slack                                  3.918    
+
+Slack (MET) :             3.922ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/total_cycles_reg[25]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.073ns  (logic 2.636ns (43.405%)  route 3.437ns (56.595%))
+  Logic Levels:           11  (CARRY4=7 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.032ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.949ns = ( 14.949 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.079     9.743    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X24Y106        LUT3 (Prop_lut3_I1_O)        0.124     9.867 r  u_tt/u_performance_monitor/total_cycles[3]_i_8/O
+                         net (fo=1, routed)           0.000     9.867    u_tt/u_performance_monitor/total_cycles[3]_i_8_n_0
+    SLICE_X24Y106        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.417 r  u_tt/u_performance_monitor/total_cycles_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.417    u_tt/u_performance_monitor/total_cycles_reg[3]_i_1_n_0
+    SLICE_X24Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.531 r  u_tt/u_performance_monitor/total_cycles_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.531    u_tt/u_performance_monitor/total_cycles_reg[7]_i_1_n_0
+    SLICE_X24Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.645 r  u_tt/u_performance_monitor/total_cycles_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.645    u_tt/u_performance_monitor/total_cycles_reg[11]_i_1_n_0
+    SLICE_X24Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.759 r  u_tt/u_performance_monitor/total_cycles_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.759    u_tt/u_performance_monitor/total_cycles_reg[15]_i_1_n_0
+    SLICE_X24Y110        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.873 r  u_tt/u_performance_monitor/total_cycles_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.873    u_tt/u_performance_monitor/total_cycles_reg[19]_i_1_n_0
+    SLICE_X24Y111        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.987 r  u_tt/u_performance_monitor/total_cycles_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.987    u_tt/u_performance_monitor/total_cycles_reg[23]_i_1_n_0
+    SLICE_X24Y112        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    11.321 r  u_tt/u_performance_monitor/total_cycles_reg[27]_i_1/O[1]
+                         net (fo=1, routed)           0.000    11.321    u_tt/u_performance_monitor/total_cycles_reg[27]_i_1_n_6
+    SLICE_X24Y112        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.608    14.949    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X24Y112        FDCE                                         r  u_tt/u_performance_monitor/total_cycles_reg[25]/C
+                         clock pessimism              0.267    15.216    
+                         clock uncertainty           -0.035    15.181    
+    SLICE_X24Y112        FDCE (Setup_fdce_C_D)        0.062    15.243    u_tt/u_performance_monitor/total_cycles_reg[25]
+  -------------------------------------------------------------------
+                         required time                         15.243    
+                         arrival time                         -11.321    
+  -------------------------------------------------------------------
+                         slack                                  3.922    
+
+Slack (MET) :             3.923ns  (required time - arrival time)
+  Source:                 u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_performance_monitor/core_total_active_reg[23]/D
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        6.090ns  (logic 2.501ns (41.069%)  route 3.589ns (58.931%))
+  Logic Levels:           10  (CARRY4=6 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.953ns = ( 14.953 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.281ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X19Y120        FDCE                                         r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y120        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/u_ascon_core/FSM_sequential_fsm_reg[2]/Q
+                         net (fo=58, routed)          1.050     6.754    u_tt/u_ascon_core/fsm[2]
+    SLICE_X25Y120        LUT3 (Prop_lut3_I0_O)        0.152     6.906 r  u_tt/u_ascon_core/state[31]_i_3/O
+                         net (fo=67, routed)          0.711     7.617    u_tt/u_ascon_core/state[31]_i_3_n_0
+    SLICE_X20Y120        LUT6 (Prop_lut6_I2_O)        0.326     7.943 r  u_tt/u_ascon_core/command_running_i_2/O
+                         net (fo=4, routed)           0.597     8.540    u_tt/u_ascon_core/command_running_i_2_n_0
+    SLICE_X20Y117        LUT5 (Prop_lut5_I2_O)        0.124     8.664 f  u_tt/u_ascon_core/total_cycles[31]_i_12/O
+                         net (fo=126, routed)         1.231     9.895    u_tt/u_performance_monitor/transaction_reset
+    SLICE_X18Y105        LUT3 (Prop_lut3_I1_O)        0.124    10.019 r  u_tt/u_performance_monitor/core_total_active[3]_i_8/O
+                         net (fo=1, routed)           0.000    10.019    u_tt/u_performance_monitor/core_total_active[3]_i_8_n_0
+    SLICE_X18Y105        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    10.569 r  u_tt/u_performance_monitor/core_total_active_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.569    u_tt/u_performance_monitor/core_total_active_reg[3]_i_1_n_0
+    SLICE_X18Y106        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.683 r  u_tt/u_performance_monitor/core_total_active_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.683    u_tt/u_performance_monitor/core_total_active_reg[7]_i_1_n_0
+    SLICE_X18Y107        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.797 r  u_tt/u_performance_monitor/core_total_active_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.797    u_tt/u_performance_monitor/core_total_active_reg[11]_i_1_n_0
+    SLICE_X18Y108        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.911 r  u_tt/u_performance_monitor/core_total_active_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.911    u_tt/u_performance_monitor/core_total_active_reg[15]_i_1_n_0
+    SLICE_X18Y109        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.025 r  u_tt/u_performance_monitor/core_total_active_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.025    u_tt/u_performance_monitor/core_total_active_reg[19]_i_1_n_0
+    SLICE_X18Y110        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    11.338 r  u_tt/u_performance_monitor/core_total_active_reg[23]_i_1/O[3]
+                         net (fo=1, routed)           0.000    11.338    u_tt/u_performance_monitor/core_total_active_reg[23]_i_1_n_4
+    SLICE_X18Y110        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.612    14.953    u_tt/u_performance_monitor/CLK_IBUF_BUFG
+    SLICE_X18Y110        FDCE                                         r  u_tt/u_performance_monitor/core_total_active_reg[23]/C
+                         clock pessimism              0.281    15.234    
+                         clock uncertainty           -0.035    15.199    
+    SLICE_X18Y110        FDCE (Setup_fdce_C_D)        0.062    15.261    u_tt/u_performance_monitor/core_total_active_reg[23]
+  -------------------------------------------------------------------
+                         required time                         15.261    
+                         arrival time                         -11.338    
+  -------------------------------------------------------------------
+                         slack                                  3.923    
+
+Slack (MET) :             3.934ns  (required time - arrival time)
+  Source:                 u_tt/load_reg/C
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tt/u_ascon_core/state_reg[225]/CE
+                            (rising edge-triggered cell FDCE clocked by CLK  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             CLK
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (CLK rise@10.000ns - CLK rise@0.000ns)
+  Data Path Delay:        5.612ns  (logic 0.610ns (10.869%)  route 5.002ns (89.131%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.046ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.935ns = ( 14.935 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.248ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock CLK rise edge)        0.000     0.000 r  
+    W5                                                0.000     0.000 r  CLK (IN)
+                         net (fo=0)                   0.000     0.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.727     5.248    u_tt/CLK_IBUF_BUFG
+    SLICE_X20Y119        FDCE                                         r  u_tt/load_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X20Y119        FDCE (Prop_fdce_C_Q)         0.456     5.704 r  u_tt/load_reg/Q
+                         net (fo=32, routed)          1.836     7.540    u_tt/u_ascon_core/FSM_sequential_fsm_reg[0]_1
+    SLICE_X17Y122        LUT5 (Prop_lut5_I3_O)        0.154     7.694 r  u_tt/u_ascon_core/state[255]_i_1/O
+                         net (fo=64, routed)          3.167    10.861    u_tt/u_ascon_core/state__0[199]
+    SLICE_X34Y127        FDCE                                         r  u_tt/u_ascon_core/state_reg[225]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock CLK rise edge)       10.000    10.000 r  
+    W5                                                0.000    10.000 r  CLK (IN)
+                         net (fo=0)                   0.000    10.000    CLK
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    CLK_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  CLK_IBUF_BUFG_inst/O
+                         net (fo=858, routed)         1.594    14.935    u_tt/u_ascon_core/CLK_IBUF_BUFG
+    SLICE_X34Y127        FDCE                                         r  u_tt/u_ascon_core/state_reg[225]/C
+                         clock pessimism              0.267    15.202    
+                         clock uncertainty           -0.035    15.167    
+    SLICE_X34Y127        FDCE (Setup_fdce_C_CE)      -0.372    14.795    u_tt/u_ascon_core/state_reg[225]
+  -------------------------------------------------------------------
+                         required time                         14.795    
+                         arrival time                         -10.861    
+  -------------------------------------------------------------------
+                         slack                                  3.934    
+
+
+
+

@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Mon Dec 28 15:16:07 2026
+| Host         : LAPTOP-FJ60Q5H6 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations/reports/performance/encryption/basys3/20261228_151422/synth_hierarchical_utilization.rpt
+| Design       : wrapper
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------+---------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|          Instance         |           Module          | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------+---------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| wrapper                   |                     (top) |       1424 |       1424 |       0 |    0 | 858 |      0 |      0 |          0 |
+|   (wrapper)               |                     (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   u_tt                    |   tt_um_ascon_performance |       1424 |       1424 |       0 |    0 | 858 |      0 |      0 |          0 |
+|     (u_tt)                |   tt_um_ascon_performance |         15 |         15 |       0 |    0 | 142 |      0 |      0 |          0 |
+|     u_ascon_core          |                ascon_core |       1225 |       1225 |       0 |    0 | 459 |      0 |      0 |          0 |
+|     u_performance_monitor | ascon_performance_monitor |        184 |        184 |       0 |    0 | 257 |      0 |      0 |          0 |
++---------------------------+---------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+
