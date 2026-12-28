@@ -34,14 +34,18 @@ An equation-level model of this official RTL matched all 1,089 KATs. The archive
 
 ## 2. Xilinx Basys3
 
-After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. The [archived automated build](reports/encryption/basys3/README.md) completed at 100 MHz with positive internal setup and hold slack, zero DRC violations, and a verified bitstream hash. Physical FPGA KAT verification and external interface timing/CDC sign-off are still pending.
+After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. The [archived automated build](reports/encryption/basys3/README.md) completed at 100 MHz with positive internal setup and hold slack, zero DRC violations, and a verified bitstream hash. Physical FPGA KAT verification and external interface timing/CDC sign-off are still pending; the [baseline GPIO KAT driver](software/encryption/README.md) is ready for board testing.
 
 ## 3. Altera DE10-Lite
 
-The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. Physical verification is pending. The existing reference designs and artifacts are separate from this appendix.
+The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. Physical verification is pending; use the same [baseline GPIO KAT driver](software/encryption/README.md) with `--board de10-lite`. The existing reference designs and artifacts are separate from this appendix.
 
 See [source provenance](docs/SOURCE_PROVENANCE.md), [comparison methodology](docs/comparison/README.md) and [preliminary FPGA results and ASIC research questions](docs/comparison/PRELIMINARY_FPGA_RESULTS.md). Confirm the exact RTL source used by both ASIC PDK runs before attributing results to the same architecture revision.
 
-## 4. Measurement-only Performance variant
+## 4. Baseline hardware verification
+
+Follow the [shared Raspberry Pi 5 runner guide](software/encryption/README.md) for one-, ten- and full 1,089-vector KATs. Use the existing archived baseline bitstreams; no rebuilding or measurement counters are required. Store TXT/CSV and programming evidence under each archived build's `hardware/` directory. Five host-side mock tests pass; hardware results remain pending.
+
+## 5. Measurement-only Performance variant
 
 A separate [ASIC-origin Performance variant](docs/ASIC_PERFORMANCE.md) adds command/core cycle counters based on Akiva's Performance design. The official round, core, uninstrumented wrapper, baseline builds and previous reports remain unchanged. Use the new measurement-only wrapper, testbench and scripts; store all measured results separately under the Performance paths. HDL simulation and board tests are pending.
