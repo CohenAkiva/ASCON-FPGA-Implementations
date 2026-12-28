@@ -39,6 +39,10 @@ Sources: [Basic references](baseline.csv), [compact Artix-7 archive](../../repor
 
 Evidence: [Basic Artix-7 timing](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/d49288115ff5f49844abe837b06cb3a687f7ba98/reports/encryption/20261124_163808/impl_timing_summary.rpt), [compact Artix-7 timing](../../reports/encryption/basys3/20261227_104533/impl_timing_summary.rpt), [Basic MAX 10 paths](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/46cf6f807110e810af06049d43c3e3ceb76c79d3/reports/encryption/20261217_152102/impl_timing_paths.rpt), [compact MAX 10 paths](../../reports/encryption/de10-lite/20261227_113222/impl_timing_paths.rpt). The worst paths are not simply the combinational round delay. The compact MAX 10 path implicates the length-dependent datapath/host buffer; inspect the detailed netlist and logic/routing contribution before assigning root cause. A target-clock and seed sweep would test robustness.
 
+## Measurement-only physical cycle validation
+
+The separate [instrumented Basys3 hardware run](../../reports/performance/hardware/basys3/20261228_151422/README.md) passed all 1,089 KAT/counter cases and exactly reproduces the compact RTL simulation (49,632 transaction cycles, 44,088 round-active cycles; means 45.5758 and 40.4848). The cycle-derived payload throughput at nominal 100 MHz is 280.85 Mbit/s, not measured GPIO end-to-end throughput. Exact loaded-file identity remains unrecorded. Area and power tables above use the uninstrumented designs; the monitor introduces extra resources. DE10-Lite hardware counter verification remains pending.
+
 ## Joint paper direction
 
 **Research question:** Which area/storage savings transfer across FPGA and ASIC technologies, and which performance/energy trade-offs depend on mapping technology and implementation conditions?
