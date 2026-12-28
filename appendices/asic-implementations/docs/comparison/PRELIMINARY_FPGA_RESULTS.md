@@ -41,7 +41,7 @@ Evidence: [Basic Artix-7 timing](https://github.com/CohenAkiva/ASCON-FPGA-Implem
 
 ## Measurement-only physical cycle validation
 
-The separate [instrumented Basys3 hardware run](../../reports/performance/hardware/basys3/20261228_151422/README.md) passed all 1,089 KAT/counter cases and exactly reproduces the compact RTL simulation (49,632 transaction cycles, 44,088 round-active cycles; means 45.5758 and 40.4848). The cycle-derived payload throughput at nominal 100 MHz is 280.85 Mbit/s, not measured GPIO end-to-end throughput. Exact loaded-file identity remains unrecorded. Area and power tables above use the uninstrumented designs; the monitor introduces extra resources. DE10-Lite hardware counter verification remains pending.
+The separate [instrumented Basys3 hardware run](../../reports/performance/hardware/basys3/20261228_151422/README.md) passed all 1,089 KAT/counter cases and exactly reproduces the compact RTL simulation (49,632 transaction cycles, 44,088 round-active cycles; means 45.5758 and 40.4848). The cycle-derived payload throughput at nominal 100 MHz is 280.85 Mbit/s, not measured GPIO end-to-end throughput. Vivado programming screenshot identifies the matching 20261228_151422 project build; the programmed-file SHA-256 remains unrecorded. Area and power tables above use the uninstrumented designs; the monitor introduces extra resources. DE10-Lite hardware counter verification remains pending.
 
 ## Joint paper direction
 
@@ -49,10 +49,10 @@ The separate [instrumented Basys3 hardware run](../../reports/performance/hardwa
 
 | Architecture | Artix-7 | MAX 10 | Sky130 | GF180 |
 |---|---|---|---|---|
-| FPGA-origin reference (Akiva) | Archived | Archived | Shlomo to confirm | Shlomo to confirm |
-| ASIC-origin compact (Shlomo) | Archived RTL/build; physical KAT 1089/1089* | Archived RTL/build | Upstream reported; exact revision/run to confirm | Upstream reported; exact revision/run to confirm |
+| FPGA-origin reference (Akiva) | Archived | Archived | GDS complete; 1 supplied golden vector passes | GDS complete; 1 supplied golden vector passes |
+| ASIC-origin compact (Shlomo) | Archived RTL/build; physical KAT 1089/1089* | Archived RTL/build | Historical RTL, GDS complete; five supplied cases pass | Historical RTL, GDS complete; five supplied cases pass |
 
-Shlomo's [repository](https://github.com/ShlomoAbrams/ascon) describes Sky130 and GF180 physical implementation of his compact architecture. Confirm source commit, exact constraints, flow, clock, PVT/voltage, and raw metrics for each run before claiming the corrected RTL has been physically implemented in those PDKs. Confirm which revision and interface of Akiva's reference is used for both cross-ports. Distinguish post-layout estimates/signoff from fabricated-chip measurements.
+The [combined cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) now records both PDK pairs. The reference GF180 and Sky130 runs share identical bundled VHDL; both historical compact runs share identical older Verilog, not the corrected FPGA revision. GF180 targets 25 MHz and Sky130 50 MHz; neither paired set has worst-corner setup closure. Repeat with the corrected compact source and common full KAT, and distinguish post-layout estimates from fabricated-chip measurements.
 
 Priority measurements:
 1. Complete compact MAX 10 hardware KAT and Basys3 programmed-file provenance; on ASIC, shared functional verification and gate-level verification where available.
@@ -62,4 +62,4 @@ Priority measurements:
 5. Power/energy with the same workload and defined clock/activity, reporting dynamic and static separately; use VCD/SAIF or measured activity where supported, and compute payload energy per bit using the same measurement boundary. Do not rank energy from current vectorless estimates.
 6. Record critical paths/routing and resource sharing, keeping the uninstrumented architectures as the primary paired comparison. Performance-instrumented reference data may support latency experiments only with matching definitions and overhead disclosed.
 
-This is a preliminary research hypothesis and experimental plan, not a literature novelty claim, and not a completed ASIC comparison.
+This is a preliminary research hypothesis and experimental plan, not a literature novelty claim, and not a final matched-revision ASIC comparison.
