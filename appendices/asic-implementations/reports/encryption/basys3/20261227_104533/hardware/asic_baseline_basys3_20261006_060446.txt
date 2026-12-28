@@ -1,0 +1,23 @@
+ASIC-origin baseline | basys3 | nominal CLK=100000000 Hz
+Upstream RTL: 1660c3c3c377fb716d26f594bf8e45191114b750
+Expected archived build: 20261227_104533/ascon_asic_encrypt.bit
+Expected archived bitstream SHA-256: 08a9b7d44a8a57ad34a2aa9d516a9b1e221435be82d55d146815d0fe9024d556
+Operator-verified bitstream SHA-256: not provided
+Baseline has no readable build ID; actual programming requires operator evidence.
+KAT: /home/raspberrypi/ASCON/Asic Shlomo Basic/LWC_AEAD_KAT_128_128.txt | SHA-256 (LF-normalized): bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33 | selected=10 | GPIO hold=5.0 ms
+Reset STATUS=0x01; reserved control addresses zero
+Count=1 AD=0 PT=0 PASS
+Count=2 AD=1 PT=0 PASS
+Count=3 AD=2 PT=0 PASS
+Count=4 AD=3 PT=0 PASS
+Count=5 AD=4 PT=0 PASS
+Count=6 AD=5 PT=0 PASS
+Count=7 AD=6 PT=0 PASS
+Count=8 AD=7 PT=0 PASS
+Count=9 AD=8 PT=0 PASS
+Count=10 AD=9 PT=0 PASS
+FINAL SUMMARY: 10 PASS, 0 FAIL, 10 EXECUTED; 10 KAT vectors selected
+Started=10; Unfinished=0; Not started=0; Interrupted=False
+ALL 10 KAT CASES PASSED
+Text report: /home/raspberrypi/ASCON/Asic Shlomo Basic/asic_baseline_basys3_20261006_060446.txt
+CSV report : /home/raspberrypi/ASCON/Asic Shlomo Basic/asic_baseline_basys3_20261006_060446.csv
