@@ -34,7 +34,7 @@ An equation-level model of this official RTL matched all 1,089 KATs. The archive
 
 ## 2. Xilinx Basys3
 
-After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. The [archived automated build](reports/encryption/basys3/README.md) completed at 100 MHz with positive internal setup and hold slack, zero DRC violations, and a verified bitstream hash. Physical FPGA KAT verification and external interface timing/CDC sign-off are still pending; the [baseline GPIO KAT driver](software/encryption/README.md) is ready for board testing.
+After official RTL acceptance, follow [manual Vivado instructions](constraints/basys3/README.md) or the [automated Tcl build](scripts/README.md) and build the same corrected core, round, official Tiny Tapeout wrapper and separate Basys3 adapter. Use the reference `xc7a35tcpg236-1` and 100 MHz clock. Collect separate core and full-system figures. The [archived automated build](reports/encryption/basys3/README.md) completed at 100 MHz with positive internal setup and hold slack, zero DRC violations, and a verified bitstream hash. [Physical Basys3 baseline KAT](reports/encryption/basys3/20261227_104533/hardware/README.md) passed all 1,089 vectors with no ciphertext/tag mismatches. Exact loaded-file provenance and external interface timing/CDC sign-off remain pending.
 
 ## 3. Altera DE10-Lite
 
@@ -44,8 +44,8 @@ See [source provenance](docs/SOURCE_PROVENANCE.md), [comparison methodology](doc
 
 ## 4. Baseline hardware verification
 
-Follow the [shared Raspberry Pi 5 runner guide](software/encryption/README.md) for one-, ten- and full 1,089-vector KATs. Use the existing archived baseline bitstreams; no rebuilding or measurement counters are required. Store TXT/CSV and programming evidence under each archived build's `hardware/` directory. Five host-side mock tests pass; hardware results remain pending.
+Follow the [shared Raspberry Pi 5 runner guide](software/encryption/README.md) for one-, ten- and full 1,089-vector KATs. Use the existing archived baseline bitstreams; no rebuilding or measurement counters are required. Store TXT/CSV and programming evidence under each archived build's `hardware/` directory. Five host-side mock tests pass. Basys3 physical KAT passed 1,089/1,089; DE10-Lite physical verification remains pending.
 
 ## 5. Measurement-only Performance variant
 
-A separate [ASIC-origin Performance variant](docs/ASIC_PERFORMANCE.md) adds command/core cycle counters based on Akiva's Performance design. The official round, core, uninstrumented wrapper, baseline builds and previous reports remain unchanged. Use the new measurement-only wrapper, testbench and scripts; store all measured results separately under the Performance paths. HDL simulation and board tests are pending.
+A separate [ASIC-origin Performance variant](docs/ASIC_PERFORMANCE.md) adds command/core cycle counters based on Akiva's Performance design. The official round, core, uninstrumented wrapper, baseline builds and previous reports remain unchanged. Use the new measurement-only wrapper, testbench and scripts; store all measured results separately under the Performance paths. [HDL simulation](reports/performance/simulation/asic_performance_20261227_151944.txt) passed 1,089/1,089 KAT and counter tests; instrumented board builds and hardware tests remain separate.
