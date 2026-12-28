@@ -1,8 +1,8 @@
 # Measurement-only reports
 
-Use separate directories:
-- `simulation/`: ModelSim/Questa TXT and CSV from the full lockstep KAT/counter run.
-- `encryption/basys3/<build-ID>/`, `encryption/de10-lite/<build-ID>/`: instrumented implementation reports and provenance from the build scripts.
-- `hardware/<board>/<build-ID>/`: operator-verified TXT/CSV test logs and bitstream identifier.
+- [Full RTL simulation](simulation/asic_performance_20261227_151944.txt) and [cycle CSV](simulation/asic_performance_20261227_151944.csv): 1,089/1,089 KAT and counter cases PASS.
+- [Basys3 instrumented build 20261228_151422](encryption/basys3/20261228_151422/build_info.txt): complete, archived bitstream SHA-256 independently verified.
+- [Basys3 physical hardware KAT and counter archive](hardware/basys3/20261228_151422/README.md): 1,089/1,089 PASS; all hardware phase and total counts agree exactly with RTL simulation. Expected build association; actual programmed-file hash not recorded.
+- DE10-Lite instrumented build and physical verification pending.
 
-No HDL, vendor implementation or physical measurement results have been generated for this variant yet. Host mock tests are not hardware results. Retain the uninstrumented baseline for area/power comparisons. Follow [ASIC Performance](../../docs/ASIC_PERFORMANCE.md).
+Keep the measurement-only reports under these paths, separate from the uninstrumented baseline for area/power comparisons. Host mock tests are not hardware results. Follow [ASIC Performance](../../docs/ASIC_PERFORMANCE.md).
