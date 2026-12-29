@@ -512,4 +512,4 @@ The configured test counts and expected success messages above describe the test
 **Verification approach:** KAT and directed functional regression  
 **Git branch:** `extended-decryption`  
 **Reference architecture:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-extended-decryption-v1.0`
+**Basys3 reference release:** `basys3-extended-decryption-v1.0`

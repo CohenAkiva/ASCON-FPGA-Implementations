@@ -466,4 +466,4 @@ Its principal objectives are:
 **Target clock:** 100 MHz  
 **Git branch:** `extended-decryption`  
 **Reference architecture:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-extended-decryption-v1.0`
+**Basys3 reference release:** `basys3-extended-decryption-v1.0`

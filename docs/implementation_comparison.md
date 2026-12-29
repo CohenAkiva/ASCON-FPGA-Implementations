@@ -532,7 +532,7 @@ All six implementations satisfy the specified 100 MHz timing constraints on the 
 
 The results establish the implementation feasibility of the proposed architectures and provide a quantitative foundation for future performance measurements, security improvements, and cross-platform FPGA research.
 
-Physical validation and workload-specific performance measurements remain necessary to complete the experimental evaluation.
+Physical validation is complete: all 4,290 applicable two-pass decryption tests passed. See the [hardware verification archive](../reports/README.md). Direct cycle-level two-pass measurements and activity-matched physical power are outside the completed experiment.
 
 ### Note on Reported Slice Availability
 

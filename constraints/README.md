@@ -442,4 +442,4 @@ Source-level constraint comparison does not establish physical operation or comp
 **External controller:** Raspberry Pi 5  
 **Git branch:** `extended-decryption`  
 **Basic reference:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-extended-decryption-v1.0`
+**Basys3 reference release:** `basys3-extended-decryption-v1.0`
