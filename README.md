@@ -429,7 +429,7 @@ The repository separates project-level documentation from implementation-specifi
 
 Central project documentation, research objectives, architectural descriptions, comparative analysis, verification summaries, and development roadmap.
 
-[ASIC implementations — separate branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations): independent encryption cross-platform experiment with Shlomo Abrams, including official corrected RTL, Basic and Performance builds on Basys3 and DE10-Lite, and archived simulation and hardware results. The reference implementation branches remain unchanged.
+[ASIC implementations — separate branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations): original ASIC-oriented ASCON architecture and RTL by Shlomo Abrams; FPGA adaptation, validation, and performance instrumentation by Akiva Cohen as part of their joint cross-technology research.
 
 ### Implementation Branches
 
