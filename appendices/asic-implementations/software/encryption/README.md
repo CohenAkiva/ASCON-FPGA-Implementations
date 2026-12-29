@@ -39,7 +39,7 @@ Archive the TXT/CSV pairs, programming evidence and verified hash under:
 - `reports/encryption/basys3/20261227_104533/hardware/`
 - `reports/encryption/de10-lite/20261227_113222/hardware/`
 
-A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. [Basys3 baseline hardware reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) record full functional acceptance. DE10-Lite hardware testing remains pending.
+A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. [Basys3 baseline hardware reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) record full functional acceptance. [DE10-Lite baseline hardware reports](../../reports/encryption/de10-lite/20261227_113222/hardware/README.md) likewise record 1,089/1,089 pass, with independent actual CT/tag audit and exact loaded-file SHA-256 still unrecorded.
 
 ### Host-side regression
 
