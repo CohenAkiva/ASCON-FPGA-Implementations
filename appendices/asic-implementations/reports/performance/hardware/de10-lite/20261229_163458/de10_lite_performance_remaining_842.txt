@@ -1,0 +1,752 @@
+ASIC-origin Performance | de10-lite | CLK=50000000 Hz
+Upstream RTL: 1660c3c3c377fb716d26f594bf8e45191114b750 | measurement map v1
+Bitstream SHA-256 (operator supplied): 03330b1bf62c17ecac61e509dcc3e23b7e6c27939feb7745dd62b8a7b6c3e094
+KAT: /home/raspberrypi/ASCON/Asic Shlomo Performance/KAT_remaining_842_1089.txt | selected=248 | GPIO hold=5.0 ms
+Count=842 AD=16 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3584.663 ms
+Count=843 AD=17 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.908 ms
+Count=844 AD=18 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3587.250 ms
+Count=845 AD=19 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3587.331 ms
+Count=846 AD=20 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.152 ms
+Count=847 AD=21 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.702 ms
+Count=848 AD=22 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3585.890 ms
+Count=849 AD=23 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3585.254 ms
+Count=850 AD=24 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3579.843 ms
+Count=851 AD=25 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.040 ms
+Count=852 AD=26 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.514 ms
+Count=853 AD=27 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.544 ms
+Count=854 AD=28 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3585.444 ms
+Count=855 AD=29 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3586.574 ms
+Count=856 AD=30 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3585.423 ms
+Count=857 AD=31 PT=25 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=185.19 Mbit/s; host=3585.489 ms
+Count=858 AD=32 PT=25 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=158.73 Mbit/s; host=4058.689 ms
+Count=859 AD=0 PT=26 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=281.08 Mbit/s; host=2868.193 ms
+Count=860 AD=1 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3128.531 ms
+Count=861 AD=2 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.776 ms
+Count=862 AD=3 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.663 ms
+Count=863 AD=4 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.740 ms
+Count=864 AD=5 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.720 ms
+Count=865 AD=6 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.459 ms
+Count=866 AD=7 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.928 ms
+Count=867 AD=8 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3128.259 ms
+Count=868 AD=9 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3128.049 ms
+Count=869 AD=10 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.868 ms
+Count=870 AD=11 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.741 ms
+Count=871 AD=12 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3128.483 ms
+Count=872 AD=13 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.930 ms
+Count=873 AD=14 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.796 ms
+Count=874 AD=15 PT=26 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=231.11 Mbit/s; host=3127.738 ms
+Count=875 AD=16 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.625 ms
+Count=876 AD=17 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.411 ms
+Count=877 AD=18 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.737 ms
+Count=878 AD=19 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.939 ms
+Count=879 AD=20 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.471 ms
+Count=880 AD=21 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.062 ms
+Count=881 AD=22 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.082 ms
+Count=882 AD=23 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.634 ms
+Count=883 AD=24 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.145 ms
+Count=884 AD=25 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.863 ms
+Count=885 AD=26 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.486 ms
+Count=886 AD=27 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.461 ms
+Count=887 AD=28 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.551 ms
+Count=888 AD=29 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3601.590 ms
+Count=889 AD=30 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3600.593 ms
+Count=890 AD=31 PT=26 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=192.59 Mbit/s; host=3602.123 ms
+Count=891 AD=32 PT=26 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=165.08 Mbit/s; host=4065.356 ms
+Count=892 AD=0 PT=27 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=291.89 Mbit/s; host=2883.423 ms
+Count=893 AD=1 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3144.996 ms
+Count=894 AD=2 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3146.698 ms
+Count=895 AD=3 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.826 ms
+Count=896 AD=4 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.499 ms
+Count=897 AD=5 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.121 ms
+Count=898 AD=6 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.189 ms
+Count=899 AD=7 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3150.972 ms
+Count=900 AD=8 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3137.810 ms
+Count=901 AD=9 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3141.664 ms
+Count=902 AD=10 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.332 ms
+Count=903 AD=11 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3144.428 ms
+Count=904 AD=12 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.073 ms
+Count=905 AD=13 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.055 ms
+Count=906 AD=14 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3143.001 ms
+Count=907 AD=15 PT=27 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=240.00 Mbit/s; host=3144.454 ms
+Count=908 AD=16 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.411 ms
+Count=909 AD=17 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.954 ms
+Count=910 AD=18 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.962 ms
+Count=911 AD=19 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.116 ms
+Count=912 AD=20 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.280 ms
+Count=913 AD=21 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3615.954 ms
+Count=914 AD=22 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.833 ms
+Count=915 AD=23 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.821 ms
+Count=916 AD=24 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.450 ms
+Count=917 AD=25 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3619.636 ms
+Count=918 AD=26 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.401 ms
+Count=919 AD=27 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3615.784 ms
+Count=920 AD=28 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.483 ms
+Count=921 AD=29 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.306 ms
+Count=922 AD=30 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3615.821 ms
+Count=923 AD=31 PT=27 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=200.00 Mbit/s; host=3616.531 ms
+Count=924 AD=32 PT=27 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=171.43 Mbit/s; host=4089.154 ms
+Count=925 AD=0 PT=28 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=302.70 Mbit/s; host=2898.659 ms
+Count=926 AD=1 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.887 ms
+Count=927 AD=2 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.210 ms
+Count=928 AD=3 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.110 ms
+Count=929 AD=4 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.398 ms
+Count=930 AD=5 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3159.372 ms
+Count=931 AD=6 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3159.426 ms
+Count=932 AD=7 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3152.181 ms
+Count=933 AD=8 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.377 ms
+Count=934 AD=9 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.622 ms
+Count=935 AD=10 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.171 ms
+Count=936 AD=11 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.180 ms
+Count=937 AD=12 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.483 ms
+Count=938 AD=13 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3158.348 ms
+Count=939 AD=14 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3159.116 ms
+Count=940 AD=15 PT=28 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=248.89 Mbit/s; host=3159.863 ms
+Count=941 AD=16 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.776 ms
+Count=942 AD=17 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3632.754 ms
+Count=943 AD=18 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.063 ms
+Count=944 AD=19 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.676 ms
+Count=945 AD=20 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.378 ms
+Count=946 AD=21 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.236 ms
+Count=947 AD=22 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3631.185 ms
+Count=948 AD=23 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3633.977 ms
+Count=949 AD=24 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3625.306 ms
+Count=950 AD=25 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3629.149 ms
+Count=951 AD=26 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3634.031 ms
+Count=952 AD=27 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3632.103 ms
+Count=953 AD=28 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3641.416 ms
+Count=954 AD=29 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3628.552 ms
+Count=955 AD=30 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3629.965 ms
+Count=956 AD=31 PT=28 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=207.41 Mbit/s; host=3634.304 ms
+Count=957 AD=32 PT=28 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=177.78 Mbit/s; host=4106.427 ms
+Count=958 AD=0 PT=29 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=313.51 Mbit/s; host=2914.712 ms
+Count=959 AD=1 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3174.520 ms
+Count=960 AD=2 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3174.164 ms
+Count=961 AD=3 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3176.535 ms
+Count=962 AD=4 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.830 ms
+Count=963 AD=5 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.640 ms
+Count=964 AD=6 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3174.647 ms
+Count=965 AD=7 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3176.623 ms
+Count=966 AD=8 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.824 ms
+Count=967 AD=9 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.577 ms
+Count=968 AD=10 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.387 ms
+Count=969 AD=11 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3174.002 ms
+Count=970 AD=12 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.250 ms
+Count=971 AD=13 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.437 ms
+Count=972 AD=14 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3174.455 ms
+Count=973 AD=15 PT=29 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=257.78 Mbit/s; host=3173.483 ms
+Count=974 AD=16 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.970 ms
+Count=975 AD=17 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.809 ms
+Count=976 AD=18 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.549 ms
+Count=977 AD=19 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3648.895 ms
+Count=978 AD=20 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3647.065 ms
+Count=979 AD=21 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3647.005 ms
+Count=980 AD=22 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.185 ms
+Count=981 AD=23 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.324 ms
+Count=982 AD=24 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.402 ms
+Count=983 AD=25 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3649.026 ms
+Count=984 AD=26 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.774 ms
+Count=985 AD=27 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.959 ms
+Count=986 AD=28 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3649.645 ms
+Count=987 AD=29 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3649.108 ms
+Count=988 AD=30 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3647.022 ms
+Count=989 AD=31 PT=29 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=214.81 Mbit/s; host=3646.698 ms
+Count=990 AD=32 PT=29 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=184.13 Mbit/s; host=4119.707 ms
+Count=991 AD=0 PT=30 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=324.32 Mbit/s; host=2930.884 ms
+Count=992 AD=1 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.913 ms
+Count=993 AD=2 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.835 ms
+Count=994 AD=3 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3189.781 ms
+Count=995 AD=4 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.933 ms
+Count=996 AD=5 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.491 ms
+Count=997 AD=6 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3189.294 ms
+Count=998 AD=7 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.974 ms
+Count=999 AD=8 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.724 ms
+Count=1000 AD=9 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3189.209 ms
+Count=1001 AD=10 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.727 ms
+Count=1002 AD=11 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.533 ms
+Count=1003 AD=12 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.546 ms
+Count=1004 AD=13 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3189.662 ms
+Count=1005 AD=14 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.735 ms
+Count=1006 AD=15 PT=30 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=266.67 Mbit/s; host=3188.650 ms
+Count=1007 AD=16 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.558 ms
+Count=1008 AD=17 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.756 ms
+Count=1009 AD=18 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.324 ms
+Count=1010 AD=19 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.504 ms
+Count=1011 AD=20 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.936 ms
+Count=1012 AD=21 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.305 ms
+Count=1013 AD=22 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.559 ms
+Count=1014 AD=23 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.113 ms
+Count=1015 AD=24 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3663.051 ms
+Count=1016 AD=25 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.730 ms
+Count=1017 AD=26 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.528 ms
+Count=1018 AD=27 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.368 ms
+Count=1019 AD=28 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.772 ms
+Count=1020 AD=29 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.965 ms
+Count=1021 AD=30 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3662.433 ms
+Count=1022 AD=31 PT=30 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=222.22 Mbit/s; host=3661.752 ms
+Count=1023 AD=32 PT=30 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=190.48 Mbit/s; host=4134.648 ms
+Count=1024 AD=0 PT=31 PASS
+ INIT=15 AD=0 PT=22 TOTAL=37 CORE_ACTIVE=32
+ FPGA latency=740.0 ns; throughput=335.14 Mbit/s; host=2944.565 ms
+Count=1025 AD=1 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.367 ms
+Count=1026 AD=2 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.871 ms
+Count=1027 AD=3 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.270 ms
+Count=1028 AD=4 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.100 ms
+Count=1029 AD=5 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3205.599 ms
+Count=1030 AD=6 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.280 ms
+Count=1031 AD=7 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.213 ms
+Count=1032 AD=8 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.896 ms
+Count=1033 AD=9 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.240 ms
+Count=1034 AD=10 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.608 ms
+Count=1035 AD=11 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3209.315 ms
+Count=1036 AD=12 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3197.038 ms
+Count=1037 AD=13 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3200.400 ms
+Count=1038 AD=14 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.321 ms
+Count=1039 AD=15 PT=31 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=275.56 Mbit/s; host=3204.597 ms
+Count=1040 AD=16 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.680 ms
+Count=1041 AD=17 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3678.349 ms
+Count=1042 AD=18 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.713 ms
+Count=1043 AD=19 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.137 ms
+Count=1044 AD=20 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.472 ms
+Count=1045 AD=21 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3679.064 ms
+Count=1046 AD=22 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3678.418 ms
+Count=1047 AD=23 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.814 ms
+Count=1048 AD=24 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.226 ms
+Count=1049 AD=25 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.345 ms
+Count=1050 AD=26 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.147 ms
+Count=1051 AD=27 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3676.977 ms
+Count=1052 AD=28 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3676.843 ms
+Count=1053 AD=29 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.094 ms
+Count=1054 AD=30 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3676.896 ms
+Count=1055 AD=31 PT=31 PASS
+ INIT=14 AD=18 PT=22 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=229.63 Mbit/s; host=3677.403 ms
+Count=1056 AD=32 PT=31 PASS
+ INIT=14 AD=27 PT=22 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=196.83 Mbit/s; host=4149.815 ms
+Count=1057 AD=0 PT=32 PASS
+ INIT=15 AD=0 PT=31 TOTAL=46 CORE_ACTIVE=40
+ FPGA latency=920.0 ns; throughput=278.26 Mbit/s; host=3433.249 ms
+Count=1058 AD=1 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.296 ms
+Count=1059 AD=2 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.671 ms
+Count=1060 AD=3 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.421 ms
+Count=1061 AD=4 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3693.344 ms
+Count=1062 AD=5 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.351 ms
+Count=1063 AD=6 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3693.256 ms
+Count=1064 AD=7 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.525 ms
+Count=1065 AD=8 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3693.180 ms
+Count=1066 AD=9 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.074 ms
+Count=1067 AD=10 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.064 ms
+Count=1068 AD=11 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.244 ms
+Count=1069 AD=12 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.418 ms
+Count=1070 AD=13 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.077 ms
+Count=1071 AD=14 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3693.444 ms
+Count=1072 AD=15 PT=32 PASS
+ INIT=14 AD=9 PT=31 TOTAL=54 CORE_ACTIVE=48
+ FPGA latency=1080.0 ns; throughput=237.04 Mbit/s; host=3692.811 ms
+Count=1073 AD=16 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.741 ms
+Count=1074 AD=17 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4166.022 ms
+Count=1075 AD=18 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.229 ms
+Count=1076 AD=19 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.023 ms
+Count=1077 AD=20 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.523 ms
+Count=1078 AD=21 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.659 ms
+Count=1079 AD=22 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.487 ms
+Count=1080 AD=23 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4164.988 ms
+Count=1081 AD=24 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4164.807 ms
+Count=1082 AD=25 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.133 ms
+Count=1083 AD=26 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.273 ms
+Count=1084 AD=27 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.750 ms
+Count=1085 AD=28 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.253 ms
+Count=1086 AD=29 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.986 ms
+Count=1087 AD=30 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.436 ms
+Count=1088 AD=31 PT=32 PASS
+ INIT=14 AD=18 PT=31 TOTAL=63 CORE_ACTIVE=56
+ FPGA latency=1260.0 ns; throughput=203.17 Mbit/s; host=4165.308 ms
+Count=1089 AD=32 PT=32 PASS
+ INIT=14 AD=27 PT=31 TOTAL=72 CORE_ACTIVE=64
+ FPGA latency=1440.0 ns; throughput=177.78 Mbit/s; host=4638.546 ms
+FINAL SUMMARY: 248 PASS, 0 FAIL, 248 EXECUTED; 248 KAT vectors selected
+ALL 248 KAT AND CYCLE COUNTER CASES PASSED
+Text report: /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_remaining_842.txt
+CSV report : /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_remaining_842.csv

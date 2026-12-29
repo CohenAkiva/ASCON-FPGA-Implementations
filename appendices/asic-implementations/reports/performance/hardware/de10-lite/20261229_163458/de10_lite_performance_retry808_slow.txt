@@ -1,0 +1,11 @@
+ASIC-origin Performance | de10-lite | CLK=50000000 Hz
+Upstream RTL: 1660c3c3c377fb716d26f594bf8e45191114b750 | measurement map v1
+Bitstream SHA-256 (operator supplied): not recorded
+KAT: /home/raspberrypi/ASCON/Asic Shlomo Performance/LWC_AEAD_KAT_128_128.txt | selected=1 | GPIO hold=10.0 ms
+Count=808 AD=15 PT=24 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=213.33 Mbit/s; host=6142.140 ms
+FINAL SUMMARY: 1 PASS, 0 FAIL, 1 EXECUTED; 1 KAT vectors selected
+ALL 1 KAT AND CYCLE COUNTER CASES PASSED
+Text report: /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_retry808_slow.txt
+CSV report : /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_retry808_slow.csv

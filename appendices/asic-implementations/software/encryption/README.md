@@ -39,7 +39,7 @@ Archive the TXT/CSV pairs, programming evidence and verified hash under:
 - `reports/encryption/basys3/20261227_104533/hardware/`
 - `reports/encryption/de10-lite/20261227_113222/hardware/`
 
-A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. [Basys3 baseline hardware reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) record full functional acceptance. DE10-Lite hardware testing remains pending.
+A full hardware pass requires `FINAL SUMMARY: 1089 PASS, 0 FAIL, 1089 EXECUTED; 1089 KAT vectors selected` and `ALL 1089 KAT CASES PASSED`. [Basys3 baseline hardware reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) record full functional acceptance. [DE10-Lite baseline hardware reports](../../reports/encryption/de10-lite/20261227_113222/hardware/README.md) likewise record 1,089/1,089 pass, with independent actual CT/tag audit and exact loaded-file SHA-256 still unrecorded.
 
 ### Host-side regression
 
@@ -51,4 +51,4 @@ Five baseline host-level tests passed in the development environment: all 1,089 
 
 ## Measurement-only runner (separate, not required for baseline)
 
-[ascon_asic_kat_performance.py](ascon_asic_kat_performance.py) is the GPIO KAT/cycle runner for the separate Performance bitstream only. See [commands and register map](../../docs/ASIC_PERFORMANCE.md).
+[ascon_asic_kat_performance.py](ascon_asic_kat_performance.py) is the GPIO KAT/cycle runner for the separate Performance bitstream only. See [commands and register map](../../docs/ASIC_PERFORMANCE.md). Physical archives: [Basys3](../../reports/performance/hardware/basys3/20261228_151422/README.md) and [DE10-Lite](../../reports/performance/hardware/de10-lite/20261229_163458/README.md). For DE10-Lite retain all failed attempts and subsequent retries together, not merely the consolidated passing rows.

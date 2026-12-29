@@ -1,0 +1,26 @@
+ASIC-origin Performance | de10-lite | CLK=50000000 Hz
+Upstream RTL: 1660c3c3c377fb716d26f594bf8e45191114b750 | measurement map v1
+Bitstream SHA-256 (operator supplied): not recorded
+KAT: /home/raspberrypi/ASCON/Asic Shlomo Performance/KAT_diagnostic.txt | selected=6 | GPIO hold=5.0 ms
+Count=246 AD=14 PT=7 PASS
+ INIT=14 AD=9 PT=13 TOTAL=36 CORE_ACTIVE=32
+ FPGA latency=720.0 ns; throughput=77.78 Mbit/s; host=2364.681 ms
+Count=247 AD=15 PT=7 PASS
+ INIT=14 AD=9 PT=13 TOTAL=36 CORE_ACTIVE=32
+ FPGA latency=720.0 ns; throughput=77.78 Mbit/s; host=2365.077 ms
+Count=807 AD=14 PT=24 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=213.33 Mbit/s; host=3097.695 ms
+Count=808 AD=15 PT=24 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=213.33 Mbit/s; host=3097.517 ms
+Count=840 AD=14 PT=25 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=222.22 Mbit/s; host=3113.209 ms
+Count=841 AD=15 PT=25 PASS
+ INIT=14 AD=9 PT=22 TOTAL=45 CORE_ACTIVE=40
+ FPGA latency=900.0 ns; throughput=222.22 Mbit/s; host=3112.802 ms
+FINAL SUMMARY: 6 PASS, 0 FAIL, 6 EXECUTED; 6 KAT vectors selected
+ALL 6 KAT AND CYCLE COUNTER CASES PASSED
+Text report: /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_diagnostic.txt
+CSV report : /home/raspberrypi/ASCON/Asic Shlomo Performance/de10_lite_performance_diagnostic.csv
