@@ -6,7 +6,7 @@ This Electrical and Computer Engineering final project investigates the implemen
 
 The project addresses the complete engineering development process, from cryptographic algorithm analysis and RTL design to functional verification, FPGA implementation, hardware-software integration, and comparative performance evaluation.
 
-The initial implementation platform is the Digilent Basys 3 development board. Future research will investigate implementation portability across additional FPGA platforms and vendors.
+The initial platform is Digilent Basys 3; the same reference architectures have also been implemented and functionally verified on Terasic DE10-Lite.
 
 The project is not limited to demonstrating cryptographic functionality. Its broader objective is to investigate how architectural decisions influence hardware complexity, processing performance, security properties, and implementation efficiency.
 
@@ -464,7 +464,7 @@ The following hypotheses guide the ongoing engineering investigation.
 | Two-pass decryption can extend transaction length without a full-message FPGA plaintext buffer | Supported by the current architecture and implementation results, subject to Trusted Replay |
 | A shared encryption/decryption engine may reduce duplicated cryptographic resources | Requires investigation |
 | Separate engines may provide greater processing concurrency | Requires investigation |
-| Equivalent RTL may produce different implementation characteristics across FPGA families | Requires cross-platform evaluation |
+| Equivalent RTL produces different implementation characteristics across FPGA families | Observed on Artix-7 and MAX 10 |
 | Hardware resource optimization may introduce timing, control, or security trade-offs | Requires continued evaluation |
 
 These hypotheses are not universal conclusions.
@@ -523,9 +523,9 @@ Comparative hardware resource and timing results are available for six independe
 
 The Extended Decryption architecture demonstrates multi-block transaction processing through a two-pass protocol under the documented Trusted Replay assumption.
 
-Physical validation of the current Extended Decryption bitstreams remains pending.
+Physical validation of Extended Decryption completed on both boards: 4,290 applicable tests passed per board under the trusted-replay assumption.
 
-Unified encryption/decryption architectures, combined separate-engine architectures, hardware-enforced replay integrity, and additional FPGA platform implementations remain future research activities.
+Unified encryption/decryption architectures, combined separate-engine architectures and hardware-enforced replay integrity remain future research activities. The DE10-Lite port is complete.
 
 ---
 

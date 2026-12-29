@@ -1,4 +1,12 @@
-# GF180 ASIC comparison evidence (preliminary)
+# GF180 ASIC comparison evidence
+
+## Current corrected-source results
+
+The corrected compact [GF180 run 52338807423](https://github.com/ShlomoAbrams/tt-ascon-gf/actions/runs/52338807423) (commit `5ec2ebb3b0f2f1e85cc05bd3f18ea7666a3235da`) and [Sky130 run 52338804588](https://github.com/ShlomoAbrams/tt-ascon-sky/actions/runs/52338804588) (commit `b50bce7ff351071dd8deb92bab7ba3db26acc8e3`) succeeded in GDS, precheck and the supplied five-case gate-level suite. All three RTL blob IDs are identical to the official corrected FPGA sources: core `42eb61d234c6c6420b6a9436ce266656dfa9f525`, round `04a43dda9dfd0ebfff16a680b05d508166f89149`, Tiny Tapeout wrapper `3f775ef6d7a89d5f2e1ed7634ed78b36d56c8533`. The supplied ASIC tests do not constitute the full 1,089-vector KAT.
+
+The corrected layout has final slow-corner setup violations at the original target; final hold checks are clean. See the [current four-technology comparison](../../../docs/comparison/CROSS_TECHNOLOGY_COMPARISON.md) for consistent non-filler-area measurements and reference/compact metrics. The following earlier evidence is preserved as historical provenance, not the active compact benchmark.
+
+## Historical comparison
 
 The files in each subdirectory are the unmodified UTF-8 text outputs extracted from the corresponding public Tiny Tapeout `tt_submission` artifact. The artifact also contains GDS/OAS, netlist and SPEF; those large files remain upstream. The metric CSV and synthesis statistics are retained here for reproducibility before the original Actions artifacts expire.
 

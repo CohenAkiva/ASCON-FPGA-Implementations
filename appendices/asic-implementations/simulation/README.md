@@ -14,4 +14,4 @@ The 10 ns clock is a behavioral simulation setting. All CT and tag bytes are che
 
 ## Performance full KAT and cycle check
 
-Run [run_asic_performance.do](encryption/run_asic_performance.do) separately. It checks all 1,089 KATs, baseline/measurement lockstep, individual and cumulative cycle counts, idle exclusion and reset; reports go to `reports/performance/simulation/`. See [instructions](../docs/ASIC_PERFORMANCE.md). HDL execution pending.
+Run [run_asic_performance.do](encryption/run_asic_performance.do) separately. It checks all 1,089 KATs, baseline/measurement lockstep, individual and cumulative cycle counts, idle exclusion and reset; reports go to `reports/performance/simulation/`. See [instructions](../docs/ASIC_PERFORMANCE.md). HDL execution completed: [1,089/1,089 KAT and counter cases passed](../reports/performance/simulation/asic_performance_20261227_151944.txt).

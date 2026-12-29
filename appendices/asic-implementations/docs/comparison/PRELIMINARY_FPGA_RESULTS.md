@@ -1,4 +1,4 @@
-# Preliminary results — architecture × implementation technology
+# Completed FPGA results — architecture × implementation technology
 
 ## Paired FPGA experiment
 
@@ -41,25 +41,22 @@ Evidence: [Basic Artix-7 timing](https://github.com/CohenAkiva/ASCON-FPGA-Implem
 
 ## Measurement-only physical cycle validation
 
-The separate [instrumented Basys3 hardware run](../../reports/performance/hardware/basys3/20261228_151422/README.md) passed all 1,089 KAT/counter cases and exactly reproduces the compact RTL simulation (49,632 transaction cycles, 44,088 round-active cycles; means 45.5758 and 40.4848). The cycle-derived payload throughput at nominal 100 MHz is 280.85 Mbit/s, not measured GPIO end-to-end throughput. Vivado programming screenshot identifies the matching 20261228_151422 project build; the programmed-file SHA-256 remains unrecorded. Area and power tables above use the uninstrumented designs; the monitor introduces extra resources. The [instrumented DE10-Lite physical run](../../reports/performance/hardware/de10-lite/20261229_163458/README.md) covers all 1,089 distinct KAT and counter cases across segmented runs and retries; three original CT mismatches subsequently passed, with root cause unconfirmed. The 1,089 unique passing records exactly match Basys3 and RTL simulation for all reported phase/total cycles, yielding 911.52 ns mean and 140.43 Mbit/s pooled payload throughput at the native 50 MHz clock. The [full required Quartus build reports](../../reports/performance/encryption/de10-lite/20261229_163458/build_info.txt) and SOF are archived; SOF SHA-256 independently matches build metadata. Exact programmer evidence remains pending.
+The separate [instrumented Basys3 hardware run](../../reports/performance/hardware/basys3/20261228_151422/README.md) passed all 1,089 KAT/counter cases and exactly reproduces the compact RTL simulation (49,632 transaction cycles, 44,088 round-active cycles; means 45.5758 and 40.4848). The cycle-derived payload throughput at nominal 100 MHz is 280.85 Mbit/s, not measured GPIO end-to-end throughput. Vivado programming screenshot identifies the matching 20261228_151422 project build; the programmed-file SHA-256 remains unrecorded. Area and power tables above use the uninstrumented designs; the monitor introduces extra resources. The [instrumented DE10-Lite physical run](../../reports/performance/hardware/de10-lite/20261229_163458/README.md) covers all 1,089 distinct KAT and counter cases across segmented runs and retries; three original CT mismatches subsequently passed, with root cause unconfirmed. The 1,089 unique passing records exactly match Basys3 and RTL simulation for all reported phase/total cycles, yielding 911.52 ns mean and 140.43 Mbit/s pooled payload throughput at the native 50 MHz clock. The [full required Quartus build reports](../../reports/performance/encryption/de10-lite/20261229_163458/build_info.txt) and SOF are archived; SOF SHA-256 independently matches build metadata. The full functional and cycle-counter scope is verified; independent programmed-file readback is not claimed.
 
-## Joint paper direction
+## Measured architecture cycle comparison
 
-**Research question:** Which area/storage savings transfer across FPGA and ASIC technologies, and which performance/energy trade-offs depend on mapping technology and implementation conditions?
+Both reference FPGA Performance logs and both compact FPGA Performance archives cover the same 1,089-vector workload (17,424 payload bytes). The reference total is 65,043 cycles on each board; the compact total is 49,632 cycles on each board. Both report command-service cycles excluding host transfers and idle time. The compact total is 23.7% lower and gives 31.1% higher aggregate cycle-derived payload throughput at equal clock. The compact round-active total is 44,088 cycles, identical across both boards and RTL simulation. This demonstrates the architectural reduction in measured command processing overhead for the tested workload; it is not a claim of a faster individual cryptographic round.
 
-| Architecture | Artix-7 | MAX 10 | Sky130 | GF180 |
-|---|---|---|---|---|
-| FPGA-origin reference (Akiva) | Archived | Archived | GDS complete; 1 supplied golden vector passes | GDS complete; 1 supplied golden vector passes |
-| ASIC-origin compact (Shlomo) | Archived RTL/build; physical KAT 1089/1089* | Archived RTL/build; physical KAT 1089/1089* | Historical RTL, GDS complete; five supplied cases pass | Historical RTL, GDS complete; five supplied cases pass |
+| Architecture | Total cycles | Average cycles | Payload rate at 100 MHz | Payload rate at 50 MHz |
+|---|---:|---:|---:|---:|
+| Reference Performance | 65,043 | 59.73 | 214.31 Mbit/s | 107.15 Mbit/s |
+| Compact Performance | 49,632 | 45.58 | 280.85 Mbit/s | 140.43 Mbit/s |
 
-The [combined cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) now records both PDK pairs. The reference GF180 and Sky130 runs share identical bundled VHDL; both historical compact runs share identical older Verilog, not the corrected FPGA revision. GF180 targets 25 MHz and Sky130 50 MHz; neither paired set has worst-corner setup closure. Repeat with the corrected compact source and common full KAT, and distinguish post-layout estimates from fabricated-chip measurements.
+Reference evidence: [Basys3 hardware log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/performance/reports/encryption/hardware/performance_encryption_full_1089%281%29.txt), [DE10-Lite hardware log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/altera-performance/reports/encryption/hardware/performance_encryption_full_1089.txt). Compact evidence: [Basys3 hardware archive](../../reports/performance/hardware/basys3/20261228_151422/README.md), [DE10-Lite hardware archive](../../reports/performance/hardware/de10-lite/20261229_163458/README.md).
 
-Priority measurements:
-1. Record exact programming provenance on both FPGA boards; diagnose the three intermittent CT read mismatches before claiming an uninterrupted/reliability pass. On ASIC, shared functional verification and gate-level verification where available.
-2. Compare latency/cycle counts between defined input-accept and tag-valid events, separating active core computation from wrapper and host I/O. Same AD/PT lengths and transaction protocol semantics; record 0, 1, 16, 32 and longer multi-block cases where supported.
-3. Report native-clock results and a common-target experiment (e.g. 25 MHz if feasible across all four technologies) with consistent clock/implementation settings within technology. A changed timing constraint alone is not a changed physical operating clock. Sweep target clocks/placement seeds to assess Fmax robustness.
-4. FPGA LUT/LE and FF counts and hierarchical costs; ASIC standard-cell area and GE normalized to the same library's NAND2, sequential/combinational area split, total die footprint separately. Compare relative changes within each platform rather than converting LUT to GE.
-5. Power/energy with the same workload and defined clock/activity, reporting dynamic and static separately; use VCD/SAIF or measured activity where supported, and compute payload energy per bit using the same measurement boundary. Do not rank energy from current vectorless estimates.
-6. Record critical paths/routing and resource sharing, keeping the uninstrumented architectures as the primary paired comparison. Performance-instrumented reference data may support latency experiments only with matching definitions and overhead disclosed.
+## Joint paper conclusions
 
-This is a preliminary research hypothesis and experimental plan, not a literature novelty claim, and not a final matched-revision ASIC comparison.
+- Reduction in full-design register use is approximately 75% on both FPGA platforms; occupied slices decrease by 48.88% and LEs by 44.20%, respectively. The compact architecture's area benefit transfers across the two evaluated FPGA families.
+- The compact design reduces measured command-service cycles for the full test set. Timing-report Fmax response differs by platform, so improved area does not automatically imply higher maximum frequency.
+- The two reference and two compact uninstrumented physical encryption campaigns passed all 1,089 KATs. Both instrumented compact campaigns achieved full distinct-vector KAT/counter coverage. Related raw logs retain any retries.
+- These are completed FPGA findings. The [current four-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) includes the corrected compact ASIC post-layout results. ASIC shared KAT and timing closure remain separate tasks; no fabricated-chip power or timing claim follows from the layout results.

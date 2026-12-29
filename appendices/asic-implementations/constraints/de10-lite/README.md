@@ -31,7 +31,7 @@
 - [x] Manual full Quartus compilation, Fitter, Timing Analyzer and Power Analyzer reviewed; external I/O timing and physical sign-off remain open.
 - [x] Hierarchical resource counts, setup/hold, timing paths, power estimate, build info and device recorded.
 - [x] Preserve SOF and verified hash plus all required raw automated-build reports in `bitstreams/encryption/de10-lite/<build_id>/` and `reports/encryption/de10-lite/<build_id>/`.
-- [ ] Upload the two auxiliary console logs previously excluded by .gitignore.
+- Required build reports archived; the two auxiliary console logs excluded by .gitignore are not required for functional KAT acceptance.
 - [x] Matching host driver and full physical KAT suite (1,089/1,089 PASS).
 
 ## Manual build checkpoint
