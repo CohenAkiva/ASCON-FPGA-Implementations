@@ -38,13 +38,13 @@ After official RTL acceptance, follow [manual Vivado instructions](constraints/b
 
 ## 3. Altera DE10-Lite
 
-The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. Physical verification is pending; use the same [baseline GPIO KAT driver](software/encryption/README.md) with `--board de10-lite`. The existing reference designs and artifacts are separate from this appendix.
+The [MAX 10 manual build](constraints/de10-lite/README.md) and [automated build](reports/encryption/de10-lite/README.md) both completed successfully and agree on the reviewed metrics. All main reports and the verified SOF are archived; two auxiliary console logs still need uploading. [DE10-Lite physical baseline KAT](reports/encryption/de10-lite/20261227_113222/hardware/README.md) passed all 1,089 vectors using the [baseline GPIO KAT driver](software/encryption/README.md) with `--board de10-lite`; exact loaded-file SHA-256 remains unrecorded. The existing reference designs and artifacts are separate from this appendix.
 
 See [source provenance](docs/SOURCE_PROVENANCE.md), [comparison methodology](docs/comparison/README.md) and [preliminary FPGA results and ASIC research questions](docs/comparison/PRELIMINARY_FPGA_RESULTS.md). The [four-technology comparison](docs/comparison/CROSS_TECHNOLOGY_COMPARISON.md) records both ASIC PDK pairs. Reference VHDL is identical between GF180 and Sky130; the historical compact Verilog is also identical between the PDKs, but differs from the corrected FPGA revision. Matched corrected ASIC builds and timing closure remain pending.
 
 ## 4. Baseline hardware verification
 
-Follow the [shared Raspberry Pi 5 runner guide](software/encryption/README.md) for one-, ten- and full 1,089-vector KATs. Use the existing archived baseline bitstreams; no rebuilding or measurement counters are required. Store TXT/CSV and programming evidence under each archived build's `hardware/` directory. Five host-side mock tests pass. Basys3 physical KAT passed 1,089/1,089; DE10-Lite physical verification remains pending.
+Follow the [shared Raspberry Pi 5 runner guide](software/encryption/README.md) for one-, ten- and full 1,089-vector KATs. Use the existing archived baseline bitstreams; no rebuilding or measurement counters are required. Store TXT/CSV and programming evidence under each archived build's `hardware/` directory. Five host-side mock tests pass. Both Basys3 and DE10-Lite physical baseline KATs passed 1,089/1,089; both full CSVs are byte-identical and independently validated against the KAT dataset.
 
 ## 5. Measurement-only Performance variant
 
