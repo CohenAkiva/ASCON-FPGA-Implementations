@@ -117,7 +117,7 @@ Original Vivado reports should remain unmodified. Additional builds should be ar
 | Routing | Completed | Completed |
 | Report generation | Completed | Completed |
 | Bitstream generation | Completed | Completed |
-| Physical hardware verification of current build | Pending | Pending |
+| Physical hardware verification of current build | 1,089/1,089 PASS | 1,122/1,122 PASS |
 
 Successful bitstream generation is recorded in the build logs and metadata.
 
@@ -526,7 +526,7 @@ They must not be attributed automatically to the November 29, 2026 bitstreams.
 
 The historical logs are not part of the two current timestamped Vivado report sets.
 
-The newly generated Performance bitstreams require independent hardware verification using the corresponding Raspberry Pi software.
+The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware). Independent bitstream readback was not captured.
 
 ## 18. Performance Measurement Interpretation
 
@@ -673,10 +673,10 @@ These results establish an implementation reference for subsequent development, 
 
 Potential extensions include:
 
-- Hardware verification of the current Performance bitstreams.
-- Complete positive and negative hardware KAT regression.
+- Physical validation of the tested Performance configurations — completed.
+- Complete positive and negative hardware KAT regression — passed.
 - Improved external GPIO timing and CDC verification.
-- Automated collection of hardware performance measurements.
+- Automated collection of hardware performance measurements — completed.
 - Frequency-sweep experiments.
 - High-fanout control-signal optimization.
 - Authentication-path timing optimization.
@@ -705,6 +705,6 @@ Potential extensions include:
 
 **Build status:** Encryption and decryption completed
 
-**Current hardware verification:** Pending
+**Current hardware verification:** Completed — applicable KAT and cycle measurements archived
 
-**Planned release tag:** `basys3-performance-v1.0`
+**Basys3 reference tag:** `basys3-performance-v1.0`

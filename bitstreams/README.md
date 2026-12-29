@@ -58,7 +58,7 @@ Existing build artifacts should not be overwritten when generating a new impleme
 | Function | ASCON-AEAD128 encryption and tag generation |
 | Performance monitoring | Enabled |
 | Build status | Completed |
-| Current hardware verification | Pending |
+| Current hardware verification | Full applicable KAT passed |
 
 Bitstream:
 
@@ -81,7 +81,7 @@ Associated reports:
 | Function | ASCON-AEAD128 authenticated decryption |
 | Performance monitoring | Enabled |
 | Build status | Completed |
-| Current hardware verification | Pending |
+| Current hardware verification | Full applicable KAT passed |
 
 Bitstream:
 
@@ -287,7 +287,7 @@ The supported decryption regression contains:
 
 The remaining 528 KAT vectors exceed the current wrapper's single-block ciphertext limit.
 
-These commands describe the intended verification workflow and do not represent newly completed hardware tests.
+These commands reproduce the completed verification scope. The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware).
 
 See the [software documentation](../software/README.md) for installation requirements and command-line options.
 
@@ -302,9 +302,9 @@ See the [software documentation](../software/README.md) for installation require
 | Current internal timing constraints | Met | Met |
 | Current bitstream generation | Completed | Completed |
 | Bitstream integrity verification | Pending | Pending |
-| Programming current bitstream onto Basys3 | Pending | Pending |
-| Current hardware KAT regression | Pending | Pending |
-| Current hardware performance measurements | Pending | Pending |
+| Physical FPGA programming | Completed | Completed |
+| Current hardware KAT regression | 1,089/1,089 PASS | 1,122/1,122 PASS |
+| Current hardware performance measurements | Archived | Archived |
 
 Historical hardware verification results must not be attributed automatically to the current bitstreams.
 
@@ -378,6 +378,6 @@ No checksum values are asserted in this document before that verification.
 
 **Build status:** Encryption and decryption completed
 
-**Current hardware verification:** Pending
+**Current hardware verification:** Completed — applicable KAT and cycle measurements archived
 
-**Planned release tag:** `basys3-performance-v1.0`
+**Basys3 reference tag:** `basys3-performance-v1.0`

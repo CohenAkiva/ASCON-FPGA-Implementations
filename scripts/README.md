@@ -563,16 +563,16 @@ Examples include:
 | Decryption Tcl script | Prepared |
 | RTL and XDC source paths | Verified |
 | Performance Monitor source inclusion | Configured |
-| Vivado project creation | Pending |
-| Encryption synthesis | Pending |
-| Encryption implementation | Pending |
-| Decryption synthesis | Pending |
-| Decryption implementation | Pending |
-| Report generation | Pending |
-| Bitstream generation | Pending |
-| Timing and DRC review | Pending |
-| Physical hardware verification | Pending |
-| Basic versus Performance comparison | Pending |
+| Vivado project creation | Completed — archived reports |
+| Encryption synthesis | Completed — archived reports |
+| Encryption implementation | Completed — archived reports |
+| Decryption synthesis | Completed — archived reports |
+| Decryption implementation | Completed — archived reports |
+| Report generation | Completed — archived reports |
+| Bitstream generation | Completed — archived reports |
+| Timing and DRC review | Completed — archived reports |
+| Physical hardware verification | Passed — full applicable KATs |
+| Basic versus Performance comparison | Completed — archived reports |
 
 The current scripts must be executed successfully before the Performance build automation can be considered validated.
 
@@ -594,4 +594,4 @@ The current scripts must be executed successfully before the Performance build a
 **Reference Vivado version:** 2024.1  
 **Nominal clock:** 100 MHz  
 **Basic reference:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-performance-v1.0`
+**Basys3 reference release:** `basys3-performance-v1.0`

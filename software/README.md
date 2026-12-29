@@ -596,7 +596,7 @@ verification/KAT/LWC_AEAD_KAT_128_128.txt \
 --csv ascon_decrypt_full.csv
 ```
 
-The revision value must correspond to the actual FPGA build under test. The example release tag is intended for the planned Performance reference release.
+The revision value must correspond to the actual FPGA build under test. The example release tag is intended for the archived Basys3 Performance reference release.
 
 ### Command-line options
 
@@ -834,12 +834,12 @@ Do not label expected or simulated results as measured hardware results.
 | GPIO register-map adaptation | Completed at source-design level |
 | Performance-counter support | Implemented in prepared software |
 | Python syntax verification | Pending confirmation |
-| Current-build Raspberry Pi execution | Pending |
-| Current-build encryption hardware regression | Pending |
-| Current-build decryption hardware regression | Pending |
-| Hardware/simulation performance comparison | Pending |
+| Current-build Raspberry Pi execution | Passed |
+| Current-build encryption hardware regression | Passed |
+| Current-build decryption hardware regression | Passed |
+| Hardware/simulation performance comparison | Hardware cycle results archived; see comparison documentation |
 
-Physical hardware verification is required before declaring the Performance software and FPGA combination fully validated.
+The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware). These results establish tested functionality, not formal security certification.
 
 ## Related Documentation
 
@@ -859,4 +859,4 @@ Physical hardware verification is required before declaring the Performance soft
 **Host controller:** Raspberry Pi 5  
 **Nominal clock:** 100 MHz  
 **Basic reference:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-performance-v1.0`
+**Basys3 reference release:** `basys3-performance-v1.0`

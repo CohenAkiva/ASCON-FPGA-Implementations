@@ -278,8 +278,8 @@ For each Performance reference build:
 | External pin mapping | Unchanged |
 | Additional GPIO requirements | None |
 | Performance counter register mapping | Defined |
-| New Performance implementation reports | Pending |
-| Current-build physical verification | Pending |
+| New Performance implementation reports | Completed |
+| Current-build physical verification | Passed — full applicable KATs |
 
 The XDC files remain unchanged during the Performance release preparation.
 

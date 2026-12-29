@@ -705,7 +705,7 @@ Current simulation results do not establish:
 - Physical board power consumption.
 - Side-channel resistance.
 
-New FPGA implementation reports and hardware verification are required for the current Performance reference build.
+FPGA implementation reports and functional hardware verification are complete on Basys3. The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware).
 
 ### Regression Requirements
 
@@ -744,4 +744,4 @@ Preserve the matching source revision, constraints, tool versions, implementatio
 **Target clock:** 100 MHz  
 **Git branch:** `performance`  
 **Reference implementation:** `basys3-basic-v1.1`  
-**Planned release:** `basys3-performance-v1.0`
+**Basys3 reference release:** `basys3-performance-v1.0`

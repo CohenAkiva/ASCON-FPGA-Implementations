@@ -512,7 +512,7 @@ The absence of reported CDC paths must not be interpreted as proof that all asyn
 
 Estimated on-chip power values are based on assumed switching activity and have low estimation confidence.
 
-Further verification requires hardware testing, external interface analysis, and representative switching-activity measurements.
+Functional hardware testing is complete. External interface analysis and representative switching-activity measurements remain separate investigations.
 
 ---
 
@@ -595,7 +595,7 @@ Successful bitstream generation is recorded in the build metadata.
 
 Binary artifact integrity and repository availability must be confirmed before publishing the reference release.
 
-Physical hardware verification of the newly generated bitstreams remains pending.
+The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware).
 
 See [Bitstream Archive](bitstreams/README.md) for programming instructions, provenance, and verification status.
 
@@ -625,7 +625,7 @@ The Performance implementation retains the external pin assignments of the Basic
 
 The software is designed to retrieve the exposed FPGA cycle counters and distinguish FPGA processing metrics from host-side transaction measurements.
 
-The updated scripts require syntax verification and physical hardware testing.
+The scripts executed successfully on the physical FPGA in the archived hardware campaigns.
 
 ### Software Dependencies
 
@@ -676,9 +676,9 @@ python3 software/decryption/test_ascon_decrypt_report.py \
 
 Use the actual verified revision identifier when recording hardware results.
 
-### Planned Hardware Test Coverage
+### Completed Hardware Test Coverage
 
-| Test | Planned cases |
+| Test | Successful cases |
 |---|---:|
 | Encryption KAT | 1,089 |
 | Valid authenticated decryption | 561 |
@@ -689,18 +689,18 @@ The decryption wrapper supports 561 of the 1,089 KAT vectors because of its 16-b
 
 The remaining 528 longer vectors are outside the current wrapper's supported scope and must not be counted as passing tests.
 
-### Historical Hardware Results
+### Recorded Hardware Results
 
-Earlier project records document:
+The archived physical hardware reports document:
 
 - 1,089 out of 1,089 passing encryption hardware tests.
 - 561 passing valid-tag decryption tests.
 - 561 passing corrupted-tag decryption tests.
 - 1,122 out of 1,122 passing individual decryption hardware tests.
 
-These historical results are not automatically attributed to the November 29, 2026 bitstreams.
+The archived results represent the tested configurations; independent programmed-file readback is not claimed.
 
-The current Performance reference builds require independent physical hardware verification.
+The full physical FPGA regressions passed: 1,089/1,089 encryption and 1,122/1,122 decryption/authentication tests (561 valid and 561 invalid TAG); hardware cycle counts and host times are archived. Each valid/invalid decryption pair has equal measured cycles in the tested cases. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware).
 
 See [Raspberry Pi Software](software/README.md) and [FPGA Constraints](constraints/README.md) for detailed instructions.
 
@@ -801,14 +801,14 @@ The project uses Git and GitHub to preserve independent implementation variants 
 | `basys3-original-baseline-v1.0` | Original project development baseline |
 | `basys3-basic-v1.0` | Initial simulation-verified Basic implementation |
 | `basys3-basic-v1.1` | Complete documented Basic reference implementation |
-| `basys3-performance-v1.0` | Planned Performance reference release |
-| `basys3-extended-decryption-v1.0` | Planned Extended Decryption reference release |
+| `basys3-performance-v1.0` | Archived Basys3 Performance reference release |
+| `basys3-extended-decryption-v1.0` | Archived Basys3 Extended Decryption reference release |
 
-The Performance reference release will preserve the documented RTL, simulation workflows, software, constraints, build scripts, implementation reports, and generated bitstreams.
+The Performance reference release preserves the documented RTL, simulation workflows, software, constraints, build scripts, implementation reports, and generated bitstreams.
 
-The release tag will be created after completing the final repository and artifact review.
+The Basys3 reference tag exists and is preserved; subsequent documentation and hardware results are maintained on the branch.
 
-Physical hardware verification may be completed subsequently and must be documented separately.
+The completed physical hardware KATs and measurements are archived separately from implementation reports.
 
 ### Tag Naming Convention
 
@@ -840,10 +840,10 @@ Physical hardware verification may be completed subsequently and must be documen
 | Basic versus Performance comparison | Completed |
 | Reference bitstream generation | Completed |
 | Binary artifact integrity verification | Pending confirmation |
-| Current-build hardware verification | Pending |
-| Current-build hardware performance measurements | Pending |
-| Final repository review | Pending |
-| Performance reference tag | Pending |
+| Current-build hardware verification | Full applicable physical KATs passed |
+| Current-build hardware performance measurements | Completed; archived cycle/host records |
+| Final repository review | Hardware results and documentation reviewed |
+| Performance reference tag | Available — `basys3-performance-v1.0` |
 
 ---
 
@@ -859,7 +859,7 @@ Physical hardware verification may be completed subsequently and must be documen
 - Estimated maximum clock frequencies require independent validation.
 - Vivado power estimates have low confidence and are not measured board power.
 - Historical hardware results require revision-specific provenance before being attributed to the current build.
-- The newly generated bitstreams require physical hardware verification.
+- Physical KAT campaigns passed within their documented functional scope.
 - Side-channel resistance and cryptographic security certification are outside the current verification scope.
 
 ---
@@ -872,9 +872,9 @@ Physical hardware verification may be completed subsequently and must be documen
 2. Verify Python script syntax and dependencies.
 3. Preserve the Performance reference release using a Git tag.
 4. Complete the clean-library simulation reproducibility review.
-5. Program the new bitstreams onto the Basys3 board.
-6. Execute the complete supported hardware KAT regressions.
-7. Collect FPGA and host-side performance measurements.
+5. Preserve the archived programming and hardware results.
+6. Full supported hardware KAT regressions completed.
+7. FPGA and host-side performance measurements archived.
 
 ### Architectural and Engineering Extensions
 
@@ -906,5 +906,5 @@ Physical hardware verification may be completed subsequently and must be documen
 **Git branch:** `performance`  
 **Reference implementation:** `basys3-basic-v1.1`  
 **Implementation status:** Encryption and decryption completed  
-**Current hardware verification:** Pending  
-**Planned release:** `basys3-performance-v1.0`
+**Current hardware verification:** Completed — full applicable physical KATs passed  
+**Basys3 reference release:** `basys3-performance-v1.0`

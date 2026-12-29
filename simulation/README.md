@@ -740,7 +740,7 @@ They do not independently establish:
 - Side-channel resistance.
 - Cryptographic security certification.
 
-The current Performance reference build requires separate synthesis, implementation, bitstream generation, and physical hardware verification.
+Separate synthesis, implementation, bitstream generation and physical functional verification have been completed for Basys3. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance/reports/decryption/hardware). The archived simulation results remain distinct from the hardware campaign.
 
 ---
 
@@ -765,4 +765,4 @@ The current Performance reference build requires separate synthesis, implementat
 **Nominal clock frequency:** 100 MHz  
 **Git branch:** `performance`  
 **Basic reference:** `basys3-basic-v1.1`  
-**Planned Performance release:** `basys3-performance-v1.0`
+**Basys3 Performance reference release:** `basys3-performance-v1.0`
