@@ -431,7 +431,7 @@ The repository separates project-level documentation from implementation-specifi
 
 Central project documentation, research objectives, architectural descriptions, comparative analysis, verification summaries, and development roadmap.
 
-[ASIC implementation appendix](appendices/asic-implementations/README.md): independent encryption cross-platform experiment with Shlomo Abrams; official corrected RTL, full RTL KAT transcript and archived Basys3 build. The separate reference implementation branches remain unchanged.
+[ASIC implementations — separate branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations): independent encryption cross-platform experiment with Shlomo Abrams, including official corrected RTL, Basic and Performance builds on Basys3 and DE10-Lite, and archived simulation and hardware results. The reference implementation branches remain unchanged.
 
 ### Implementation Branches
 

@@ -1,2 +1,0 @@
-count,ad_bytes,pt_bytes,passed,ct_ok,tag_ok,expected_ct,actual_ct,expected_tag,actual_tag,error
-529,0,16,True,True,True,e8c3deee246cc5eae3e872313897a2bb,e8c3deee246cc5eae3e872313897a2bb,9eaa915c9dd3245d77048f24d46d27a7,9eaa915c9dd3245d77048f24d46d27a7,

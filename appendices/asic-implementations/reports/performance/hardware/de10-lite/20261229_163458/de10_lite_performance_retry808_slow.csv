@@ -1,2 +1,0 @@
-count,ad_bytes,pt_bytes,passed,init_cycles,ad_cycles,pt_cycles,total_cycles,latency_ns,throughput_mbps,host_time_ms,host_throughput_mbps,core_init_active,core_ad_active,core_pt_active,core_total_active,core_active_latency_ns,clock_hz
-808,15,24,True,14,9,22,45,900.0,213.33333333333334,6142.139755,3.125946456097855e-05,12,8,20,40,800.0,50000000
