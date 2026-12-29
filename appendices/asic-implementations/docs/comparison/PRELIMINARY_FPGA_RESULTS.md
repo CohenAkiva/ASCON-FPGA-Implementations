@@ -16,9 +16,9 @@ Use the uninstrumented Basic encryption as the reference. The compact design is 
 | Estimated Fmax (MHz) | 125.82 | 164.02 | 109.33 | 89.03 |
 | Estimated total power (mW) | 112 | 104 | 151.52 | 137.70 |
 | RTL KAT | 1089 | 1089 | 1089 | 1089 |
-| Physical KAT | 1089 | 1089* | 1089 | Pending |
+| Physical KAT | 1089 | 1089* | 1089 | 1089* |
 
-* Compact Artix-7: [physical KAT reports](../../reports/encryption/basys3/20261227_104533/hardware/README.md) independently checked against all 1,089 vectors; exact loaded-file identity awaits operator evidence.
+* Compact [Artix-7](../../reports/encryption/basys3/20261227_104533/hardware/README.md) and [MAX 10](../../reports/encryption/de10-lite/20261227_113222/hardware/README.md) physical baseline KATs independently checked against all 1,089 vectors, with identical full CSV outputs; exact loaded-file SHA-256 not recorded for either.
 
 Sources: [Basic references](baseline.csv), [compact Artix-7 archive](../../reports/encryption/basys3/README.md), [compact MAX 10 archive](../../reports/encryption/de10-lite/README.md). Basys3 Fmax is derived from WNS at 100 MHz; MAX 10 Fmax is the Slow 85 C timing report estimate. Neither is measured. Native logic resources are not directly comparable between technologies. All power estimates are low confidence; Xilinx total dynamic power (40 to 32 mW) is not the same definition as Quartus core dynamic power (27.28 to 12.77 mW).
 
@@ -50,12 +50,12 @@ The separate [instrumented Basys3 hardware run](../../reports/performance/hardwa
 | Architecture | Artix-7 | MAX 10 | Sky130 | GF180 |
 |---|---|---|---|---|
 | FPGA-origin reference (Akiva) | Archived | Archived | GDS complete; 1 supplied golden vector passes | GDS complete; 1 supplied golden vector passes |
-| ASIC-origin compact (Shlomo) | Archived RTL/build; physical KAT 1089/1089* | Archived RTL/build | Historical RTL, GDS complete; five supplied cases pass | Historical RTL, GDS complete; five supplied cases pass |
+| ASIC-origin compact (Shlomo) | Archived RTL/build; physical KAT 1089/1089* | Archived RTL/build; physical KAT 1089/1089* | Historical RTL, GDS complete; five supplied cases pass | Historical RTL, GDS complete; five supplied cases pass |
 
 The [combined cross-technology comparison](CROSS_TECHNOLOGY_COMPARISON.md) now records both PDK pairs. The reference GF180 and Sky130 runs share identical bundled VHDL; both historical compact runs share identical older Verilog, not the corrected FPGA revision. GF180 targets 25 MHz and Sky130 50 MHz; neither paired set has worst-corner setup closure. Repeat with the corrected compact source and common full KAT, and distinguish post-layout estimates from fabricated-chip measurements.
 
 Priority measurements:
-1. Complete compact MAX 10 hardware KAT and Basys3 programmed-file provenance; on ASIC, shared functional verification and gate-level verification where available.
+1. Complete compact MAX 10 hardware cycle verification and exact programmed-file provenance on both FPGA boards; on ASIC, shared functional verification and gate-level verification where available.
 2. Compare latency/cycle counts between defined input-accept and tag-valid events, separating active core computation from wrapper and host I/O. Same AD/PT lengths and transaction protocol semantics; record 0, 1, 16, 32 and longer multi-block cases where supported.
 3. Report native-clock results and a common-target experiment (e.g. 25 MHz if feasible across all four technologies) with consistent clock/implementation settings within technology. A changed timing constraint alone is not a changed physical operating clock. Sweep target clocks/placement seeds to assess Fmax robustness.
 4. FPGA LUT/LE and FF counts and hierarchical costs; ASIC standard-cell area and GE normalized to the same library's NAND2, sequential/combinational area split, total die footprint separately. Compare relative changes within each platform rather than converting LUT to GE.
