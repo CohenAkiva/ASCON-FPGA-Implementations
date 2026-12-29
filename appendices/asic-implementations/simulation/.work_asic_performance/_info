@@ -1,0 +1,153 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations
+vascon_core
+Z1 !s110 1798377585
+!i10b 1
+!s100 _0F`RZYc8oImfUlPZc1Jg2
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I0ON3^0_^dEEP1SDR]Ji0a1
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z4 w1798359731
+8rtl/encryption/ascon_core.v
+Frtl/encryption/ascon_core.v
+!i122 1
+L0 2 248
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z6 !s108 1798377585.000000
+!s107 rtl/encryption/ascon_core.v|
+!s90 -reportprogress|300|-work|asic_performance_work|rtl/encryption/ascon_core.v|
+!i113 1
+Z7 o-work asic_performance_work
+Z8 tCvgOpt 0
+vascon_performance_monitor
+R1
+!i10b 1
+!s100 ;B3ek?7B9A0XzL[:@MBQm3
+R2
+I1?dJdBigC2cmlbc6K<bck2
+R3
+R0
+Z9 w1798377477
+8rtl/performance/ascon_performance_monitor.v
+Frtl/performance/ascon_performance_monitor.v
+!i122 3
+L0 6 61
+R5
+r1
+!s85 0
+31
+R6
+!s107 rtl/performance/ascon_performance_monitor.v|
+!s90 -reportprogress|300|-work|asic_performance_work|rtl/performance/ascon_performance_monitor.v|
+!i113 1
+R7
+R8
+vascon_round
+R1
+!i10b 1
+!s100 SUec2OE4>QY44LK=CBMPA2
+R2
+IP5T`<@?6V:i8ROh]PH>DJ2
+R3
+R0
+R4
+8rtl/common/ascon_round.v
+Frtl/common/ascon_round.v
+!i122 0
+L0 2 54
+R5
+r1
+!s85 0
+31
+!s108 1798377584.000000
+!s107 rtl/common/ascon_round.v|
+!s90 -reportprogress|300|-work|asic_performance_work|rtl/common/ascon_round.v|
+!i113 1
+R7
+R8
+vtb_asic_wrapper_performance
+DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+R1
+!i10b 1
+!s100 8oo86J;JXBKhV^Cj>HFYD3
+R2
+If6Oe]1P[B4GSQIWmRDgai1
+R3
+S1
+R0
+R9
+8simulation/encryption/tb_asic_wrapper_performance.sv
+Fsimulation/encryption/tb_asic_wrapper_performance.sv
+Fsimulation/encryption/kat_vectors_full.svh
+!i122 5
+L0 5 1470
+R5
+r1
+!s85 0
+31
+R6
+!s107 simulation/encryption/kat_vectors_full.svh|simulation/encryption/tb_asic_wrapper_performance.sv|
+!s90 -reportprogress|300|-sv|-work|asic_performance_work|+incdir+simulation/encryption|simulation/encryption/tb_asic_wrapper_performance.sv|
+!i113 1
+o-sv -work asic_performance_work
+!s92 -sv -work asic_performance_work +incdir+simulation/encryption
+R8
+vtt_um_ascon
+R1
+!i10b 1
+!s100 6F?@<28Z9Bgf<QN6`f9?e1
+R2
+IA0DW^Mk4Vh0K3?BW2Z[TW1
+R3
+R0
+R4
+8rtl/interfaces/tt_um_ascon.v
+Frtl/interfaces/tt_um_ascon.v
+!i122 2
+L0 44 190
+R5
+r1
+!s85 0
+31
+R6
+!s107 rtl/interfaces/tt_um_ascon.v|
+!s90 -reportprogress|300|-work|asic_performance_work|rtl/interfaces/tt_um_ascon.v|
+!i113 1
+R7
+R8
+vtt_um_ascon_performance
+R1
+!i10b 1
+!s100 `Dm22A<5IKci]H9m@lk]f0
+R2
+IN:9;:^@e8U_FZEcilLBo>1
+R3
+R0
+R9
+8rtl/performance/tt_um_ascon_performance.v
+Frtl/performance/tt_um_ascon_performance.v
+!i122 4
+L0 53 261
+R5
+r1
+!s85 0
+31
+R6
+!s107 rtl/performance/tt_um_ascon_performance.v|
+!s90 -reportprogress|300|-work|asic_performance_work|rtl/performance/tt_um_ascon_performance.v|
+!i113 1
+R7
+R8

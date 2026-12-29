@@ -1,0 +1,107 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations
+vascon_round
+!s110 1798355745
+!i10b 1
+!s100 0YT2KQ1cDkO5lS6lY68=P1
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IJXc]IfW`Xfo65Cbbl3U^M1
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1798355124
+8rtl/common/ascon_round.v
+Frtl/common/ascon_round.v
+!i122 0
+L0 2 56
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+!s108 1798355745.000000
+!s107 rtl/common/ascon_round.v|
+!s90 -reportprogress|300|-work|asic_nist_kat_work|rtl/common/ascon_round.v|
+!i113 1
+Z5 o-work asic_nist_kat_work
+Z6 tCvgOpt 0
+vencryption
+Z7 !s110 1798355746
+!i10b 1
+!s100 a<kkJ<Ve:8:kZ^1:^NS`11
+R1
+IbWgefS5G9aJIA6^0I0zfN0
+R2
+R0
+w1798355711
+8rtl/encryption/nist/ascon_encryption.v
+Frtl/encryption/nist/ascon_encryption.v
+!i122 1
+L0 7 265
+R4
+r1
+!s85 0
+31
+Z8 !s108 1798355746.000000
+!s107 rtl/encryption/nist/ascon_encryption.v|
+!s90 -reportprogress|300|-work|asic_nist_kat_work|rtl/encryption/nist/ascon_encryption.v|
+!i113 1
+R5
+R6
+vtb_asic_wrapper_full
+DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+R7
+!i10b 1
+!s100 bHYcMjdGBajoPGemIKi7d1
+R1
+IMlSMT;ZanYV?goY:OO3MD1
+R2
+S1
+R0
+R3
+8simulation/encryption/tb_asic_wrapper_full.sv
+Fsimulation/encryption/tb_asic_wrapper_full.sv
+Fsimulation/encryption/kat_vectors_full.svh
+!i122 3
+L0 5 1384
+R4
+r1
+!s85 0
+31
+R8
+!s107 simulation/encryption/kat_vectors_full.svh|simulation/encryption/tb_asic_wrapper_full.sv|
+!s90 -reportprogress|300|-sv|-work|asic_nist_kat_work|+incdir+simulation/encryption|simulation/encryption/tb_asic_wrapper_full.sv|
+!i113 1
+o-sv -work asic_nist_kat_work
+!s92 -sv -work asic_nist_kat_work +incdir+simulation/encryption
+R6
+vtt_um_ascon
+R7
+!i10b 1
+!s100 eX6RleL=oP>=_j^IN6@TT3
+R1
+Ii>4aM;WKDS7MZ1nmVFK]h2
+R2
+R0
+R3
+8rtl/interfaces/tt_um_ascon.v
+Frtl/interfaces/tt_um_ascon.v
+!i122 2
+L0 44 190
+R4
+r1
+!s85 0
+31
+R8
+!s107 rtl/interfaces/tt_um_ascon.v|
+!s90 -reportprogress|300|-work|asic_nist_kat_work|rtl/interfaces/tt_um_ascon.v|
+!i113 1
+R5
+R6

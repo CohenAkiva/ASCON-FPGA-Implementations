@@ -1,0 +1,107 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/FPGA_Projects/ASCON-FPGA-Implementations/appendices/asic-implementations
+vascon_core
+Z1 !s110 1798359769
+!i10b 1
+!s100 _0F`RZYc8oImfUlPZc1Jg2
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I<LNDSLlon7GCad3QB@EFF3
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z4 w1798359731
+8rtl/encryption/ascon_core.v
+Frtl/encryption/ascon_core.v
+!i122 1
+L0 2 248
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z6 !s108 1798359769.000000
+!s107 rtl/encryption/ascon_core.v|
+!s90 -reportprogress|300|-work|asic_shlomo_kat_work|rtl/encryption/ascon_core.v|
+!i113 1
+Z7 o-work asic_shlomo_kat_work
+Z8 tCvgOpt 0
+vascon_round
+R1
+!i10b 1
+!s100 SUec2OE4>QY44LK=CBMPA2
+R2
+I`P]ZE6Zf3=Hh@PY60:Y^@0
+R3
+R0
+R4
+8rtl/common/ascon_round.v
+Frtl/common/ascon_round.v
+!i122 0
+L0 2 54
+R5
+r1
+!s85 0
+31
+R6
+!s107 rtl/common/ascon_round.v|
+!s90 -reportprogress|300|-work|asic_shlomo_kat_work|rtl/common/ascon_round.v|
+!i113 1
+R7
+R8
+vtb_asic_wrapper_full
+DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+Z9 !s110 1798359770
+!i10b 1
+!s100 bHYcMjdGBajoPGemIKi7d1
+R2
+IQ22[hjVU_:3jkUBUA^;P`3
+R3
+S1
+R0
+w1798355124
+8simulation/encryption/tb_asic_wrapper_full.sv
+Fsimulation/encryption/tb_asic_wrapper_full.sv
+Fsimulation/encryption/kat_vectors_full.svh
+!i122 3
+L0 5 1384
+R5
+r1
+!s85 0
+31
+Z10 !s108 1798359770.000000
+!s107 simulation/encryption/kat_vectors_full.svh|simulation/encryption/tb_asic_wrapper_full.sv|
+!s90 -reportprogress|300|-sv|-work|asic_shlomo_kat_work|+incdir+simulation/encryption|simulation/encryption/tb_asic_wrapper_full.sv|
+!i113 1
+o-sv -work asic_shlomo_kat_work
+!s92 -sv -work asic_shlomo_kat_work +incdir+simulation/encryption
+R8
+vtt_um_ascon
+R9
+!i10b 1
+!s100 6F?@<28Z9Bgf<QN6`f9?e1
+R2
+IaiIj0zFP=<7k@F2??EeLm0
+R3
+R0
+R4
+8rtl/interfaces/tt_um_ascon.v
+Frtl/interfaces/tt_um_ascon.v
+!i122 2
+L0 44 190
+R5
+r1
+!s85 0
+31
+R10
+!s107 rtl/interfaces/tt_um_ascon.v|
+!s90 -reportprogress|300|-work|asic_shlomo_kat_work|rtl/interfaces/tt_um_ascon.v|
+!i113 1
+R7
+R8
