@@ -2,6 +2,14 @@
 
 Independent encryption-only research with Shlomo Abrams. This branch preserves the official compact RTL, the Basic and Performance FPGA implementations on Basys3 and DE10-Lite, and their verification and measurement results.
 
+## Authors and Contributions
+
+- **Shlomo Abrams** — Original ASIC-oriented ASCON architecture and RTL design.
+- **Akiva Cohen** — FPGA adaptation for Xilinx and Altera platforms, simulation, hardware verification, performance instrumentation, and experimental characterization of the ASIC-origin design.
+- **Joint research** — Comparative evaluation of both ASCON hardware architectures across FPGA and ASIC technologies.
+
+[Original ASIC source repository — Shlomo Abrams](https://github.com/ShlomoAbrams/ascon)
+
 **[Open the complete ASIC implementation appendix](appendices/asic-implementations/README.md)**
 
 | Section | Contents |
