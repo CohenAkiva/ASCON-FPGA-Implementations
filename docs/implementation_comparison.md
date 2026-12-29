@@ -390,7 +390,7 @@ The comparison applies to the evaluated Basic and Extended encryption artifacts.
 
 It does not establish that all future builds will produce identical configuration payloads.
 
-Physical hardware operation remains a separate verification activity.
+Physical hardware operation was verified separately; see the [completed verification summary](verification_summary.md).
 
 ---
 
@@ -794,11 +794,11 @@ The current comparison has the following limitations:
 - Maximum clock frequencies are analytical estimates.
 - Power values are low-confidence implementation-tool estimates.
 - Performance measurements are simulation-derived rather than physical end-to-end measurements.
-- Extended Decryption physical hardware verification remains pending.
+- Extended Decryption passed all 4,290 applicable hardware tests on each board (DE10-Lite across resumed runs).
 - Extended Decryption latency and throughput have not yet been quantitatively compared with the other variants.
 - The reported available slice count discrepancy remains unresolved.
 - The two-pass architecture relies on Trusted Replay.
-- Additional FPGA vendor implementations remain planned.
+- DE10-Lite comparison is complete in the Altera branches; further vendors are optional.
 
 These limitations define the scope within which the current experimental findings should be interpreted.
 
@@ -916,7 +916,7 @@ All six evaluated FPGA builds satisfy the specified 100 MHz timing constraints.
 
 The observed resource utilization leaves a substantial potential resource budget for future architectural extensions.
 
-The next research stages should focus on physical verification, controlled performance measurements, replay-integrity improvements, shared-engine architectures, and cross-platform FPGA evaluation.
+The completed physical KAT and Performance measurements support the comparative FPGA analysis. Further research may address replay integrity, shared engines, and additional controlled experiments.
 
 ---
 

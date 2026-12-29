@@ -44,15 +44,17 @@ The long-term objective is to understand the architectural trade-offs between fu
 
 ## 3. Implementation Variants
 
-The repository maintains three independent Basys 3 implementation variants.
+The repository maintains three implementation variants on both Basys 3 (Artix-7) and DE10-Lite (MAX 10). Extended reuses Basic encryption; each platform has five unique reference hardware configurations.
 
-Each variant contains its own RTL source files, simulation environment, hardware constraints, host software, build scripts, implementation reports, bitstreams, and technical documentation.
+Each implementation branch contains its RTL, simulation, board constraints, host software, build scripts, implementation reports, bitstreams and hardware-test evidence. Extended encryption reuses the corresponding Basic branch.
 
 | Implementation | Primary Objective | Branch | Version |
 |---|---|---|---|
 | Basic | Functional reference architecture | [basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic) | [v1.1](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1) |
 | Performance | Hardware performance instrumentation | [performance](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/performance) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0) |
 | Extended Decryption | Multi-block authenticated decryption | [extended-decryption](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/extended-decryption) | [v1.0](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0) |
+
+Additional DE10-Lite implementations: [Basic](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/altera-basic), [Performance](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/altera-performance), [Extended Decryption](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/altera-extended-decryption).
 
 The `main` branch serves as the central project documentation and comparative research hub.
 
@@ -253,7 +255,7 @@ Hardware-enforced replay integrity remains a future research objective.
 
 ## 7. Comparative FPGA Implementation Results
 
-All six evaluated builds were implemented using Vivado 2024.1, the same FPGA device, and a 100 MHz clock constraint.
+The Basys3 comparison below contains six logical rows (five unique configurations, as Extended encryption reuses Basic), implemented using Vivado 2024.1 at 100 MHz. The DE10-Lite results use Quartus at 50 MHz and are archived in their corresponding branches.
 
 The following results were obtained from the archived post-route implementation reports.
 
@@ -285,9 +287,9 @@ The following results were obtained from the archived post-route implementation 
 | Performance | +2.533 ns | +2.543 ns |
 | Extended | +2.052 ns | +2.595 ns |
 
-All six builds satisfy the reported user-specified timing constraints at the 100 MHz target frequency.
+All five unique Basys3 builds satisfy the reported user-specified internal timing constraints at the 100 MHz target frequency.
 
-Total Negative Slack (TNS) and Total Hold Slack (THS) are zero for all six builds.
+Total Negative Slack (TNS) and Total Hold Slack (THS) are zero for these builds.
 
 These results do not establish complete external GPIO timing sign-off or independently measured maximum operating frequencies.
 
@@ -391,11 +393,7 @@ The project employs multiple complementary verification methods.
 
 ### Physical Hardware Verification
 
-The original Basys 3 baseline includes recorded Raspberry Pi and FPGA hardware verification results.
-
-These historical results must be distinguished from the validation status of the subsequently reorganized implementation variants.
-
-The current implementation versions require release-specific physical hardware verification.
+The complete applicable physical KAT suites passed on both boards: 1,089 Basic encryption cases, 1,122 Basic decryption/authentication tests, 1,089 Performance encryption cases, 1,122 Performance decryption/authentication tests and 4,290 Extended decryption cases per board. Extended encryption reuses the tested Basic design. The DE10-Lite Extended campaign completed across resumed runs. Both compact ASIC-origin FPGA baseline and instrumented encryption configurations passed all 1,089 distinct vectors per board. See the [verification summary](docs/verification_summary.md) for original logs, scope and measured cycle statistics.
 
 ---
 
@@ -475,15 +473,15 @@ Historical source files, verification results, and development artifacts remain 
 | Extended two-pass decryption | Implemented |
 | Comparative FPGA resource analysis | Completed for current builds |
 | Comparative timing analysis | Completed for current builds |
-| Release-specific physical hardware verification | Pending |
-| End-to-end performance measurements | Pending |
+| Physical hardware KAT verification | Completed on both FPGA boards |
+| Performance cycle and host-time measurements | Completed for Performance variants |
 | Physical power and energy measurements | Planned |
 | Hardware-enforced replay integrity | Planned |
 | Unified encryption/decryption engine | Planned |
 | Combined separate-engine architecture | Planned |
-| Intel / Altera FPGA implementation | Planned |
+| Intel / Altera FPGA implementation | Completed — DE10-Lite |
 | Additional FPGA vendor implementation | Planned |
-| Cross-platform architectural comparison | Planned |
+| Cross-platform architectural comparison | FPGA experiments completed; ASIC timing closure/full common KAT pending |
 
 Future investigations will evaluate hardware reuse, parallelism, resource sharing, processing efficiency, security properties, and portability.
 
@@ -494,12 +492,12 @@ Future investigations will evaluate hardware reuse, parallelism, resource sharin
 - The current implementation variants use separate encryption and decryption FPGA builds.
 - Basic and Performance decryption wrappers are limited to 16 ciphertext bytes per transaction.
 - Extended Decryption relies on a Trusted Replay assumption.
-- Physical validation of the current implementation versions remains pending.
+- Physical KAT acceptance is complete within the tested scope; it is not formal security certification or complete interface sign-off.
 - Complete external GPIO timing constraints and characterization remain pending.
 - Archived power estimates are not physical measurements.
 - Simulation-derived processing latency does not include host communication overhead.
 - Release-specific simulation transcript archiving remains incomplete.
-- Additional FPGA platform implementations have not yet been completed.
+- DE10-Lite implementation is complete; a third FPGA vendor is outside the current completed experiments.
 
 ---
 
@@ -513,7 +511,7 @@ Future investigations will evaluate hardware reuse, parallelism, resource sharin
 | [Project Overview](docs/project_overview.md) | Research objectives, scope, and methodology |
 | [ASCON Architecture](docs/ascon_architecture.md) | Cryptographic architecture and hardware organization |
 | [Implementation Comparison](docs/implementation_comparison.md) | Comparative engineering analysis |
-| [Verification Summary](docs/verification_summary.md) | Verification status and hardware testing plan |
+| [Verification Summary](docs/verification_summary.md) | Completed hardware results and verification scope |
 | [Development Environment](docs/development_environment.md) | Development tools and reproducibility |
 | [Research Roadmap](docs/roadmap.md) | Planned research and development activities |
 | [FPGA Platforms](boards/README.md) | Hardware platform documentation |
@@ -541,7 +539,7 @@ The three current implementation variants provide a foundation for studying func
 
 The development methodology emphasizes reproducible builds, structured verification, independent implementation variants, documented engineering results, and explicit identification of security and verification limitations.
 
-The next research stages will focus on physical validation, architectural optimization, combined encryption/decryption engines, and comparative implementation across additional FPGA platforms.
+The FPGA experimental stage is complete for the tested configurations. Current research focuses on interpreting the paired architecture results and preparing the joint paper; ASIC timing closure and further system-level investigations are separate activities.
 
 ---
 

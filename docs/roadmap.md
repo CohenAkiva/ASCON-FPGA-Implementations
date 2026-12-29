@@ -10,16 +10,16 @@ The roadmap is a living document and will be updated according to experimental f
 
 ## 2. Current Development Status
 
-The project has established three implementation variants on the Digilent Basys 3 platform:
+The project has established three implementation variants on Basys3 and DE10-Lite:
 
 - [x] Basic encryption and decryption architecture.
 - [x] Performance measurement architecture.
 - [x] Extended two-pass decryption architecture.
-- [x] FPGA synthesis and implementation of all six configurations.
+- [x] FPGA synthesis and implementation of five unique reference configurations per board (Extended encryption reuses Basic).
 - [x] Bitstream generation.
 - [x] Preliminary comparative engineering analysis.
 - [x] Implementation-specific version management.
-- [ ] Complete physical verification of the current implementation versions.
+- [x] Complete physical verification of the current implementation versions.
 
 The current implementations provide the experimental foundation for subsequent research stages.
 
@@ -27,19 +27,19 @@ The current implementations provide the experimental foundation for subsequent r
 
 ## 3. Stage 1 — Physical Hardware Verification
 
-**Priority: Immediate**
+**Status: Completed on both FPGA boards**
 
 Objectives:
 
-- [ ] Validate Basic encryption.
-- [ ] Validate Basic decryption.
-- [ ] Validate Performance encryption.
-- [ ] Validate Performance decryption.
-- [ ] Validate Extended encryption.
-- [ ] Validate Extended decryption.
-- [ ] Execute applicable positive and negative test vectors.
-- [ ] Verify Raspberry Pi communication.
-- [ ] Archive physical verification results.
+- [x] Validate Basic encryption.
+- [x] Validate Basic decryption.
+- [x] Validate Performance encryption.
+- [x] Validate Performance decryption.
+- [x] Reuse validated Basic encryption for Extended.
+- [x] Validate Extended decryption.
+- [x] Execute applicable positive and negative test vectors.
+- [x] Verify Raspberry Pi communication.
+- [x] Archive physical verification results.
 
 Expected outcome:
 
@@ -53,11 +53,11 @@ Detailed test requirements are maintained in the [Verification Summary](verifica
 
 Objectives:
 
-- [ ] Validate hardware cycle counters.
-- [ ] Compare simulation and hardware cycle measurements.
-- [ ] Measure cryptographic processing latency.
-- [ ] Measure end-to-end transaction latency.
-- [ ] Evaluate effective payload throughput.
+- [x] Validate hardware cycle counters.
+- [x] Compare simulation and hardware cycle measurements.
+- [x] Measure cryptographic processing latency.
+- [x] Measure end-to-end transaction latency.
+- [x] Evaluate effective payload throughput.
 - [ ] Characterize GPIO communication overhead.
 - [ ] Evaluate the processing overhead of two-pass decryption.
 - [ ] Update the comparative engineering analysis.
@@ -128,18 +128,18 @@ Extend the project to additional FPGA platforms.
 | Platform | Status |
 |---|---|
 | AMD/Xilinx Artix-7 — Basys 3 | Current reference platform |
-| Intel/Altera FPGA | Planned |
+| Intel/Altera MAX 10 — DE10-Lite | Implemented and hardware verified |
 | Additional FPGA vendor | Planned |
 
 ### Research Objectives
 
-- [ ] Select additional FPGA devices and development boards.
-- [ ] Establish the corresponding development environments.
-- [ ] Evaluate VHDL source portability.
-- [ ] Adapt platform-specific constraints.
-- [ ] Implement equivalent cryptographic architectures.
-- [ ] Perform functional verification.
-- [ ] Compare implementation results across FPGA families.
+- [x] Select additional FPGA devices and development boards.
+- [x] Establish the corresponding development environments.
+- [x] Evaluate VHDL source portability.
+- [x] Adapt platform-specific constraints.
+- [x] Implement equivalent cryptographic architectures.
+- [x] Perform functional verification.
+- [x] Compare implementation results across FPGA families.
 
 ### Comparison Metrics
 
@@ -162,15 +162,15 @@ Cross-platform comparisons must account for differences in FPGA logic-cell organ
 
 Following the completion of the relevant experimental stages:
 
-- [ ] Consolidate verification results.
-- [ ] Consolidate implementation reports.
+- [x] Consolidate verification results.
+- [x] Consolidate implementation reports.
 - [ ] Update comparative engineering analysis.
 - [ ] Evaluate the original research questions.
 - [ ] Document architectural decisions and trade-offs.
 - [ ] Document experimental limitations.
 - [ ] Prepare final project conclusions.
 - [ ] Prepare the final academic project report.
-- [ ] Preserve reproducible implementation versions.
+- [x] Preserve reproducible implementation versions.
 
 ---
 
@@ -205,9 +205,7 @@ Documentation should support engineering development without unnecessarily delay
 
 ## 11. Current Priority
 
-The immediate project priority is physical hardware verification of the current Basys 3 implementation variants.
-
-Subsequent architectural development will be guided by the results of these experiments.
+The FPGA physical experiments and cycle measurements are complete. The immediate priority is the joint architecture-comparison paper, alongside Shlomo's common ASIC KAT and timing-closure work. Further FPGA development is not required for this paper.
 
 ---
 

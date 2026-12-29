@@ -1,207 +1,42 @@
 # ASCON FPGA Implementations — Verification Summary
 
-## 1. Purpose
+**Status: FPGA functional validation complete for the tested configurations and KAT scope.** Results are archived on the individual implementation branches. The reference VHDL implements ASCON-AEAD128; the independent compact encryption architecture is maintained on the [ASIC implementations branch](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations).
 
-This document summarizes the current verification status of the ASCON FPGA implementations and defines the remaining physical hardware verification activities.
+## Physical hardware results
 
-It is maintained as a living document and will be updated following additional experimental work.
+Both the Digilent Basys3 (Artix-7, 100 MHz) and Terasic DE10-Lite (MAX 10, 50 MHz) were tested via Raspberry Pi 5 GPIO.
 
----
+| Configuration | Basys3 | DE10-Lite |
+|---|---|---|
+| Reference Basic encryption | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/basic/reports/encryption/hardware/basic_encryption_full_1089.txt) | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/altera-basic/reports/encryption/hardware/basic_encryption_full_1089.txt) |
+| Reference Basic decryption | [1,122/1,122 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/basic/reports/decryption/hardware/basic_decryption_full_1122.txt) | [1,122/1,122 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/altera-basic/reports/decryption/hardware/basic_decryption_full_1122.txt) |
+| Reference Performance encryption | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/performance/reports/encryption/hardware/performance_encryption_full_1089%281%29.txt) | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/altera-performance/reports/encryption/hardware/performance_encryption_full_1089.txt) |
+| Reference Performance decryption | [1,122/1,122 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/performance/reports/decryption/hardware/performance_decryption_full_1122.txt) | [1,122/1,122 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/altera-performance/reports/decryption/hardware/performance_decryption_full_1122.txt) |
+| Extended two-pass decryption | [4,290/4,290 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/blob/extended-decryption/reports/decryption/hardware/extended_decryption_full_4290.txt) | [4,290/4,290 distinct PASS across runs](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/altera-extended-decryption/reports/decryption/hardware) |
+| Compact uninstrumented encryption | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations/appendices/asic-implementations/reports/encryption/basys3/20261227_104533/hardware) | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations/appendices/asic-implementations/reports/encryption/de10-lite/20261227_113222/hardware) |
+| Compact measured encryption | [1,089/1,089 PASS](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations/appendices/asic-implementations/reports/performance/hardware/basys3/20261228_151422) | [1,089/1,089 distinct PASS across runs](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations/appendices/asic-implementations/reports/performance/hardware/de10-lite/20261229_163458) |
 
-## 2. Verification Levels
+Basic and Performance decryption support ciphertext lengths up to 16 bytes, giving 561 eligible vectors; both valid and corrupted TAG tests pass, with plaintext released only on valid authentication. Extended decryption covers all 1,089 length combinations: 1,089 positive, 1,089 invalid TAG, 1,056 invalid CT, 1,056 invalid AD. Extended encryption is identical to Basic and is not duplicated or double-counted. DE10-Lite's Extended and compact Performance campaigns completed coverage across resumed runs/retries; their original failure records are preserved, not represented as uninterrupted zero-failure runs.
 
-The project uses the following verification levels:
+## Hardware performance and evidence
 
-| Level | Verification Method |
-|---|---|
-| Algorithm | Official Known Answer Tests (KATs) |
-| RTL | ModelSim simulation and automated testbenches |
-| Integration | Wrapper and cryptographic core verification |
-| Security | Authentication failure and plaintext-release tests |
-| Software | Python protocol and communication tests |
-| Implementation | Vivado synthesis, timing, DRC, and bitstream generation |
-| Hardware | Physical FPGA testing using Raspberry Pi 5 |
-| Performance | Processing cycles, latency, throughput, and communication overhead |
+For the 1,089-vector encryption workload (17,424 payload bytes):
 
----
+| Architecture | Total command processing cycles | Mean cycles | Payload throughput at 100 MHz | Payload throughput at 50 MHz |
+|---|---:|---:|---:|---:|
+| Reference Performance | 65,043 | 59.73 | 214.31 Mbit/s | 107.15 Mbit/s |
+| Compact Performance | 49,632 | 45.58 | 280.85 Mbit/s | 140.43 Mbit/s |
 
-## 3. Current Implementation Status
+The physical records agree across both FPGA boards for each architecture. The compact design uses 23.7% fewer recorded command cycles for this workload, corresponding to 31.1% greater cycle-derived payload throughput at the same clock. Counters exclude host transfer and idle intervals; instrumentation is separate from the uninstrumented resource baseline. The 561 reference Performance decryption pairs on each FPGA have equal valid/invalid TAG cycle counts, not a proof of constant-time behavior.
 
-| Implementation | Operation | FPGA Implementation | Bitstream | Current Hardware Validation |
-|---|---|---|---|---|
-| Basic | Encryption | Completed | Available | Pending confirmation |
-| Basic | Decryption | Completed | Available | Pending confirmation |
-| Performance | Encryption | Completed | Available | Pending |
-| Performance | Decryption | Completed | Available | Pending |
-| Extended | Encryption | Completed | Available | Pending |
-| Extended | Decryption | Completed | Available | Pending |
+## Verification scope and remaining research
 
-Historical hardware verification results are preserved in the original baseline version.
+- Functional KAT acceptance, successful GPIO operation and the recorded cycle measurements are completed, not awaiting physical testing.
+- Raw logs and bitstreams remain in their dedicated branches. The archive and operator evidence identify the tested configurations; independent programmed-file readback is not claimed.
+- Internal timing reports and tool-estimated Fmax/power are not directly measured maximum frequency, board power or complete GPIO/CDC/reset sign-off.
+- Extended decryption requires trusted identical replay; hardware-enforced replay integrity, formal security and side-channel/fault resistance are not established.
+- ASIC post-layout runs are not fabricated-chip tests. Matched full ASIC KAT coverage and timing closure remain separate research tasks.
 
-These results must not automatically be attributed to subsequent implementation revisions.
-
-Release-specific simulation results and verification transcripts will be consolidated as part of the next verification stage.
-
----
-
-## 4. Physical Hardware Verification Plan
-
-### 4.1 Basic Encryption
-
-- [ ] Program the FPGA using the archived bitstream.
-- [ ] Verify Raspberry Pi communication.
-- [ ] Verify register access and transaction control.
-- [ ] Execute the complete applicable encryption KAT suite.
-- [ ] Record and archive the results.
-
-### 4.2 Basic Decryption
-
-- [ ] Program the FPGA using the archived bitstream.
-- [ ] Execute all supported positive KAT vectors.
-- [ ] Execute negative authentication tests.
-- [ ] Verify plaintext-release behavior.
-- [ ] Document the 16-byte ciphertext limitation.
-- [ ] Record and archive the results.
-
-### 4.3 Performance Encryption
-
-- [ ] Repeat the functional encryption tests.
-- [ ] Verify LAST_CYCLES register access.
-- [ ] Verify TOTAL_CYCLES register access.
-- [ ] Compare hardware cycle counts with simulation results.
-- [ ] Measure end-to-end transaction latency.
-- [ ] Record and archive the results.
-
-### 4.4 Performance Decryption
-
-- [ ] Repeat the supported functional decryption tests.
-- [ ] Execute negative authentication tests.
-- [ ] Verify hardware performance counters.
-- [ ] Compare hardware cycle counts with simulation results.
-- [ ] Measure end-to-end transaction latency.
-- [ ] Record and archive the results.
-
-### 4.5 Extended Encryption
-
-- [ ] Program the FPGA using the archived bitstream.
-- [ ] Execute the complete applicable encryption KAT suite.
-- [ ] Compare the results with Basic encryption.
-- [ ] Record and archive the results.
-
-### 4.6 Extended Decryption
-
-- [ ] Verify the complete two-pass transaction protocol.
-- [ ] Execute the complete applicable decryption KAT suite.
-- [ ] Verify empty ciphertext processing.
-- [ ] Verify partial-block processing.
-- [ ] Verify full-block processing.
-- [ ] Verify multi-block ciphertext processing.
-- [ ] Verify multi-block associated-data processing.
-- [ ] Execute negative authentication tests.
-- [ ] Verify that plaintext is not accessible during the verification pass.
-- [ ] Verify rejection of unauthorized release requests.
-- [ ] Verify transaction reset and recovery.
-- [ ] Test messages exceeding the lengths covered by the KAT suite.
-- [ ] Record and archive the results.
-
-The two-pass protocol must be evaluated under the documented Trusted Replay assumption.
-
----
-
-## 5. Hardware Performance Measurements
-
-The following measurements are planned:
-
-- FPGA processing cycle counts.
-- Cryptographic processing latency.
-- End-to-end transaction latency.
-- Effective payload throughput.
-- Raspberry Pi communication overhead.
-- Two-pass decryption processing overhead.
-
-The current Extended Decryption variant does not include dedicated hardware performance counters.
-
-A separately identified instrumented implementation may be required for direct cycle-level measurement of the two-pass protocol.
-
-Simulation-derived results and physical measurements must be reported separately.
-
----
-
-## 6. Experimental Result Recording
-
-Each physical hardware verification session should record:
-
-| Field | Description |
-|---|---|
-| Implementation | Basic, Performance, or Extended |
-| Operation | Encryption or decryption |
-| Version tag | Tested implementation version |
-| Source revision | Git commit identifier |
-| Bitstream checksum | SHA-256 |
-| Host software revision | Tested Python implementation |
-| FPGA board | Hardware platform |
-| Clock frequency | Configured operating frequency |
-| Test date | Verification date |
-| Executed tests | Number of executed tests |
-| Passed tests | Number of successful tests |
-| Failed tests | Number of unsuccessful tests |
-| Skipped tests | Number and reason for skipped tests |
-| Execution time | Recorded test duration |
-| Observations | Additional experimental findings |
-
-Raw verification logs should be preserved in the corresponding implementation branch.
-
-The main branch should contain consolidated summaries and references to the original experimental evidence.
-
----
-
-## 7. Acceptance Criteria
-
-A hardware implementation may be considered functionally verified within the tested scope when:
-
-- All applicable positive test vectors pass.
-- Negative authentication tests produce the expected rejection behavior.
-- Plaintext-release behavior matches the documented architecture.
-- No unexpected communication or transaction errors occur.
-- The tested bitstream and host software revisions are identified.
-- Verification results are recorded and reproducible.
-
-Functional verification does not constitute formal cryptographic security certification.
-
----
-
-## 8. Verification Limitations
-
-The current verification scope does not establish:
-
-- Resistance to side-channel attacks.
-- Resistance to fault-injection attacks.
-- Hardware-enforced replay integrity.
-- Complete external GPIO timing sign-off.
-- Maximum physically achievable clock frequency.
-- Physically measured power and energy consumption.
-
-These topics require additional dedicated investigation.
-
----
-
-## 9. Verification Sources
-
-- [Original Baseline](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-original-baseline-v1.0)
-- [Basic Implementation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-basic-v1.1)
-- [Performance Implementation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-performance-v1.0)
-- [Extended Decryption Implementation](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basys3-extended-decryption-v1.0)
-
----
-
-## 10. Document Status
-
-Preliminary verification summary and physical hardware verification plan.
-
-Final experimental conclusions will be added following the completion of the planned hardware tests.
-
----
+See the [architecture and technology comparison](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/asic-implementations/appendices/asic-implementations/docs/comparison) and the corresponding FPGA branch reports for detailed evidence.
 
 [Return to Technical Documentation](README.md)
-
-[Return to Project README](../README.md)

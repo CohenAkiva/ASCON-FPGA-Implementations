@@ -13,10 +13,10 @@ Additional FPGA platforms will be introduced during subsequent research stages.
 | Platform | Manufacturer | Status |
 |---|---|---|
 | [Digilent Basys 3](basys3.md) | AMD/Xilinx FPGA | Current reference platform |
-| Future FPGA platform | Intel/Altera | Planned |
+| Terasic DE10-Lite | Intel/Altera MAX 10 | Implemented and hardware verified |
 | Additional FPGA platform | To be determined | Planned |
 
-The specific devices and development boards for future platforms have not yet been finalized.
+The two completed FPGA platforms are Basys3 and DE10-Lite; any further board is outside the current experiment.
 
 ## 3. Platform Documentation
 

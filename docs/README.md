@@ -133,7 +133,7 @@ See the [FPGA Platforms Documentation](../boards/README.md).
 
 The initial platform is the Digilent Basys 3 development board, based on the Xilinx Artix-7 FPGA family.
 
-Additional FPGA platforms and cross-vendor comparisons remain planned research activities.
+The DE10-Lite port and cross-vendor FPGA experiments are complete; further vendors remain optional research.
 
 ---
 
@@ -143,7 +143,7 @@ This documentation is maintained as part of an active engineering research proje
 
 The current Basys 3 implementation variants have completed FPGA synthesis, implementation, and bitstream generation.
 
-Physical validation of the current implementation versions, complete external interface timing characterization, additional performance measurements, and further architectural investigations remain ongoing or planned activities.
+Physical KAT verification and Performance measurements are complete on both boards. Complete interface timing characterization and further architectural investigations are outside the completed functional scope.
 
 The documentation will be updated as new experimental results become available.
 
