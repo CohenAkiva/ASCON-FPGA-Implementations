@@ -166,13 +166,13 @@ The bitstreams are stored separately in the [bitstreams directory](../bitstreams
 | Implementation reports | Available | Available |
 | Bitstream file availability | Confirmed | Confirmed |
 | External interface timing review | Pending | Pending |
-| Physical FPGA programming | Pending | Pending |
-| Raspberry Pi functional testing | Pending | Pending |
+| Physical FPGA programming | Completed | Completed |
+| Raspberry Pi functional testing | 1,089/1,089 PASS | 1,122/1,122 PASS |
 | Physical power measurement | Pending | Pending |
 
 Both implementations provide a documented reference baseline for subsequent architectural and performance comparisons.
 
-Physical hardware verification remains pending. Successful synthesis, implementation, and bitstream availability do not independently establish hardware-level functional correctness.
+The full physical FPGA regression passed: 1,089/1,089 encryption KATs and 1,122/1,122 decryption/authentication tests (561 valid-tag and 561 invalid-tag cases). No failures in either full regression. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/decryption/hardware). Functional results do not establish exact independent bitstream readback, formal cryptographic security, full external timing or measured power.
 
 Preserve this baseline for later comparisons with Performance and Extended Decryption.
 

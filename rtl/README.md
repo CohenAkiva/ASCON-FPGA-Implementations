@@ -214,6 +214,6 @@ Its main objectives are:
 
 Functional simulations have been successfully completed using ModelSim 2020.1.
 
-Synthesis, implementation, timing analysis, resource utilization analysis, and physical hardware verification of the current Basic branch remain pending.
+Synthesis, implementation, internal timing, resource analysis, and physical functional verification are complete. The full physical FPGA regression passed: 1,089/1,089 encryption KATs and 1,122/1,122 decryption/authentication tests (561 valid-tag and 561 invalid-tag cases). No failures in either full regression. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/decryption/hardware).
 
 See the repository root README for the overall verification status.

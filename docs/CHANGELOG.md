@@ -1,5 +1,7 @@
 ## basys3-extended-decryption-v1.0 — 2026-12-01
 
+> **Current branch status:** Full physical KAT regression passed (1,089 encryption and 1,122 decryption/authentication tests). See [reports](../reports/README.md). Dated entries below describe historical milestones.
+
 **Branch:** `extended-decryption`
 
 **Platform:** Digilent Basys3 — Xilinx Artix-7

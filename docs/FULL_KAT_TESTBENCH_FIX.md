@@ -10,4 +10,4 @@ Run from the project root in ModelSim:
 
     do simulation/encryption/run_v2_full.do
 
-This ZIP is not yet verified by ModelSim/Vivado in this environment.
+This is a historical testbench-fix note. The later branch has completed simulation and physical KAT verification; see the [current reports](../reports/README.md). The original ZIP itself is a historical artifact.

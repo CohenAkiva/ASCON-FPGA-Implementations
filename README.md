@@ -268,7 +268,7 @@ Python scripts are provided for GPIO communication, encryption verification, aut
 
 The software uses the `gpiozero` library with the LGPIO pin factory for Raspberry Pi 5 compatibility.
 
-Physical verification of the current Basic builds remains pending.
+The full physical FPGA regression passed: 1,089/1,089 encryption KATs and 1,122/1,122 decryption/authentication tests (561 valid-tag and 561 invalid-tag cases). No failures in either full regression. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/decryption/hardware).
 
 See:
 
@@ -304,7 +304,7 @@ The Basic branch serves as the reference for evaluating the resource and timing 
 | Internal timing at 100 MHz | Passed |
 | Implementation report analysis | Completed |
 | External interface timing and CDC review | Pending |
-| Raspberry Pi hardware verification | Pending |
+| Raspberry Pi hardware verification | Passed — complete applicable KATs |
 | Physical power measurements | Pending |
 
 ## 13. Future Development
@@ -317,8 +317,7 @@ Planned development includes:
 - High-fanout control signal optimization.
 - Critical path optimization.
 - Improved power estimation using switching activity.
-- Physical hardware verification.
-- Implementation on additional FPGA platforms.
+- DE10-Lite implementation completed (see `altera-basic`).
 - Cross-platform resource and performance comparison.
 
 ## 14. Documentation

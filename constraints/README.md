@@ -185,7 +185,7 @@ The communication protocol therefore requires the Raspberry Pi to establish stab
 
 The Python communication scripts implement settling and strobe delays for this purpose.
 
-The synchronization architecture must be reviewed through Vivado CDC analysis and physical hardware testing.
+The GPIO protocol passed functional hardware tests. Complete CDC and external interface timing analysis remain separate engineering reviews.
 
 ## 10. Timing Constraint Scope
 
@@ -276,14 +276,14 @@ A successful bitstream generation does not necessarily imply that all timing req
 | FPGA pin assignment consistency | Reviewed |
 | Raspberry Pi GPIO mapping consistency | Reviewed |
 | Internal clock constraint definition | Completed |
-| Vivado synthesis | Pending |
-| Vivado implementation | Pending |
-| Post-route timing verification | Pending |
+| Vivado synthesis | Completed — archived reports |
+| Vivado implementation | Completed — archived reports |
+| Post-route timing verification | Completed — archived reports |
 | Timing constraint coverage review | Pending |
 | CDC analysis | Pending |
-| Design rule checks | Pending |
-| Bitstream generation | Pending |
-| Physical hardware verification | Pending |
+| Design rule checks | Completed — archived reports |
+| Bitstream generation | Completed — archived reports |
+| Physical hardware verification | Passed — full applicable KATs |
 
 The actual implementation results will be documented after completing the Vivado build process.
 

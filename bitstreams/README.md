@@ -6,8 +6,8 @@ These bitstreams target the Digilent Basys3 board, Artix-7 `xc7a35tcpg236-1`, us
 
 | Direction | Reference Bitstream Path | Status |
 |---|---|---|
-| Encryption | `encryption/20261124_163808/ascon_basic_encrypt.bit` | Confirmed in repository; hardware test pending |
-| Decryption | `decryption/20261124_165115/ascon_basic_decrypt.bit` | Confirmed in repository; hardware test pending |
+| Encryption | `encryption/20261124_163808/ascon_basic_encrypt.bit` | Archived; functional hardware KAT passed |
+| Decryption | `decryption/20261124_165115/ascon_basic_decrypt.bit` | Archived; functional hardware KAT passed |
 
 ### Bitstream File Verification
 
@@ -16,8 +16,8 @@ These bitstreams target the Digilent Basys3 board, Artix-7 `xc7a35tcpg236-1`, us
 | Build ID | 20261124_163808 | 20261124_165115 |
 | File size | 2,192,115 bytes | 2,192,115 bytes |
 | GitHub availability | Confirmed | Confirmed |
-| Physical programming test | Pending | Pending |
-| Hardware functional verification | Pending | Pending |
+| Physical programming test | Completed | Completed |
+| Hardware functional verification | 1,089/1,089 PASS | 1,122/1,122 PASS |
 
 Both bitstream files have been verified to exist in the GitHub repository and are non-empty.
 

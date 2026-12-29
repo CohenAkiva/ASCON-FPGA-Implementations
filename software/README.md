@@ -388,15 +388,15 @@ The test scripts and reports are intended for verification using public KAT data
 | Static register-map compatibility review | Completed |
 | GPIO pin mapping review | Completed |
 | Encryption and decryption XDC comparison | Completed |
-| Raspberry Pi 5 software execution | Pending |
-| Physical GPIO communication verification | Pending |
-| Encryption hardware KAT verification | Pending |
-| Decryption hardware KAT verification | Pending |
-| Negative authentication hardware verification | Pending |
+| Raspberry Pi 5 software execution | Passed |
+| Physical GPIO communication verification | Passed |
+| Encryption hardware KAT verification | Passed |
+| Decryption hardware KAT verification | Passed |
+| Negative authentication hardware verification | Passed |
 
 The Python scripts have been adapted to the Basic hardware architecture.
 
-Physical verification of the current Basic branch must be completed before the software is considered hardware-validated.
+The full physical FPGA regression passed: 1,089/1,089 encryption KATs and 1,122/1,122 decryption/authentication tests (561 valid-tag and 561 invalid-tag cases). No failures in either full regression. See the [encryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/encryption/hardware) and [decryption log](https://github.com/CohenAkiva/ASCON-FPGA-Implementations/tree/basic/reports/decryption/hardware).
 
 ## 14. Related Documentation
 
