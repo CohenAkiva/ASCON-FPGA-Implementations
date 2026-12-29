@@ -51,4 +51,4 @@ Five baseline host-level tests passed in the development environment: all 1,089 
 
 ## Measurement-only runner (separate, not required for baseline)
 
-[ascon_asic_kat_performance.py](ascon_asic_kat_performance.py) is the GPIO KAT/cycle runner for the separate Performance bitstream only. See [commands and register map](../../docs/ASIC_PERFORMANCE.md).
+[ascon_asic_kat_performance.py](ascon_asic_kat_performance.py) is the GPIO KAT/cycle runner for the separate Performance bitstream only. See [commands and register map](../../docs/ASIC_PERFORMANCE.md). Physical archives: [Basys3](../../reports/performance/hardware/basys3/20261228_151422/README.md) and [DE10-Lite](../../reports/performance/hardware/de10-lite/20261229_163458/README.md). For DE10-Lite retain all failed attempts and subsequent retries together, not merely the consolidated passing rows.
