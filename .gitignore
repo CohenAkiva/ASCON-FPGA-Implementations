@@ -45,3 +45,6 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# ASIC implementation is maintained exclusively on the asic-implementations branch.
+/appendices/asic-implementations/
